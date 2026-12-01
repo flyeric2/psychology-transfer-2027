@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수지 2개 단지 실거래가 모니터 — 성복힐스테이트3차 · 서원마을현대홈타운</title>
+<meta name="description" content="용인 수지구 버들치마을 성복힐스테이트 3차와 서원마을 현대홈타운의 매매·전세·월세 실거래가, 평형별 시세, 전고점 대비, 전세가율·갭, 연도별 거래량을 한 화면에. 2026.12.01 확인 기준.">
+<meta name="theme-color" content="#0b1f3a">
+<meta property="og:title" content="수지 2개 단지 실거래가 모니터">
+<meta property="og:description" content="성복힐스테이트3차 · 서원마을현대홈타운 실거래가 대시보드 (2026.12.01 확인 기준)">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏢</text></svg>">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+<style>
+  :root{
+    --bg:#f3f6fb; --surface:#fff; --surface-2:#f8fafd;
+    --ink:#0d1729; --ink-2:#22334d; --muted:#5d6d86; --muted-2:#7d8ba1;
+    --line:#e3e9f2; --line-2:#eef2f8;
+    --navy:#0b1f3a; --navy-2:#16325c;
+    --brand:#1d4ed8; --brand-soft:#e8eefc;
+    --c2:#0f766e; --c2-soft:#e3f4f1;
+    --up:#0f7a5a; --up-soft:#e6f6ef; --up-line:#9fd9c4;
+    --down:#b3342b; --down-soft:#fdecea; --down-line:#f0b8b3;
+    --warn:#a8600a; --warn-soft:#fdf2e3; --warn-line:#f0cf9c;
+    --shadow-sm:0 1px 2px rgba(13,23,41,.06),0 1px 3px rgba(13,23,41,.05);
+    --shadow:0 4px 14px rgba(13,23,41,.07),0 1px 3px rgba(13,23,41,.05);
+    --radius:16px;
+    --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,"Segoe UI",Roboto,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
+    font-size:16px;line-height:1.6;letter-spacing:-.01em;
+    word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;color:#fff;
+    background:
+      radial-gradient(900px 320px at 8% -20%, rgba(56,116,235,.55), transparent 65%),
+      radial-gradient(700px 300px at 100% 0%, rgba(15,118,110,.45), transparent 60%),
+      linear-gradient(160deg,#0b1f3a 0%,#123059 60%,#0b1f3a 100%);
+  }
+  .hero .wrap{padding-top:34px;padding-bottom:30px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;
+    font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#bcd0f0;
+    background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);
+    padding:5px 11px;border-radius:999px;
+  }
+  .hero h1{
+    margin:0;font-size:clamp(24px,4.6vw,36px);line-height:1.22;font-weight:800;letter-spacing:-.03em;
+  }
+  .hero .sub{margin:10px 0 0;color:#c6d6ee;font-size:15px}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .hero .meta span{
+    font-size:12.5px;color:#dbe6f7;background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.14);padding:5px 10px;border-radius:8px;
+    font-variant-numeric:tabular-nums;
+  }
+  .hero .meta .hi{background:rgba(125,211,252,.18);border-color:rgba(125,211,252,.42);color:#e7f4ff}
+
+  /* ---------- tabs ---------- */
+  .tabsbar{
+    position:sticky;top:0;z-index:30;background:rgba(243,246,251,.92);
+    backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line);
+  }
+  .tabs{display:flex;gap:6px;padding:10px 0;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    font:inherit;font-size:14px;font-weight:700;padding:9px 15px;border-radius:999px;cursor:pointer;
+    white-space:nowrap;transition:.15s;box-shadow:var(--shadow-sm);
+  }
+  .tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .tab .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}
+  .dot.c1{background:var(--brand)} .dot.c2{background:var(--c2)}
+
+  main{padding:22px 0 10px}
+  section{margin:0 0 26px}
+  .sechead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+  .sechead h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em}
+  .sechead .note{font-size:12.5px;color:var(--muted)}
+
+  /* ---------- cards ---------- */
+  .cards{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:820px){.cards{grid-template-columns:1fr 1fr}}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:18px;
+  }
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .card-head h3{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+  .card-head .sub{margin:3px 0 0;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .stripe{height:4px;border-radius:99px;margin:-18px -18px 14px;border-radius:var(--radius) var(--radius) 0 0}
+  .stripe.c1{background:linear-gradient(90deg,#1d4ed8,#60a5fa)}
+  .stripe.c2{background:linear-gradient(90deg,#0f766e,#2dd4bf)}
+  .pricebox{margin:14px 0 4px;display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+  .pricebox .big{font-size:30px;font-weight:800;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+  .pricebox .who{font-size:12.5px;color:var(--muted);padding-bottom:3px;font-variant-numeric:tabular-nums}
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .metric{background:var(--surface-2);border:1px solid var(--line-2);border-radius:12px;padding:10px 12px}
+  .metric dt{font-size:11.5px;color:var(--muted);font-weight:600;margin:0 0 3px}
+  .metric dd{margin:0;font-size:16px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .metric dd small{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:3px}
+  .up{color:var(--up)} .down{color:var(--down)}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .badge{
+    display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;
+    padding:4px 9px;border-radius:8px;border:1px solid transparent;line-height:1.35;white-space:nowrap;
+  }
+  .badge.new{background:var(--down-soft);color:#8f231b;border-color:var(--down-line)}
+  .badge.ok{background:var(--up-soft);color:#0a5c44;border-color:var(--up-line)}
+  .badge.warn{background:var(--warn-soft);color:#8a4d05;border-color:var(--warn-line)}
+  .badge.mute{background:#f1f4f9;color:#4c5a71;border-color:#dde4ee}
+  .badge.cancel{background:#f6f7f9;color:#6a7484;border-color:#e2e7ee;text-decoration:line-through}
+
+  /* ---------- compare table ---------- */
+  .ctable{width:100%;border-collapse:collapse;font-size:14px}
+  .ctable th,.ctable td{padding:11px 12px;border-bottom:1px solid var(--line-2);text-align:right;font-variant-numeric:tabular-nums}
+  .ctable th:first-child,.ctable td:first-child{text-align:left;color:var(--muted);font-weight:600;font-size:13px;white-space:nowrap}
+  .ctable thead th{font-size:12.5px;color:var(--ink-2);border-bottom:1px solid var(--line);background:var(--surface-2)}
+  .ctable tr:last-child td{border-bottom:0}
+  .ctable .tname{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--ink)}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+  /* ---------- charts ---------- */
+  .charts{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:900px){.charts{grid-template-columns:1.15fr .85fr}}
+  .chart-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 14px}
+  .chart-card h3{margin:0 0 2px;font-size:14.5px;font-weight:800}
+  .chart-card p{margin:0 0 10px;font-size:12px;color:var(--muted)}
+  .cbox{position:relative;height:270px}
+  @media(max-width:560px){.cbox{height:240px}}
+
+  /* ---------- filters ---------- */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+  .seg{display:inline-flex;background:#e9eefa;border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+  .seg button{
+    appearance:none;border:0;background:transparent;font:inherit;font-size:13px;font-weight:700;color:#41506a;
+    padding:7px 13px;border-radius:8px;cursor:pointer;transition:.12s;white-space:nowrap;
+  }
+  .seg button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{
+    appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    font:inherit;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer;transition:.12s;
+  }
+  .chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .hidden{display:none !important}
+
+  /* ---------- trade list ---------- */
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line-2);background:var(--surface-2)}
+  .panel-head h3{margin:0;font-size:14px;font-weight:800}
+  .panel-head .cnt{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .thead,.trow{display:grid;grid-template-columns:74px minmax(0,1fr) 132px;gap:6px 10px;align-items:baseline;padding:10px 14px}
+  .thead{display:none}
+  @media(min-width:640px){
+    .thead{display:grid;grid-template-columns:104px minmax(0,1fr) 56px 150px 128px;background:var(--surface-2);border-bottom:1px solid var(--line-2);padding:9px 16px;font-size:11.5px;font-weight:700;color:var(--muted)}
+    .trow{grid-template-columns:104px minmax(0,1fr) 56px 150px 128px;padding:11px 16px}
+  }
+  .thead span:last-child{text-align:left}
+  .trow{border-bottom:1px solid var(--line-2);font-size:13.5px;font-variant-numeric:tabular-nums}
+  .trow:last-child{border-bottom:0}
+  .trow .d{color:var(--muted);font-size:12.5px;white-space:nowrap}
+  .trow .a b{font-weight:700;color:var(--ink)}
+  .trow .a em{font-style:normal;color:var(--muted-2);font-size:11.5px;margin-left:4px;white-space:nowrap}
+  .trow .fl{color:var(--ink-2);font-size:12.5px;white-space:nowrap}
+  .finline{display:none;color:var(--muted-2);font-size:11.5px;white-space:nowrap}
+  .trow .p{font-weight:800;text-align:right;white-space:nowrap}
+  .trow .p small{display:block;font-weight:600;font-size:11.5px;color:var(--muted)}
+  .trow .t{display:flex;flex-wrap:wrap;gap:4px}
+  .trow.cancel .p,.trow.cancel .a b{color:#98a2b1;text-decoration:line-through}
+  .trow .cx{font-size:11.5px;color:var(--muted);white-space:nowrap}
+  @media(max-width:639px){
+    .trow{grid-template-columns:62px minmax(0,1fr) 118px;padding:10px 13px}
+    .trow .fl{display:none}
+    .trow .finline{display:inline}
+    .trow .t{grid-column:2 / -1;margin-top:2px}
+    .trow .a em{display:inline}
+  }
+  .empty{padding:26px 16px;text-align:center;color:var(--muted);font-size:13.5px}
+
+  /* ---------- info / sources ---------- */
+  .info{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:820px){.info{grid-template-columns:1.3fr .7fr}}
+  .note-list{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink-2)}
+  .note-list li{margin:6px 0}
+  .srclist{display:flex;flex-direction:column;gap:7px;margin:0;padding:0;list-style:none;font-size:13.5px}
+  .srclist li{display:flex;gap:8px}
+  .srclist li::before{content:"↗";color:var(--muted-2)}
+  footer{border-top:1px solid var(--line);margin-top:10px;padding:22px 0 40px;color:var(--muted);font-size:12.5px}
+  .kicker{font-size:12px;color:var(--muted);margin:0 0 6px}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--muted);margin-top:8px}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">국토교통부 실거래가 공개자료 기반</p>
+    <h1>수지 2개 단지 실거래가 모니터</h1>
+    <p class="sub">버들치마을 성복힐스테이트 3차 &nbsp;·&nbsp; 서원마을 현대홈타운</p>
+    <div class="meta">
+      <span class="hi" id="asOf">기준일 2026.12.01</span>
+      <span>계약일 2026-11-30 신고분까지</span>
+      <span>매매 · 전세 · 월세</span>
+      <span id="lastDealChip">최근 계약 2026-11-28</span>
+    </div>
+  </div>
+</header>
+
+<div class="tabsbar">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="단지 선택">
+      <button class="tab" role="tab" data-tab="all" aria-selected="true">전체 비교</button>
+      <button class="tab" role="tab" data-tab="c1" aria-selected="false"><span class="dot c1"></span>성복힐스테이트 3차</button>
+      <button class="tab" role="tab" data-tab="c2" aria-selected="false"><span class="dot c2"></span>서원마을 현대홈타운</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- 1. 요약 -->
+  <section id="summary">
+    <div class="sechead">
+      <h2>1. 두 단지 한눈에</h2>
+      <span class="note">대표 평형 기준 · 해제 거래 제외</span>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <!-- 2. 비교표 -->
+  <section id="compare">
+    <div class="sechead">
+      <h2>2. 나란히 비교</h2>
+      <span class="note">대표 평형 기준 · 거래량·전세 건수는 단지 전체 · 최근 1년 = 2025.11.30 이후 계약</span>
+    </div>
+    <div class="panel"><div class="tscroll"><table class="ctable" id="ctable"></table></div></div>
+  </section>
+
+  <!-- 3. 시세 추이 -->
+  <section id="trend">
+    <div class="sechead">
+      <h2>3. 시세 추이</h2>
+      <span class="note" id="trendNote">2020~2026년 · 국토교통부 실거래 산술평균</span>
+    </div>
+    <div class="charts">
+      <div class="chart-card">
+        <h3>연도별 매매 거래량 · 평균가</h3>
+        <p>막대 = 매매 건수(좌), 선 = 매매 평균가(우)</p>
+        <div class="cbox"><canvas id="chartYear"></canvas></div>
+        <div class="legend" id="legendYear"></div>
+      </div>
+      <div class="chart-card">
+        <h3>월별 매매 평단가 흐름</h3>
+        <p>전용면적 기준 평당가 · 거래가 없는 달은 선이 끊깁니다</p>
+        <div class="cbox"><canvas id="chartMonth"></canvas></div>
+        <div class="legend" id="legendMonth"></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:14px" id="yearTable"></div>
+  </section>
+
+  <!-- 4. 평형별 -->
+  <section id="areas">
+    <div class="sechead">
+      <h2>4. 평형별 시세</h2>
+      <span class="note">최근 거래 · 전고가 · 최근 1년 건수 · 전세가율·갭</span>
+    </div>
+    <div class="panel" id="areaPanels"></div>
+  </section>
+
+  <!-- 5. 실거래 내역 -->
+  <section id="trades">
+    <div class="sechead">
+      <h2>5. 실거래 내역</h2>
+      <span class="note">최근 계약일 순 · 신고 지연(계약 후 최대 30일) 반영 전</span>
+    </div>
+    <div class="filters">
+      <div class="seg" role="group" aria-label="거래 종류">
+        <button data-deal="sale" aria-pressed="true">매매</button>
+        <button data-deal="jeonse" aria-pressed="false">전세</button>
+        <button data-deal="wolse" aria-pressed="false">월세</button>
+      </div>
+      <div class="chips" id="areaChips"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h3 id="tradesTitle">매매 실거래</h3>
+        <span class="cnt" id="tradesCount"></span>
+      </div>
+      <div class="thead" id="tradesHead"></div>
+      <div id="tradesList"></div>
+    </div>
+  </section>
+
+  <!-- 6. 안내 -->
+  <section id="about">
+    <div class="sechead"><h2>6. 자료 안내 · 출처</h2></div>
+    <div class="info">
+      <div class="card">
+        <h3 style="margin:0 0 10px;font-size:15px">읽는 방법</h3>
+        <ul class="note-list">
+          <li><b>실거래가</b>는 국토교통부에 신고된 <b>계약일 기준</b> 금액입니다. 신고 기한이 계약 후 30일이라 최근 1~2개월 거래는 늦게 나타나고, 이후 정정·해제될 수 있습니다.</li>
+          <li><b>해제</b> 표시 거래는 계약 후 해제 신고된 건으로, 건수와 평균 계산에서 제외했습니다.</li>
+          <li><b>신고가</b>는 같은 단지·같은 평형에서 이전 최고가를 넘은 거래입니다. 옆에 직전 최고가를 함께 적었습니다.</li>
+          <li><b>전세가율</b> = 같은 평형 최근 1년 전세 보증금 중위값 ÷ 매매가 중위값, <b>갭</b> = 매매 중위가 − 전세 보증금 중위값입니다.</li>
+          <li><b>전고점 대비</b>는 해당 평형 역대 최고가 대비 최근 거래가 비율입니다. 층·향·수리 상태에 따라 같은 평형도 차이가 큽니다.</li>
+          <li>거래 1~2건으로 계산된 값은 크게 흔들릴 수 있습니다. 참고용 자료이며 투자 판단의 근거로 쓰기에는 적합하지 않습니다.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 10px;font-size:15px">출처 · 외부 조회</h3>
+        <ul class="srclist" id="srclist"></ul>
+        <p class="kicker" style="margin-top:14px">집계 기준일 2026-12-01 06:35 · 계약일 2026-11-30까지 수집분</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0 0 6px">수지 2개 단지 실거래가 모니터 · 국토교통부 실거래가 공개자료(아파트 매매·전월세) 기반 자체 집계</p>
+    <p style="margin:0">개인정보 없음 · 비공식 참고 자료 · 2026.12.01 생성</p>
+  </div>
+</footer>
+
+<script>
+const DATA = {"asOf":"2026-12-01","dataThrough":"2026-11-30","updatedAt":"2026-12-01 06:35","complexes":[{"id":"c1","name":"버들치마을 성복힐스테이트 3차","nameShort":"성복힐스테이트 3차","addr":"경기도 용인시 수지구 성복2로 220 (성복동 760)","dong":"성복동","built":"2010.06","households":823,"dongCnt":12,"topFloor":20,"parking":"1,674대 · 세대당 2.03대","use":"지역난방 · 계단식 · 현대건설","rep":{"area":137.9,"label":"55평형","price":112000,"date":"2026-11-28","floor":9,"peak":115000,"peakDate":"2021-02-20","ratio":70.1,"gap":29000,"jeonse":68000,"jeonseChg":15.4,"vsPeak":-2.6},"recent1y":{"sale":50,"jeonse":30,"wolse":18},"cancelRate":5.9,"directRate":2.5,"jeonseChange":5.2,"jeonseMedian":70500,"newHigh":{"area":95.15,"label":"38평형","price":93500,"date":"2026-09-30","floor":4,"text":"38평형 9억 3,500만 신고가 (26.09.30)"},"areas":[{"area":95.15,"label":"38평형","last":{"price":93500,"date":"2026-09-30","floor":4},"max":{"price":93500,"date":"2026-09-30"},"n1y":8,"nAll":117,"pyeong":2937,"jeonse":62000,"ratio":71.6,"gap":24650,"jn1y":3,"jnAll":94,"wolse":{"dep":6000,"rent":215,"count":2},"vsPeak":0.0},{"area":126.49,"label":"51평형","last":{"price":104700,"date":"2026-10-01","floor":9},"max":{"price":109500,"date":"2021-10-09"},"n1y":10,"nAll":171,"pyeong":2536,"jeonse":69000,"ratio":71.1,"gap":28000,"jn1y":10,"jnAll":160,"jeonseChg":4.6,"wolse":{"dep":30000,"rent":135,"count":3},"vsPeak":-4.4},{"area":137.9,"label":"55평형","last":{"price":112000,"date":"2026-11-28","floor":9},"max":{"price":115000,"date":"2021-02-20"},"n1y":11,"nAll":190,"pyeong":2417,"jeonse":68000,"ratio":70.1,"gap":29000,"jn1y":5,"jnAll":174,"jeonseChg":15.4,"wolse":{"dep":30000,"rent":200,"count":3},"vsPeak":-2.6},{"area":153.25,"label":"62평형","last":{"price":106800,"date":"2026-11-25","floor":3},"max":{"price":115000,"date":"2022-05-14"},"n1y":11,"nAll":189,"pyeong":2179,"jeonse":80000,"ratio":78.0,"gap":22500,"jn1y":11,"jnAll":127,"jeonseChg":9.3,"wolse":{"dep":20000,"rent":220,"count":5},"vsPeak":-7.1},{"area":167.58,"label":"67평형","last":{"price":110000,"date":"2026-09-29","floor":6},"max":{"price":133000,"date":"2021-07-10"},"n1y":10,"nAll":156,"pyeong":2088,"jeonse":67500,"ratio":64.7,"gap":36750,"jn1y":2,"jnAll":70,"wolse":{"dep":28000,"rent":180,"count":5},"vsPeak":-17.3}],"yearly":[{"year":2020,"saleCount":77,"saleAvg":78843,"rentCount":54,"jeonseAvg":60926},{"year":2021,"saleCount":16,"saleAvg":105775,"rentCount":82,"jeonseAvg":71236},{"year":2022,"saleCount":5,"saleAvg":109400,"rentCount":77,"jeonseAvg":71457},{"year":2023,"saleCount":25,"saleAvg":88020,"rentCount":103,"jeonseAvg":62291},{"year":2024,"saleCount":31,"saleAvg":93673,"rentCount":73,"jeonseAvg":66024},{"year":2025,"saleCount":43,"saleAvg":93907,"rentCount":82,"jeonseAvg":64928},{"year":2026,"saleCount":48,"saleAvg":98358,"rentCount":39,"jeonseAvg":73012}],"monthly":[{"month":"2020-01","pyeong":1705,"count":15},{"month":"2020-02","pyeong":1785,"count":11},{"month":"2020-03","pyeong":1855,"count":3},{"month":"2020-05","pyeong":2058,"count":2},{"month":"2020-06","pyeong":2063,"count":9},{"month":"2020-07","pyeong":2102,"count":6},{"month":"2020-08","pyeong":2078,"count":7},{"month":"2020-09","pyeong":1920,"count":2},{"month":"2020-10","pyeong":2242,"count":13},{"month":"2020-11","pyeong":2409,"count":5},{"month":"2020-12","pyeong":2432,"count":4},{"month":"2021-01","pyeong":2227,"count":2},{"month":"2021-02","pyeong":2426,"count":3},{"month":"2021-03","pyeong":2492,"count":3},{"month":"2021-04","pyeong":2425,"count":2},{"month":"2021-05","pyeong":2607,"count":2},{"month":"2021-07","pyeong":2624,"count":1},{"month":"2021-10","pyeong":2862,"count":1},{"month":"2021-11","pyeong":2584,"count":1},{"month":"2021-12","pyeong":2637,"count":1},{"month":"2022-04","pyeong":2367,"count":1},{"month":"2022-05","pyeong":2439,"count":2},{"month":"2022-06","pyeong":2325,"count":1},{"month":"2022-08","pyeong":2269,"count":1},{"month":"2023-02","pyeong":2030,"count":3},{"month":"2023-03","pyeong":2329,"count":2},{"month":"2023-04","pyeong":2432,"count":1},{"month":"2023-05","pyeong":2109,"count":4},{"month":"2023-07","pyeong":1931,"count":3},{"month":"2023-08","pyeong":2371,"count":6},{"month":"2023-09","pyeong":2409,"count":3},{"month":"2023-11","pyeong":2194,"count":2},{"month":"2023-12","pyeong":2814,"count":1},{"month":"2024-01","pyeong":1953,"count":1},{"month":"2024-02","pyeong":2289,"count":1},{"month":"2024-04","pyeong":2191,"count":2},{"month":"2024-05","pyeong":2038,"count":4},{"month":"2024-06","pyeong":2227,"count":2},{"month":"2024-07","pyeong":2171,"count":8},{"month":"2024-08","pyeong":2191,"count":7},{"month":"2024-09","pyeong":2446,"count":2},{"month":"2024-10","pyeong":2352,"count":1},{"month":"2024-11","pyeong":1941,"count":1},{"month":"2024-12","pyeong":2096,"count":2},{"month":"2025-01","pyeong":2181,"count":1},{"month":"2025-02","pyeong":2217,"count":1},{"month":"2025-03","pyeong":2250,"count":2},{"month":"2025-04","pyeong":2284,"count":3},{"month":"2025-05","pyeong":1890,"count":4},{"month":"2025-06","pyeong":2235,"count":6},{"month":"2025-07","pyeong":2506,"count":3},{"month":"2025-08","pyeong":2309,"count":5},{"month":"2025-09","pyeong":2181,"count":8},{"month":"2025-10","pyeong":2262,"count":7},{"month":"2025-11","pyeong":2241,"count":2},{"month":"2025-12","pyeong":2028,"count":1},{"month":"2026-01","pyeong":2381,"count":5},{"month":"2026-02","pyeong":2532,"count":4},{"month":"2026-03","pyeong":2419,"count":6},{"month":"2026-04","pyeong":2715,"count":6},{"month":"2026-05","pyeong":2162,"count":8},{"month":"2026-06","pyeong":1994,"count":2},{"month":"2026-07","pyeong":2422,"count":3},{"month":"2026-08","pyeong":2180,"count":3},{"month":"2026-09","pyeong":2606,"count":6},{"month":"2026-10","pyeong":2516,"count":3},{"month":"2026-11","pyeong":2494,"count":2}],"trades":[{"date":"2026-11-28","price":112000,"area":137.9,"floor":9,"type":"중개","newHigh":false},{"date":"2026-11-25","price":106800,"area":153.25,"floor":3,"type":"중개","newHigh":false},{"date":"2026-10-15","price":103000,"area":153.25,"floor":6,"type":"중개","newHigh":false},{"date":"2026-10-14","price":108000,"area":137.9,"floor":2,"type":"중개","newHigh":false},{"date":"2026-10-01","price":104700,"area":126.49,"floor":9,"type":"중개","newHigh":false},{"date":"2026-09-30","price":107500,"area":153.25,"floor":4,"type":"중개","newHigh":false},{"date":"2026-09-30","price":93500,"area":95.15,"floor":4,"type":"중개","newHigh":true},{"date":"2026-09-29","price":110000,"area":167.58,"floor":6,"type":"중개","newHigh":false},{"date":"2026-09-23","price":104500,"area":126.49,"floor":13,"type":"중개","newHigh":false},{"date":"2026-09-19","price":99000,"area":126.49,"floor":16,"type":"중개","newHigh":false},{"date":"2026-09-05","price":98800,"area":126.49,"floor":16,"type":"중개","newHigh":false},{"date":"2026-08-26","price":103000,"area":167.58,"floor":1,"type":"중개","newHigh":false},{"date":"2026-08-11","price":104000,"area":153.25,"floor":12,"type":"중개","newHigh":false},{"date":"2026-08-01","price":105000,"area":153.25,"floor":8,"type":"중개","newHigh":false},{"date":"2026-07-22","price":110000,"area":137.9,"floor":9,"type":"중개","newHigh":false},{"date":"2026-07-06","price":105000,"area":137.9,"floor":1,"type":"중개","newHigh":false},{"date":"2026-07-01","price":107000,"area":167.58,"floor":12,"type":"중개","newHigh":false},{"date":"2026-06-18","price":110000,"area":167.58,"floor":8,"type":"중개해제","newHigh":false},{"date":"2026-06-18","price":110000,"area":167.58,"floor":8,"type":"중개","newHigh":false},{"date":"2026-06-03","price":98000,"area":153.25,"floor":13,"type":"중개","newHigh":false}],"rents":[{"date":"2026-11-27","dep":55000,"rent":120,"area":167.58,"floor":2,"kind":"갱신","renewRight":false,"prev":35000},{"date":"2026-11-18","dep":74500,"rent":0,"area":153.25,"floor":16,"kind":"갱신","renewRight":true,"prev":71000},{"date":"2026-11-04","dep":7000,"rent":220,"area":95.15,"floor":2,"kind":"신규","renewRight":false,"prev":null},{"date":"2026-10-29","dep":80000,"rent":0,"area":137.9,"floor":12,"kind":"신규","renewRight":false,"prev":null},{"date":"2026-10-14","dep":50000,"rent":100,"area":153.25,"floor":15,"kind":"갱신","renewRight":false,"prev":45000},{"date":"2026-10-13","dep":82000,"rent":0,"area":153.25,"floor":20,"kind":"신규","renewRight":false,"prev":null},{"date":"2026-09-17","dep":68000,"rent":0,"area":126.49,"floor":14,"kind":"갱신","renewRight":true,"prev":65000},{"date":"2026-08-29","dep":40000,"rent":180,"area":167.58,"floor":18,"kind":"신규","renewRight":false,"prev":null},{"date":"2026-08-13","dep":60000,"rent":0,"area":167.58,"floor":10,"kind":"신규","renewRight":false,"prev":null},{"date":"2026-07-16","dep":69500,"rent":0,"area":137.9,"floor":6,"kind":"갱신","renewRight":true,"prev":67500},{"date":"2026-07-11","dep":75000,"rent":0,"area":126.49,"floor":11,"kind":"신규","renewRight":false,"prev":null},{"date":"2026-07-04","dep":85000,"rent":0,"area":153.25,"floor":7,"kind":"신규","renewRight":false,"prev":null}]},{"id":"c2","name":"서원마을 현대홈타운","nameShort":"서원마을 현대홈타운","addr":"경기도 용인시 수지구 포은대로 231 (상현동 85-6)","dong":"상현동","built":"2001.02","households":462,"dongCnt":6,"topFloor":20,"parking":"563대 · 세대당 1.22대","use":"지역난방 · 계단식","rep":{"area":84.85,"label":"33~34평형","price":107000,"date":"2026-11-10","floor":2,"peak":116500,"peakDate":"2026-11-05","ratio":50.0,"gap":52000,"jeonse":52000,"jeonseChg":2.8,"vsPeak":-8.2},"recent1y":{"sale":52,"jeonse":47,"wolse":22},"cancelRate":7.9,"directRate":1.1,"jeonseChange":10.9,"jeonseMedian":50000,"newHigh":{"area":84.85,"label":"33~34평형","price":116500,"date":"2026-11-05","floor":20,"text":"33~34평형 11억 6,500만 신고가 (26.11.05)"},"areas":[{"area":59.93,"label":"24~25평형","last":{"price":104000,"date":"2026-10-31","floor":18},"max":{"price":104000,"date":"2026-10-31"},"n1y":16,"nAll":231,"pyeong":5399,"jeonse":50000,"ratio":51.2,"gap":47650,"jn1y":17,"jnAll":203,"jeonseChg":17.1,"wolse":{"dep":5000,"rent":140,"count":3},"vsPeak":0.0},{"area":84.85,"label":"33~34평형","last":{"price":107000,"date":"2026-11-10","floor":2},"max":{"price":116500,"date":"2026-11-05"},"n1y":36,"nAll":587,"pyeong":3984,"jeonse":52000,"ratio":50.0,"gap":52000,"jn1y":29,"jnAll":483,"jeonseChg":2.8,"wolse":{"dep":15000,"rent":144,"count":18},"vsPeak":-8.2}],"yearly":[{"year":2020,"saleCount":87,"saleAvg":58836,"rentCount":62,"jeonseAvg":34556},{"year":2021,"saleCount":22,"saleAvg":80500,"rentCount":71,"jeonseAvg":44613},{"year":2022,"saleCount":2,"saleAvg":72500,"rentCount":81,"jeonseAvg":41054},{"year":2023,"saleCount":29,"saleAvg":65240,"rentCount":75,"jeonseAvg":38493},{"year":2024,"saleCount":45,"saleAvg":68429,"rentCount":69,"jeonseAvg":43304},{"year":2025,"saleCount":53,"saleAvg":74651,"rentCount":72,"jeonseAvg":43104},{"year":2026,"saleCount":48,"saleAvg":102292,"rentCount":63,"jeonseAvg":50848}],"monthly":[{"month":"2020-01","pyeong":2219,"count":17},{"month":"2020-02","pyeong":2305,"count":11},{"month":"2020-03","pyeong":2326,"count":2},{"month":"2020-04","pyeong":2431,"count":4},{"month":"2020-05","pyeong":2568,"count":2},{"month":"2020-06","pyeong":2414,"count":7},{"month":"2020-07","pyeong":2421,"count":9},{"month":"2020-08","pyeong":2559,"count":8},{"month":"2020-09","pyeong":2698,"count":4},{"month":"2020-10","pyeong":2766,"count":2},{"month":"2020-11","pyeong":2714,"count":11},{"month":"2020-12","pyeong":3249,"count":10},{"month":"2021-01","pyeong":3078,"count":1},{"month":"2021-02","pyeong":3521,"count":2},{"month":"2021-03","pyeong":3010,"count":4},{"month":"2021-06","pyeong":3185,"count":4},{"month":"2021-07","pyeong":3550,"count":6},{"month":"2021-08","pyeong":3577,"count":3},{"month":"2021-09","pyeong":3428,"count":1},{"month":"2021-10","pyeong":3389,"count":1},{"month":"2022-01","pyeong":3273,"count":1},{"month":"2022-12","pyeong":2377,"count":1},{"month":"2023-02","pyeong":2754,"count":5},{"month":"2023-03","pyeong":2669,"count":2},{"month":"2023-04","pyeong":2591,"count":1},{"month":"2023-05","pyeong":2869,"count":8},{"month":"2023-06","pyeong":2435,"count":2},{"month":"2023-07","pyeong":3199,"count":1},{"month":"2023-08","pyeong":2666,"count":3},{"month":"2023-09","pyeong":2846,"count":6},{"month":"2023-10","pyeong":2649,"count":1},{"month":"2024-01","pyeong":2797,"count":5},{"month":"2024-02","pyeong":2643,"count":3},{"month":"2024-03","pyeong":2717,"count":2},{"month":"2024-04","pyeong":2610,"count":1},{"month":"2024-05","pyeong":2867,"count":7},{"month":"2024-06","pyeong":2947,"count":7},{"month":"2024-07","pyeong":2998,"count":6},{"month":"2024-08","pyeong":3030,"count":6},{"month":"2024-09","pyeong":2550,"count":2},{"month":"2024-10","pyeong":2835,"count":3},{"month":"2024-11","pyeong":2883,"count":1},{"month":"2024-12","pyeong":2873,"count":2},{"month":"2025-01","pyeong":3047,"count":6},{"month":"2025-02","pyeong":3074,"count":4},{"month":"2025-03","pyeong":3272,"count":14},{"month":"2025-05","pyeong":2924,"count":4},{"month":"2025-06","pyeong":3093,"count":5},{"month":"2025-08","pyeong":3526,"count":8},{"month":"2025-09","pyeong":3631,"count":4},{"month":"2025-10","pyeong":3807,"count":3},{"month":"2025-11","pyeong":3487,"count":1},{"month":"2025-12","pyeong":3202,"count":4},{"month":"2026-02","pyeong":3974,"count":1},{"month":"2026-03","pyeong":3986,"count":5},{"month":"2026-04","pyeong":4499,"count":7},{"month":"2026-05","pyeong":4153,"count":8},{"month":"2026-06","pyeong":4472,"count":6},{"month":"2026-07","pyeong":4489,"count":7},{"month":"2026-08","pyeong":5085,"count":4},{"month":"2026-09","pyeong":5163,"count":3},{"month":"2026-10","pyeong":5050,"count":5},{"month":"2026-11","pyeong":4354,"count":2}],"trades":[{"date":"2026-11-10","price":107000,"area":84.85,"floor":2,"type":"중개","newHigh":false},{"date":"2026-11-07","price":109500,"area":84.85,"floor":13,"type":"중개해제","newHigh":false},{"date":"2026-11-07","price":109500,"area":84.85,"floor":13,"type":"중개","newHigh":false},{"date":"2026-11-05","price":116500,"area":84.85,"floor":20,"type":"중개","newHigh":true},{"date":"2026-10-31","price":104000,"area":59.93,"floor":18,"type":"중개","newHigh":true},{"date":"2026-10-30","price":116000,"area":84.85,"floor":10,"type":"중개해제","newHigh":false},{"date":"2026-10-17","price":107000,"area":84.85,"floor":6,"type":"중개","newHigh":false},{"date":"2026-10-07","price":102000,"area":59.93,"floor":16,"type":"중개","newHigh":false},{"date":"2026-10-05","price":102000,"area":59.93,"floor":6,"type":"중개","newHigh":false},{"date":"2026-10-03","price":105000,"area":84.85,"floor":1,"type":"중개","newHigh":false},{"date":"2026-09-19","price":101500,"area":59.93,"floor":13,"type":"중개","newHigh":false},{"date":"2026-09-11","price":108000,"area":84.85,"floor":5,"type":"중개","newHigh":false},{"date":"2026-09-02","price":103000,"area":59.93,"floor":7,"type":"중개","newHigh":false},{"date":"2026-08-28","price":108000,"area":84.85,"floor":11,"type":"중개","newHigh":false},{"date":"2026-08-25","price":97000,"area":59.93,"floor":10,"type":"중개","newHigh":false},{"date":"2026-08-06","price":98500,"area":59.93,"floor":6,"type":"중개","newHigh":false},{"date":"2026-08-06","price":97000,"area":59.93,"floor":17,"type":"중개","newHigh":false},{"date":"2026-07-30","price":107000,"area":84.85,"floor":17,"type":"중개","newHigh":false},{"date":"2026-07-30","price":96000,"area":59.93,"floor":14,"type":"중개","newHigh":false},{"date":"2026-07-28","price":99000,"area":59.93,"floor":8,"type":"중개해제","newHigh":false}],"rents":[{"date":"2026-11-20","dep":47000,"rent":0,"area":59.93,"floor":9,"kind":"갱신","renewRight":false,"prev":37000},{"date":"2026-11-12","dep":20000,"rent":88,"area":84.85,"floor":1,"kind":"갱신","renewRight":true,"prev":20000},{"date":"2026-11-03","dep":44100,"rent":0,"area":84.85,"floor":1,"kind":"갱신","renewRight":true,"prev":42000},{"date":"2026-10-27","dep":58000,"rent":0,"area":84.85,"floor":4,"kind":"신규","renewRight":false,"prev":null},{"date":"2026-10-03","dep":49350,"rent":0,"area":84.85,"floor":4,"kind":"갱신","renewRight":true,"prev":47000},{"date":"2026-09-16","dep":5000,"rent":140,"area":84.85,"floor":19,"kind":"신규","renewRight":false,"prev":null},{"date":"2026-09-10","dep":42000,"rent":0,"area":59.93,"floor":9,"kind":"갱신","renewRight":true,"prev":40000},{"date":"2026-08-29","dep":57000,"rent":0,"area":84.85,"floor":10,"kind":"신규","renewRight":false,"prev":null},{"date":"2026-08-14","dep":52000,"rent":0,"area":84.85,"floor":15,"kind":"갱신","renewRight":false,"prev":50000},{"date":"2026-08-01","dep":50000,"rent":0,"area":59.93,"floor":5,"kind":"신규","renewRight":false,"prev":null},{"date":"2026-07-30","dep":58000,"rent":0,"area":84.85,"floor":12,"kind":"신규","renewRight":false,"prev":null},{"date":"2026-07-04","dep":50000,"rent":0,"area":59.93,"floor":3,"kind":"신규","renewRight":false,"prev":null}]}],"sources":[{"label":"국토교통부 실거래가 공개시스템","url":"https://rt.molit.go.kr"},{"label":"아파트하다 · 성복힐스테이트3차","url":"https://apthada.com/complex/41465-283"},{"label":"아파트하다 · 서원마을현대홈타운","url":"https://apthada.com/complex/41465-112"},{"label":"아추닷 · 성복힐스테이트3차","url":"https://aptchu.com/apt/41465-283"},{"label":"아추닷 · 서원마을현대홈타운","url":"https://aptchu.com/apt/41465-112"}],"extraLinks":[{"label":"호갱노노 단지 검색","url":"https://hogangnono.com/"},{"label":"네이버부동산 · 성복힐스테이트3차","url":"https://search.naver.com/search.naver?query=%EB%B2%84%EB%93%A4%EC%B9%98%EB%A7%88%EC%9D%84%20%EC%84%B1%EB%B3%B5%ED%9E%90%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%8A%B8%203%EC%B0%A8%20%EC%8B%A4%EA%B1%B0%EB%9E%98%EA%B0%80"},{"label":"네이버부동산 · 서원마을현대홈타운","url":"https://search.naver.com/search.naver?query=%EC%84%9C%EC%9B%90%EB%A7%88%EC%9D%84%20%ED%98%84%EB%8C%80%ED%99%88%ED%83%80%EC%9A%B4%20%EC%8B%A4%EA%B1%B0%EB%9E%98%EA%B0%80"}]};
+
+/* ---------- helpers ---------- */
+const F = (m) => m >= 10000
+  ? Math.floor(m/10000) + '억' + (m%10000 ? ' ' + (m%10000).toLocaleString() + '만' : '')
+  : m.toLocaleString() + '만';
+const Fp = (m) => (m/10000).toFixed(1) + '억';
+const sign = (v) => (v > 0 ? '+' : v < 0 ? '▼' : '') ;
+const pct = (v) => (v > 0 ? '▲ ' : v < 0 ? '▼ ' : '') + Math.abs(v).toFixed(1) + '%';
+const dshort = (d) => d.slice(2).replace(/-/g, '.');
+const pad = (n) => String(n).padStart(2, '0');
+const byId = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const C1 = DATA.complexes[0], C2 = DATA.complexes[1];
+const COLORS = { c1: '#1d4ed8', c2: '#0f766e' };
+
+const state = { tab: 'all', area: 'all', deal: 'sale' };
+
+/* ---------- header ---------- */
+byId('asOf').textContent = '기준일 ' + DATA.asOf.replace(/-/g, '.');
+const lastC = DATA.complexes.map(c => c.trades.filter(t => t.type !== '중개해제')[0].date).sort().pop();
+byId('lastDealChip').textContent = '최근 계약 ' + lastC.replace(/-/g, '.');
+
+/* ---------- 1. KPI cards ---------- */
+function card(c) {
+  const r = c.rep;
+  const vs = r.vsPeak;
+  const cls = vs < 0 ? 'down' : 'up';
+  return `
+  <article class="card">
+    <div class="stripe ${c.id}"></div>
+    <div class="card-head">
+      <div>
+        <h3>${esc(c.name)}</h3>
+        <p class="sub">${esc(c.dong)} · ${c.households}세대 · ${c.dongCnt}개동 · ${c.built} 준공</p>
+      </div>
+      <span class="badge ${c.id === 'c1' ? 'ok' : 'warn'}">${esc(c.rep.label)}</span>
+    </div>
+    <div class="pricebox">
+      <span class="big">${F(r.price)}</span>
+      <span class="who">${dshort(r.date)} · ${r.floor}층 · 전용 ${r.area}㎡</span>
+    </div>
+    <p class="kicker" style="margin:2px 0 0">최근 매매 실거래 (해제 제외)</p>
+    <dl class="metrics">
+      <div class="metric"><dt>전고점 대비</dt><dd class="${cls}">${pct(vs)}<small>${F(r.peak)}</small></dd></div>
+      <div class="metric"><dt>전세가율</dt><dd>${r.ratio.toFixed(1)}%<small>갭 ${F(r.gap)}</small></dd></div>
+      <div class="metric"><dt>최근 1년 매매</dt><dd>${c.recent1y.sale}건<small>전세 ${c.recent1y.jeonse} · 월세 ${c.recent1y.wolse}</small></dd></div>
+      <div class="metric"><dt>전세 보증금</dt><dd>${F(r.jeonse)}${r.jeonseChg ? '<small>1년 ' + pct(r.jeonseChg) + '</small>' : ''}</dd></div>
+    </dl>
+    <div class="badges">
+      <span class="badge new">🔥 ${esc(c.newHigh.text)}</span>
+      <span class="badge mute">해제율 ${c.cancelRate}%</span>
+      <span class="badge mute">직거래 ${c.directRate}%</span>
+    </div>
+  </article>`;
+}
+byId('cards').innerHTML = DATA.complexes.map(card).join('');
+
+/* ---------- 2. 비교표 ---------- */
+function cmpRow(label, a, b, cls) {
+  return `<tr><td>${label}</td><td class="${cls.a || ''}">${a}</td><td class="${cls.b || ''}">${b}</td></tr>`;
+}
+byId('ctable').innerHTML = `
+  <thead><tr>
+    <th>항목</th>
+    <th><span class="tname"><i class="dot c1" style="width:7px;height:7px;border-radius:50%;display:inline-block"></i>성복힐스테이트 3차</span></th>
+    <th><span class="tname"><i class="dot c2" style="width:7px;height:7px;border-radius:50%;display:inline-block"></i>서원마을 현대홈타운</span></th>
+  </tr></thead>
+  <tbody>
+    ${cmpRow('대표 평형', C1.rep.label + ' <span style="color:var(--muted);font-size:12px">(전용 ' + C1.rep.area + '㎡)</span>', C2.rep.label + ' <span style="color:var(--muted);font-size:12px">(전용 ' + C2.rep.area + '㎡)</span>', {})}
+    ${cmpRow('최근 실거래', '<b>' + F(C1.rep.price) + '</b>', '<b>' + F(C2.rep.price) + '</b>', {})}
+    ${cmpRow('계약일 · 층', dshort(C1.rep.date) + ' · ' + C1.rep.floor + '층', dshort(C2.rep.date) + ' · ' + C2.rep.floor + '층', {})}
+    ${cmpRow('전고점', F(C1.rep.peak) + ' <span style="color:var(--muted);font-size:12px">' + dshort(C1.rep.peakDate) + '</span>', F(C2.rep.peak) + ' <span style="color:var(--muted);font-size:12px">' + dshort(C2.rep.peakDate) + '</span>', {})}
+    ${cmpRow('전고점 대비', pct(C1.rep.vsPeak), pct(C2.rep.vsPeak), {a: C1.rep.vsPeak < 0 ? 'down' : 'up', b: C2.rep.vsPeak < 0 ? 'down' : 'up'})}
+    ${cmpRow('전세가율', C1.rep.ratio.toFixed(1) + '%', C2.rep.ratio.toFixed(1) + '%', {})}
+    ${cmpRow('갭 (매매−전세)', F(C1.rep.gap), F(C2.rep.gap), {})}
+    ${cmpRow('최근 1년 매매', C1.recent1y.sale + '건', C2.recent1y.sale + '건', {})}
+    ${cmpRow('최근 1년 전세 / 월세', C1.recent1y.jeonse + ' / ' + C1.recent1y.wolse + '건', C2.recent1y.jeonse + ' / ' + C2.recent1y.wolse + '건', {})}
+    ${cmpRow('해제율', C1.cancelRate + '%', C2.cancelRate + '%', {})}
+    ${cmpRow('직거래 비중', C1.directRate + '%', C2.directRate + '%', {})}
+    ${cmpRow('세대수 · 준공', C1.households + '세대 · ' + C1.built, C2.households + '세대 · ' + C2.built, {})}
+  </tbody>`;
+
+/* ---------- charts ---------- */
+let chYear = null, chMonth = null;
+const YEARS = DATA.complexes[0].yearly.map(y => y.year);
+const baseOpts = (yTitle, yFmt) => ({
+  responsive: true, maintainAspectRatio: false,
+  interaction: { mode: 'index', intersect: false },
+  plugins: {
+    legend: { display: false },
+    tooltip: {
+      backgroundColor: 'rgba(11,31,58,.94)', padding: 10, cornerRadius: 8, titleFont: { size: 12.5 }, bodyFont: { size: 12.5 },
+      callbacks: {
+        label: (ctx) => {
+          const ds = ctx.dataset;
+          const v = ctx.parsed.y;
+          if (v == null) return null;
+          if (ds.kind === 'count') return ' ' + ds.label + ' ' + v + '건';
+          return ' ' + ds.label + ' ' + F(Math.round(v));
+        }
+      }
+    }
+  },
+  scales: {
+    x: { grid: { display: false }, ticks: { font: { size: 11.5 }, color: '#5d6d86' } },
+    y: { beginAtZero: true, grid: { color: '#eef2f8' }, ticks: { font: { size: 11 }, color: '#5d6d86', callback: yFmt }, title: { display: true, text: yTitle, font: { size: 11 }, color: '#7d8ba1' } }
+  }
+});
+
+function datasetsYear(id) {
+  if (id === 'all') {
+    return [
+      { type: 'bar', label: C1.nameShort, kind: 'count', data: C1.yearly.map(y => y.saleCount), backgroundColor: 'rgba(29,78,216,.55)', borderRadius: 4, yAxisID: 'y', barPercentage: .9, categoryPercentage: .62, order: 3 },
+      { type: 'bar', label: C2.nameShort, kind: 'count', data: C2.yearly.map(y => y.saleCount), backgroundColor: 'rgba(15,118,110,.5)', borderRadius: 4, yAxisID: 'y', barPercentage: .9, categoryPercentage: .62, order: 3 },
+      { type: 'line', label: C1.nameShort + ' 평균가', kind: 'price', data: C1.yearly.map(y => y.saleAvg), borderColor: COLORS.c1, backgroundColor: COLORS.c1, borderWidth: 2.4, pointRadius: 3, tension: .3, yAxisID: 'y2' },
+      { type: 'line', label: C2.nameShort + ' 평균가', kind: 'price', data: C2.yearly.map(y => y.saleAvg), borderColor: COLORS.c2, backgroundColor: COLORS.c2, borderWidth: 2.4, pointRadius: 3, tension: .3, yAxisID: 'y2' }
+    ];
+  }
+  const c = id === 'c1' ? C1 : C2;
+  return [
+    { type: 'bar', label: '매매 건수', kind: 'count', data: c.yearly.map(y => y.saleCount), backgroundColor: id === 'c1' ? 'rgba(29,78,216,.45)' : 'rgba(15,118,110,.42)', borderRadius: 4, yAxisID: 'y', order: 3 },
+    { type: 'line', label: '매매 평균가', kind: 'price', data: c.yearly.map(y => y.saleAvg), borderColor: id === 'c1' ? COLORS.c1 : COLORS.c2, backgroundColor: id === 'c1' ? COLORS.c1 : COLORS.c2, borderWidth: 2.6, pointRadius: 3.2, tension: .3, yAxisID: 'y2' },
+    { type: 'line', label: '전세 평균', kind: 'price', data: c.yearly.map(y => y.jeonseAvg), borderColor: '#a8600a', backgroundColor: '#a8600a', borderWidth: 2, borderDash: [5, 4], pointRadius: 2.6, tension: .3, yAxisID: 'y2' }
+  ];
+}
+
+function renderYear() {
+  renderYearTable();
+  if (typeof Chart === 'undefined') return;
+  const cfg = baseOpts('건수', (v) => v);
+  cfg.scales.y2 = {
+    position: 'right', beginAtZero: false, grid: { drawOnChartArea: false },
+    ticks: { font: { size: 11 }, color: '#5d6d86', callback: (v) => (v / 10000).toFixed(1) + '억' },
+    title: { display: true, text: '평균가', font: { size: 11 }, color: '#7d8ba1' }
+  };
+  const ds = datasetsYear(state.tab);
+  const conf = { type: 'bar', data: { labels: YEARS, datasets: ds }, options: cfg };
+  if (chYear) { chYear.data.labels = YEARS; chYear.data.datasets = ds; chYear.options = cfg; chYear.update(); }
+  else chYear = new Chart(byId('chartYear'), conf);
+
+  byId('legendYear').innerHTML = ds.map(d =>
+    `<span><i style="background:${d.borderColor || d.backgroundColor}"></i>${esc(d.label)}${d.kind === 'count' ? ' (건)' : ''}</span>`).join('');
+}
+
+function renderYearTable() {
+  const cs = state.tab === 'all' ? DATA.complexes : [state.tab === 'c1' ? C1 : C2];
+  byId('yearTable').innerHTML = cs.map((c, i) => `
+    <div class="panel-head" style="${i ? 'border-top:1px solid var(--line)' : ''}">
+      <h3><i class="dot ${c.id}" style="display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px"></i>${esc(c.name)} 연도별</h3>
+      <span class="cnt">2020~2026 · 계약일 기준</span>
+    </div>
+    <div class="tscroll"><table class="ctable" style="min-width:520px">
+      <thead><tr><th style="text-align:left">연도</th><th>매매 건수</th><th>매매 평균</th><th>전월세 건수</th><th>전세 평균</th></tr></thead>
+      <tbody>${c.yearly.map(y => `<tr>
+        <td>${y.year}년</td><td>${y.saleCount}건</td><td>${F(y.saleAvg)}</td><td>${y.rentCount}건</td><td>${F(y.jeonseAvg)}</td>
+      </tr>`).join('')}</tbody>
+    </table></div>`).join('');
+}
+
+function datasetsMonth(id) {
+  const line = (c, color, name) => ({
+    type: 'line', label: name, data: c.monthly.map(m => m.pyeong ? { x: m.month, y: m.pyeong } : { x: m.month, y: null }),
+    borderColor: color, backgroundColor: color + '22', borderWidth: 2.2, pointRadius: 0, pointHoverRadius: 4, tension: .28, spanGaps: false, fill: id !== 'all'
+  });
+  if (id === 'all') return [line(C1, COLORS.c1, C1.nameShort), line(C2, COLORS.c2, C2.nameShort)];
+  const c = id === 'c1' ? C1 : C2;
+  return [line(c, id === 'c1' ? COLORS.c1 : COLORS.c2, '매매 평단가')];
+}
+
+function renderMonth() {
+  if (typeof Chart === 'undefined') return;
+  const ds = datasetsMonth(state.tab);
+  const labels = [...new Set(DATA.complexes.flatMap(c => c.monthly.map(m => m.month)))].sort();
+  const cfg = {
+    responsive: true, maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: 'rgba(11,31,58,.94)', padding: 10, cornerRadius: 8,
+        callbacks: { label: (ctx) => ctx.parsed.y == null ? null : ' ' + ctx.dataset.label + ' ' + ctx.parsed.y.toLocaleString() + '만원/평' }
+      }
+    },
+    scales: {
+      x: {
+        type: 'category', grid: { display: false }, ticks: { font: { size: 10.5 }, color: '#5d6d86', maxRotation: 0, autoSkip: true, maxTicksLimit: 7,
+          callback: function (v) { const l = this.getLabelForValue(v); return l ? l.slice(2).replace('-', '.') : ''; } }
+      },
+      y: { beginAtZero: false, grid: { color: '#eef2f8' }, ticks: { font: { size: 11 }, color: '#5d6d86', callback: (v) => v.toLocaleString() }, title: { display: true, text: '만원/평 (전용)', font: { size: 10.5 }, color: '#7d8ba1' } }
+    }
+  };
+  const conf = { type: 'line', data: { labels, datasets: ds }, options: cfg };
+  if (chMonth) { chMonth.data.labels = labels; chMonth.data.datasets = ds; chMonth.options = cfg; chMonth.update(); }
+  else chMonth = new Chart(byId('chartMonth'), conf);
+  byId('legendMonth').innerHTML = ds.map(d => `<span><i style="background:${d.borderColor}"></i>${esc(d.label)}</span>`).join('');
+}
+
+/* ---------- 4. 평형별 ---------- */
+function areaRows(c) {
+  const rows = c.areas.map(a => `
+    <tr>
+      <td><b>${a.label}</b> <span style="color:var(--muted);font-size:12px">${a.area}㎡</span></td>
+      <td><b>${F(a.last.price)}</b><div style="font-size:11.5px;color:var(--muted)">${dshort(a.last.date)} · ${a.last.floor}층</div></td>
+      <td>${F(a.max.price)}<div style="font-size:11.5px;color:var(--muted)">${dshort(a.max.date)}</div></td>
+      <td class="${a.vsPeak < 0 ? 'down' : 'up'}">${pct(a.vsPeak)}</td>
+      <td>${a.n1y}건 <span style="color:var(--muted);font-size:11.5px">/ ${a.nAll}</span></td>
+      <td>${F(a.jeonse)}</td>
+      <td>${a.ratio.toFixed(1)}%</td>
+      <td>${F(a.gap)}</td>
+      <td>${a.pyeong.toLocaleString()}<span style="font-size:11px;color:var(--muted)">만</span></td>
+    </tr>`).join('');
+  return `
+  <table class="ctable" style="min-width:760px">
+    <thead><tr>
+      <th style="text-align:left">평형</th><th>최근 거래</th><th>전고가</th><th>전고점 대비</th><th>최근 1년</th><th>전세 중위</th><th>전세가율</th><th>갭</th><th>평당가</th>
+    </tr></thead>
+    <tbody>${rows}</tbody>
+  </table>
+  <p style="margin:0;padding:10px 12px 14px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line-2)">
+    최근 1년 = 매매 건수(전체 건수) · 평당가는 전용면적 기준 최근 1년 평균 · 전세 중위/전세가율/갭은 같은 평형 최근 1년 계약 기준
+  </p>`;
+}
+
+function renderAreas() {
+  const cs = state.tab === 'all' ? DATA.complexes : [state.tab === 'c1' ? C1 : C2];
+  byId('areaPanels').innerHTML = cs.map((c, i) => `
+    <div class="panel-head" style="${i ? 'border-top:1px solid var(--line)' : ''}">
+      <h3><i class="dot ${c.id}" style="display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px"></i>${esc(c.name)}</h3>
+      <span class="cnt">${esc(c.addr)}</span>
+    </div>
+    <div class="tscroll">${areaRows(c)}</div>`).join('');
+}
+
+/* ---------- 5. 거래 내역 ---------- */
+function areaLabel(c, area) {
+  const a = c.areas.find(x => x.area === area);
+  return a ? a.label : area + '㎡';
+}
+
+function saleRows(c) {
+  const list = c.trades.filter(t => state.area === 'all' || t.area === state.area);
+  if (!list.length) return '';
+  return list.map(t => {
+    const cancel = t.type === '중개해제';
+    const direct = t.type.indexOf('직거래') >= 0;
+    return `<div class="trow ${cancel ? 'cancel' : ''}">
+      <span class="d">${dshort(t.date)}</span>
+      <span class="a"><b>${areaLabel(c, t.area)}</b><em>${t.area}㎡</em><span class="finline"> · ${t.floor}층</span></span>
+      <span class="fl">${t.floor}층</span>
+      <span class="p">${F(t.price)}${cancel ? '<small>해제</small>' : ''}</span>
+      <span class="t">
+        ${t.newHigh ? '<span class="badge new">신고가</span>' : ''}
+        ${cancel ? '<span class="badge cancel">해제</span>' : ''}
+        ${direct ? '<span class="badge warn">직거래</span>' : ''}
+        ${!t.newHigh && !cancel && !direct ? '<span class="badge mute">중개</span>' : ''}
+      </span>
+    </div>`;
+  }).join('');
+}
+
+function rentRows(c) {
+  const wantWolse = state.deal === 'wolse';
+  const list = c.rents.filter(r => (wantWolse ? r.rent > 0 : r.rent === 0) && (state.area === 'all' || r.area === state.area));
+  if (!list.length) return '';
+  return list.map(r => {
+    const wolse = r.rent > 0;
+    const prev = r.prev && r.prev !== r.dep ? `<small>종전 ${F(r.prev)}</small>` : '';
+    return `<div class="trow">
+      <span class="d">${dshort(r.date)}</span>
+      <span class="a"><b>${areaLabel(c, r.area)}</b><em>${r.area}㎡</em><span class="finline"> · ${r.floor}층</span></span>
+      <span class="fl">${r.floor}층</span>
+      <span class="p">${F(r.dep)}${wolse ? ' / 월 ' + r.rent + '만' : ''}${prev}</span>
+      <span class="t">
+        <span class="badge ${r.kind === '신규' ? 'ok' : 'mute'}">${r.kind}</span>
+        ${r.renewRight ? '<span class="badge warn">갱신요구권</span>' : ''}
+      </span>
+    </div>`;
+  }).join('');
+}
+
+function renderTrades() {
+  const cs = state.tab === 'all' ? DATA.complexes : [state.tab === 'c1' ? C1 : C2];
+  const heads = { sale: ['계약일', '평형', '층', '거래금액', '유형'], jeonse: ['계약일', '평형', '층', '보증금', '구분'], wolse: ['계약일', '평형', '층', '보증금 / 월세', '구분'] };
+  const h = heads[state.deal];
+  byId('tradesHead').innerHTML = h.map((x, i) => `<span style="${i === 3 ? 'text-align:right' : ''}">${x}</span>`).join('');
+  byId('tradesTitle').textContent = (state.tab === 'all' ? '두 단지' : (state.tab === 'c1' ? C1.nameShort : C2.nameShort)) +
+    ' · ' + (state.deal === 'sale' ? '매매' : state.deal === 'jeonse' ? '전세' : '월세');
+
+  let html = '', total = 0;
+  cs.forEach((c, i) => {
+    const body = state.deal === 'sale' ? saleRows(c) : rentRows(c);
+    if (!body) return;
+    total += (body.match(/class="trow/g) || []).length;
+    if (cs.length > 1) {
+      html += `<div class="panel-head" style="padding:9px 14px;${i ? 'border-top:1px solid var(--line)' : ''}">
+        <h3 style="font-size:12.5px"><i class="dot ${c.id}" style="display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px"></i>${esc(c.name)}</h3>
+        <span class="cnt">${esc(c.dong)}</span></div>`;
+    }
+    html += body;
+  });
+  byId('tradesList').innerHTML = html || '<div class="empty">조건에 맞는 거래가 없습니다. 필터를 바꿔 보세요.</div>';
+  const c = state.tab === 'all' ? null : (state.tab === 'c1' ? C1 : C2);
+  byId('tradesCount').textContent = state.deal === 'sale'
+    ? `최근 ${total}건 표시` + (c ? ` · 최근 1년 ${c.recent1y.sale}건` : '')
+    : `최근 ${total}건 표시` + (c ? ` · 최근 1년 ${state.deal === 'jeonse' ? c.recent1y.jeonse + '건 전세' : c.recent1y.wolse + '건 월세'}` : '');
+}
+
+/* ---------- filters ---------- */
+function renderChips() {
+  const box = byId('areaChips');
+  if (state.tab === 'all') {
+    box.innerHTML = '<span class="chip" style="cursor:default;background:#f1f4f9;color:#6a7484;border-color:#e2e7ee">평형 필터는 단지를 선택하면 켜집니다</span>';
+    return;
+  }
+  const c = state.tab === 'c1' ? C1 : C2;
+  box.innerHTML = ['<button class="chip" data-area="all" aria-pressed="' + (state.area === 'all') + '">전체 평형</button>']
+    .concat(c.areas.map(a => `<button class="chip" data-area="${a.area}" aria-pressed="${state.area === a.area}">${a.label}</button>`)).join('');
+  box.querySelectorAll('[data-area]').forEach(b => b.addEventListener('click', () => {
+    state.area = b.dataset.area === 'all' ? 'all' : parseFloat(b.dataset.area);
+    renderChips(); renderTrades();
+  }));
+}
+
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
+  state.tab = b.dataset.tab;
+  state.area = 'all';
+  document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+  renderYear(); renderMonth(); renderAreas(); renderChips(); renderTrades();
+  byId('trendNote').textContent = (state.tab === 'all' ? '두 단지 비교 · ' : '') + '2020~2026년 · 국토교통부 실거래 산술평균';
+}));
+
+document.querySelectorAll('[data-deal]').forEach(b => b.addEventListener('click', () => {
+  state.deal = b.dataset.deal;
+  document.querySelectorAll('[data-deal]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  renderTrades();
+}));
+
+/* ---------- sources ---------- */
+byId('srclist').innerHTML = DATA.sources.concat(DATA.extraLinks)
+  .map(s => `<li><a href="${s.url}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a></li>`).join('');
+
+/* ---------- boot ---------- */
+function boot() {
+  if (typeof Chart === 'undefined') {
+    document.querySelectorAll('.cbox').forEach(el => {
+      el.innerHTML = '<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#5d6d86;font-size:13px;text-align:center">차트 라이브러리를 불러오지 못했습니다.<br>아래 표에서 같은 수치를 확인할 수 있습니다.</div>';
+    });
+  } else {
+    Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+    Chart.defaults.color = '#5d6d86';
+    renderYear(); renderMonth();
+  }
+  renderAreas(); renderChips(); renderTrades();
+}
+if (document.readyState === 'complete') boot();
+else window.addEventListener('load', boot);
+</script>
+</body>
+</html>
