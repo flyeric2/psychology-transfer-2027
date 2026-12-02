@@ -608,10 +608,10 @@
     var data = ROWS.filter(function(r){ return state.year === "all" || String(r.y) === state.year; });
     var isAll = state.year === "all";
     var avail = wrap.clientWidth || 800;
-    var minW = isAll ? data.length * 25 + 58 : 12 * 52 + 58;
+    var minW = isAll ? data.length * 23 + 58 : 12 * 52 + 58;
     var W = Math.max(avail, minW);
-    var H = 344;
-    var pad = {l:52, r:14, t:16, b:52};
+    var H = 338;
+    var pad = {l:52, r:14, t:16, b:46};
     var pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
     var maxV = niceMax(Math.max.apply(null, data.map(function(d){ return d.v; })));
     svg.setAttribute("width", W);
@@ -671,14 +671,6 @@
 
     // x labels
     if(isAll){
-      data.forEach(function(r, idx){
-        if(r.m % 3 === 0){
-          var cx = pad.l + slot * (idx + 0.5);
-          var ml = svgEl("text", {x:cx, y:pad.t+ph+18, "text-anchor":"middle", fill:muted, "font-size":"10"});
-          ml.textContent = r.m + "월";
-          svg.appendChild(ml);
-        }
-      });
       var groups = [];
       data.forEach(function(r, idx){
         if(!groups.length || groups[groups.length-1].y !== r.y){
@@ -692,8 +684,8 @@
           svg.appendChild(svgEl("line", {x1:sx, x2:sx, y1:pad.t, y2:pad.t+ph, stroke:line, "stroke-width":1, "stroke-dasharray":"2 3"}));
         }
         var gx = pad.l + slot * (g.start + g.count / 2);
-        var yl = svgEl("text", {x:gx, y:pad.t+ph+37, "text-anchor":"middle", fill:cssVar("--ink-2"), "font-size":"11.5", "font-weight":"800"});
-        yl.textContent = g.y;
+        var yl = svgEl("text", {x:gx, y:pad.t+ph+29, "text-anchor":"middle", fill:cssVar("--ink-2"), "font-size":"12", "font-weight":"800"});
+        yl.textContent = g.y + "년";
         svg.appendChild(yl);
       });
     } else {
