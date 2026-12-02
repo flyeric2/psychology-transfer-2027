@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>layout check hongik 2</title>
+<style>html,body{margin:0;background:#222;font:12px sans-serif;color:#fff}
+.row{display:flex;gap:10px;padding:8px;align-items:flex-start}
+figure{margin:0}figcaption{color:#9cf;padding:2px 4px}
+iframe{border:0;background:#fff;display:block}</style></head><body>
+<div class="row">
+<figure><figcaption>390 — 홍익대 카드</figcaption><iframe id="f1" src="index.html?v=lc7" width="390" height="900"></iframe></figure>
+<figure><figcaption>390 — 체크리스트 하단</figcaption><iframe id="f2" src="index.html?v=lc7" width="390" height="900"></iframe></figure>
+</div>
+<script>
+document.getElementById('f1').addEventListener('load', function(){
+  try { this.contentDocument.getElementById('card-hongik').scrollIntoView({block:'start'}); } catch(e){}
+});
+document.getElementById('f2').addEventListener('load', function(){
+  try { this.contentDocument.getElementById('chk-hongik').scrollIntoView({block:'center'}); } catch(e){}
+});
+</script>
+</body></html>
