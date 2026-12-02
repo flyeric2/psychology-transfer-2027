@@ -708,8 +708,8 @@
     }
 
     el("monthlyHint").textContent = isAll
-      ? "전체 47개월 — 연도 구분선과 평균선 표시. 가로로 스크롤해 보세요."
-      : state.year + "년 12개월 — 막대 위 숫자가 판매량입니다.";
+      ? "전체 " + data.length + "개월 — 연도 구분선과 평균선 표시. 가로로 스크롤해 보세요."
+      : state.year + "년 " + data.length + "개월 — 막대 위 숫자가 판매량입니다.";
   }
   function highlight(g, on){
     var bar = g.querySelector("rect");
@@ -831,7 +831,7 @@
       '</tr>';
     });
     body.innerHTML = html;
-    el("tableCount").textContent = state.year === "all" ? "47개월" : state.year + "년 12개월";
+    el("tableCount").textContent = state.year === "all" ? rows.length + "개월" : state.year + "년 " + rows.length + "개월";
     // header arrows
     document.querySelectorAll("thead th.sortable").forEach(function(th){
       var arrow = th.querySelector(".arrow");
