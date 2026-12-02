@@ -608,7 +608,7 @@
     var data = ROWS.filter(function(r){ return state.year === "all" || String(r.y) === state.year; });
     var isAll = state.year === "all";
     var avail = wrap.clientWidth || 800;
-    var minW = isAll ? 47 * 30 + 70 : 12 * 56 + 70;
+    var minW = isAll ? data.length * 25 + 58 : 12 * 52 + 58;
     var W = Math.max(avail, minW);
     var H = 344;
     var pad = {l:52, r:14, t:16, b:52};
@@ -637,7 +637,7 @@
 
     var n = data.length;
     var slot = pw / n;
-    var bw = Math.max(6, Math.min(slot * 0.62, 34));
+    var bw = Math.max(5, Math.min(slot * 0.66, 30));
 
     data.forEach(function(r, idx){
       var cx = pad.l + slot * (idx + 0.5);
