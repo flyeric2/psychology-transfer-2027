@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>layout check (temporary)</title>
+<style>
+  body{margin:0;background:#222;font-family:sans-serif;color:#fff}
+  .lbl{padding:8px 12px;font-size:13px;background:#111;color:#8ef}
+  .frameRow{padding:10px 12px}
+  iframe{border:0;background:#fff;display:block}
+  .d{transform-origin:top left;transform:scale(.86)}
+  .d iframe{width:1440px;height:1100px}
+  .d{width:1238px;height:946px;overflow:hidden}
+  .m iframe{width:390px;height:1500px}
+</style>
+</head>
+<body>
+  <div class="lbl">DESKTOP 1440px (scaled 0.86 to fit)</div>
+  <div class="frameRow"><div class="d"><iframe src="./index.html" title="desktop"></iframe></div></div>
+  <div class="lbl">MOBILE 390px</div>
+  <div class="frameRow"><div class="m"><iframe src="./index.html" title="mobile"></iframe></div></div>
+</body>
+</html>
