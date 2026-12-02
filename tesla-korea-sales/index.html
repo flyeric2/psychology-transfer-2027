@@ -702,7 +702,7 @@
     var ay = pad.t + ph - (avg / maxV) * ph;
     if(ay > pad.t && ay < pad.t + ph){
       svg.appendChild(svgEl("line", {x1:pad.l, x2:W-pad.r, y1:ay, y2:ay, stroke:cssVar("--brand"), "stroke-width":1.2, "stroke-dasharray":"5 4", opacity:.55}));
-      var al = svgEl("text", {x:W-pad.r, y:ay-5, "text-anchor":"end", fill:cssVar("--brand"), "font-size":"10", "font-weight":"700", opacity:.9});
+      var al = svgEl("text", {x:pad.l+4, y:ay-5, "text-anchor":"start", fill:cssVar("--brand"), "font-size":"10", "font-weight":"700", opacity:.9});
       al.textContent = "평균 " + fmt(Math.round(avg)) + "대";
       svg.appendChild(al);
     }
