@@ -359,7 +359,7 @@
       <div class="card-head">
         <div>
           <h2>월별 판매량 상세 <span id="tableCount"></span></h2>
-          <p class="desc">전월 대비(MoM)와 전년 동월 대비(YoY), 연간 누적, 그 달의 특이사항을 함께 정리했습니다. 2024년 YoY는 2023년(카이즈유 기준) 대비이므로 * 표시.</p>
+          <p class="desc">전월 대비(MoM)와 전년 동월 대비(YoY), 연간 누적, 그 달의 특이사항을 함께 정리했습니다. 2024년 YoY는 2023년(카이즈유 기준) 대비이므로 * 표시. 기준월이 1~5대뿐인 달은 퍼센트 대신 배수(×N배)로 표기합니다.</p>
         </div>
         <div class="filters" id="tableFilters" role="group" aria-label="표 연도 필터">
           <button type="button" data-year="all" aria-pressed="true">전체</button>
@@ -512,8 +512,10 @@
   ROWS.forEach(function(r){
     var p = getRow(r.y, r.m-1);
     r.mom = (p && p.src === r.src) ? (r.v - p.v) / p.v * 100 : null;
+    r.momMult = (p && p.src === r.src && p.v > 0) ? r.v / p.v : null;
     var ly = getRow(r.y-1, r.m);
     r.yoy = (ly && ly.v > 0) ? (r.v - ly.v) / ly.v * 100 : null;
+    r.yoyMult = (ly && ly.v > 0) ? r.v / ly.v : null;
     r.yoyDiff = !!(ly && ly.src !== r.src);
   });
   // running cumulative & annual totals
@@ -535,6 +537,17 @@
     if(x === null || x === undefined || !isFinite(x)) return "";
     return x >= 0 ? "pos" : "neg";
   }
+  function multText(m){
+    if(m === null || m === undefined || !isFinite(m)) return "";
+    return "×" + (m >= 100 ? Math.round(m).toLocaleString("ko-KR") : m.toFixed(1)) + "배";
+  }
+  // 아주 작은 기준월(1~5대)에서 나오는 네 자리 퍼센트는 배수로 표기한다.
+  function deltaText(p, m){
+    if(p === null || p === undefined || !isFinite(p)) return "–";
+    if(p >= 999 && m !== null && m !== undefined) return multText(m);
+    return pct(p);
+  }
+  function isMult(p){ return p !== null && p !== undefined && isFinite(p) && p >= 999; }
   function srcLabel(s){ return s === "c" ? "카이즈유" : "KAIDA"; }
   function ymLabel(y,m){ return y + "년 " + (m<10 ? "0"+m : m) + "월"; }
   function compact(n){
@@ -564,8 +577,8 @@
 
   function rowTipHtml(r){
     var lines = "";
-    if(r.mom !== null) lines += '<div class="t-row"><span>전월 대비</span><b class="'+(r.mom>=0?'':'')+'">' + pct(r.mom) + '</b></div>';
-    if(r.yoy !== null) lines += '<div class="t-row"><span>전년 동월</span><b>' + pct(r.yoy) + (r.yoyDiff ? "*" : "") + '</b></div>';
+    if(r.mom !== null) lines += '<div class="t-row"><span>전월 대비</span><b>' + deltaText(r.mom, r.momMult) + '</b></div>';
+    if(r.yoy !== null) lines += '<div class="t-row"><span>전년 동월</span><b>' + deltaText(r.yoy, r.yoyMult) + (r.yoyDiff ? "*" : "") + '</b></div>';
     return '<div class="t-title">' + ymLabel(r.y, r.m) + '</div>' +
       '<div class="t-row"><span>판매량</span><b>' + fmt(r.v) + '대</b></div>' + lines +
       '<div class="t-src">' + srcLabel(r.src) + ' 기준' + (r.yoyDiff ? ' · *2023년은 카이즈유' : '') + '</div>';
@@ -804,11 +817,11 @@
     var html = "";
     rows.forEach(function(r){
       var momTxt = r.mom === null ? '<span class="empty">–</span>'
-        : '<span class="pct ' + pctClass(r.mom) + '">' + pct(r.mom) + '</span>';
+        : '<span class="pct ' + pctClass(r.mom) + '">' + deltaText(r.mom, r.momMult) + '</span>';
       var yoyTxt = r.yoy === null ? '<span class="empty">–</span>'
-        : '<span class="pct ' + pctClass(r.yoy) + '">' + pct(r.yoy) + (r.yoyDiff ? "*" : "") + '</span>';
+        : '<span class="pct ' + pctClass(r.yoy) + '">' + deltaText(r.yoy, r.yoyMult) + (r.yoyDiff ? "*" : "") + '</span>';
       html += '<tr>' +
-        '<td><span class="ym"><i class="k" style="background:' + COLORS[r.y] + '"></i>' + r.y + '. ' + (r.m<10?"0"+r.m:r.m) + '</span></td>' +
+        '<td><span class="ym"><i class="k" style="background:' + COLORS[r.y] + '"></i>' + r.y + '.' + (r.m<10?"0"+r.m:r.m) + '</span></td>' +
         '<td class="num">' + fmt(r.v) + '</td>' +
         '<td class="num">' + momTxt + '</td>' +
         '<td class="num">' + yoyTxt + '</td>' +
