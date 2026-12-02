@@ -1282,7 +1282,7 @@
     return p2(k.getUTCMonth() + 1) + "." + p2(k.getUTCDate()) + " " + p2(k.getUTCHours()) + ":" + p2(k.getUTCMinutes());
   }
 
-  /* GitHub API — 최신 커밋 시각(보조). 실패하면 null */
+  /* GitHub API — 최신 커밋 시각(보조). 실패·지연이면 null */
   function fetchCommit(){
     if (typeof fetch !== "function") return Promise.resolve(null);
     var url = "https://api.github.com/repos/flyeric2/psychology-transfer-2027/commits/main?path=index.html";
@@ -1293,6 +1293,21 @@
         return { date: j.commit.committer.date, sha: (j.sha || "").slice(0, 7) };
       })
       .catch(function(){ return null; });
+  }
+
+  /* 응답이 늦어도 버튼이 멈추지 않도록 상한을 둔다 */
+  function withTimeout(p, ms, fallback){
+    return new Promise(function(resolve){
+      var settled = false;
+      var timer = setTimeout(function(){ if (!settled){ settled = true; resolve(fallback); } }, ms);
+      p.then(function(v){
+        if (settled) return;
+        settled = true; clearTimeout(timer); resolve(v);
+      }, function(){
+        if (settled) return;
+        settled = true; clearTimeout(timer); resolve(fallback);
+      });
+    });
   }
 
   /* 같은 세션에서 자동 새로고침을 반복하지 않도록 막는다 */
@@ -1323,7 +1338,7 @@
 
     var local = signature(document.documentElement);
 
-    var pageReq = fetch(location.pathname + "?t=" + Date.now(), { cache: "no-store", credentials: "same-origin" })
+    var pageReq = withTimeout(fetch(location.pathname + "?t=" + Date.now(), { cache: "no-store", credentials: "same-origin" })
       .then(function(r){
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.text();
@@ -1332,10 +1347,9 @@
         var doc = new DOMParser().parseFromString(html, "text/html");
         if (!doc || !doc.documentElement) throw new Error("parse");
         return { sig: signature(doc.documentElement), stamp: stampOf(doc.documentElement.textContent) || stampOf(html) };
-      })
-      .catch(function(){ return null; });
+      }), 6000, null);
 
-    Promise.all([pageReq, fetchCommit()]).then(function(res){
+    Promise.all([pageReq, withTimeout(fetchCommit(), 3500, null)]).then(function(res){
       var page = res[0], api = res[1];
       var apiSub = api && api.date ? "최근 배포 " + fmtKst(api.date) + (api.sha ? " (" + api.sha + ")" : "") : "";
 
