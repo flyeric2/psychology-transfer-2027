@@ -80,6 +80,48 @@
     border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);
   }
   .topnav a:hover{background:rgba(255,255,255,.14);color:#fff;text-decoration:none}
+
+  /* ---------- 업데이트 버튼 (글래스모피즘) ---------- */
+  .topbar-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .update-btn{
+    -webkit-appearance:none;appearance:none;cursor:pointer;font-family:inherit;
+    display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+    padding:7px 14px 7px 12px;border-radius:999px;
+    font-size:12.5px;font-weight:800;letter-spacing:.01em;color:#eaf2ff;
+    border:1px solid rgba(255,255,255,.20);
+    background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.06));
+    -webkit-backdrop-filter:blur(10px) saturate(150%);
+    backdrop-filter:blur(10px) saturate(150%);
+    box-shadow:0 6px 18px rgba(3,12,28,.28), inset 0 1px 0 rgba(255,255,255,.22);
+    transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+  }
+  .update-btn:hover{
+    background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.10));
+    border-color:rgba(255,255,255,.36);transform:translateY(-1px);
+    box-shadow:0 9px 22px rgba(3,12,28,.34), inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  .update-btn:active{transform:translateY(0) scale(.985)}
+  .update-btn:focus-visible{outline:2px solid #8ab6ff;outline-offset:3px}
+  .update-btn .update-ic{display:inline-block;font-size:14px;line-height:1;transform-origin:50% 50%}
+  .update-btn.is-busy{cursor:progress}
+  .update-btn.is-busy .update-ic{animation:spin .9s linear infinite}
+  @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+  /* ---------- 토스트 ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:22px;z-index:80;
+    width:max-content;max-width:calc(100vw - 28px);
+    padding:11px 16px;border-radius:14px;
+    color:#eaf2ff;font-size:13px;font-weight:700;line-height:1.5;letter-spacing:-.01em;
+    background:rgba(11,31,58,.92);border:1px solid rgba(255,255,255,.16);
+    -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+    box-shadow:0 16px 40px rgba(3,12,28,.42);
+    transform:translateX(-50%) translateY(14px);opacity:0;pointer-events:none;
+    transition:opacity .22s ease,transform .22s ease;
+  }
+  .toast.is-show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast .toast-sub{display:block;margin-top:3px;font-size:11.5px;font-weight:600;color:#9fb3ce}
+  .toast .toast-sub:empty{display:none}
   .eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;color:#7fb2f0;margin:0 0 10px}
   h1{margin:0 0 10px;font-size:clamp(26px,4.2vw,40px);line-height:1.24;font-weight:800;letter-spacing:-.025em}
   h1 .accent{color:#8ab6ff}
@@ -363,9 +405,13 @@
     .tl-date{flex:0 0 auto}
     .chk{flex-wrap:wrap}
     .chk .due{margin-left:31px}
+    .topbar{gap:8px}
   }
   @media (max-width:520px){
     .cd-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .update-btn{padding:7px 12px 7px 10px;font-size:12px}
+    .toast{width:auto;left:14px;right:14px;transform:translateY(14px);bottom:16px}
+    .toast.is-show{transform:translateY(0)}
   }
   @media (max-width:420px){
     .count{gap:6px}
@@ -378,7 +424,7 @@
   }
   @media print{
     .hero{background:#0b1f3a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .topnav,.filters,.btn-reset{display:none!important}
+    .topnav,.filters,.btn-reset,.update-btn,.toast{display:none!important}
     .card:hover{transform:none}
   }
 </style>
@@ -389,13 +435,18 @@
   <div class="wrap">
     <div class="topbar">
       <div class="brandmark"><span class="dot"></span>입시 현황 대시보드</div>
-      <nav class="topnav" aria-label="섹션 이동">
-        <a href="#summary">핵심 요약</a>
-        <a href="#schools">대학별 카드</a>
-        <a href="#compare">비교표</a>
-        <a href="#timeline">타임라인</a>
-        <a href="#checklist">체크리스트</a>
-      </nav>
+      <div class="topbar-actions">
+        <nav class="topnav" aria-label="섹션 이동">
+          <a href="#summary">핵심 요약</a>
+          <a href="#schools">대학별 카드</a>
+          <a href="#compare">비교표</a>
+          <a href="#timeline">타임라인</a>
+          <a href="#checklist">체크리스트</a>
+        </nav>
+        <button type="button" class="update-btn" id="updateBtn" title="서버의 최신 버전인지 확인합니다" aria-label="업데이트 확인">
+          <span class="update-ic" id="updateIc" aria-hidden="true">🔄</span><span class="update-tx" id="updateTx">업데이트</span>
+        </button>
+      </div>
     </div>
     <p class="eyebrow">2027학년도 일반편입 · PSYCHOLOGY</p>
     <h1>2027학년도 <span class="accent">심리학과</span> 일반편입<br>모집 현황 대시보드</h1>
@@ -973,6 +1024,11 @@
   </div>
 </footer>
 
+<div class="toast" id="updateToast" role="status" aria-live="polite" aria-atomic="true">
+  <span class="toast-main" id="updateToastMain"></span>
+  <span class="toast-sub" id="updateToastSub"></span>
+</div>
+
 <script>
 (function(){
   "use strict";
@@ -1153,6 +1209,167 @@
       });
     }
   }
+})();
+</script>
+
+<script>
+/* ---------- 업데이트 확인 버튼 ----------
+   서버의 index.html을 캐시 없이 받아 이 페이지와 비교한다.
+   비교 기준: 기준일 텍스트 + 동적 영역을 비운 정적 텍스트 서명(길이·해시).
+   GitHub API(최신 커밋 시각)는 보조 정보다 — 실패해도 아래 비교만으로 동작한다. */
+(function(){
+  "use strict";
+
+  var btn   = document.getElementById("updateBtn");
+  var tx    = document.getElementById("updateTx");
+  var toast = document.getElementById("updateToast");
+  var tMain = document.getElementById("updateToastMain");
+  var tSub  = document.getElementById("updateToastSub");
+  if (!btn || !toast) return;
+
+  var LABEL = "업데이트";
+  var OK_MSG = "\u2705 \ucd5c\uc2e0 \uc0c1\ud0dc\uc785\ub2c8\ub2e4 \u00b7 \ub9e4\uc77c 11:55 / 18:55 \uc790\ub3d9 \uac31\uc2e0";
+  var NEW_MSG = "\ud83d\udd04 \uc0c8 \uc5c5\ub370\uc774\ud2b8\uac00 \uc788\uc5b4 \uc0c8\ub85c\uace0\uce68\ud569\ub2c8\ub2e4...";
+  var busy = false;
+  var toastTimer = 0;
+
+  function showToast(main, sub, ms){
+    tMain.textContent = main;
+    tSub.textContent = sub || "";
+    toast.classList.add("is-show");
+    clearTimeout(toastTimer);
+    if (ms) toastTimer = setTimeout(hideToast, ms);
+  }
+  function hideToast(){ toast.classList.remove("is-show"); }
+
+  function setBusy(on){
+    busy = on;
+    btn.classList.toggle("is-busy", on);
+    btn.setAttribute("aria-busy", on ? "true" : "false");
+    tx.textContent = on ? "\ud655\uc778 \uc911..." : LABEL;
+  }
+
+  /* 기준일 문구 추출: "기준일 2026.12.01 18:55 확인" → "2026.12.01 18:55" */
+  function stampOf(text){
+    var m = /\uae30\uc900\uc77c\s*([0-9]{4}\.[0-9]{2}\.[0-9]{2}\s+[0-9]{1,2}:[0-9]{2})/.exec(text || "");
+    return m ? m[1].replace(/\s+/g, " ") : "";
+  }
+
+  /* JS가 계속 다시 쓰는 영역 — 비교에서 뺀다(시각 표시, D-day, 진행률 등) */
+  var DYNAMIC = ["cdD", "cdH", "cdM", "cdS", "cdLabel", "cdPill", "cdPillText", "cdNote",
+                 "nowKst", "msList", "progBar", "progText", "progPct", "noResults",
+                 "updateBtn", "updateTx", "updateToast", "updateToastMain", "updateToastSub"];
+
+  function signature(root){
+    var c = root.cloneNode(true);
+    var drop = c.querySelectorAll("script,style,noscript");
+    for (var i = 0; i < drop.length; i++){ drop[i].parentNode.removeChild(drop[i]); }
+    for (var j = 0; j < DYNAMIC.length; j++){
+      var n = c.querySelector("#" + DYNAMIC[j]);
+      if (n) n.textContent = "";
+    }
+    var t = (c.textContent || "").replace(/\s+/g, " ").trim();
+    var h = 5381;
+    for (var k = 0; k < t.length; k++){ h = ((h << 5) + h + t.charCodeAt(k)) | 0; }
+    return { len: t.length, hash: (h >>> 0).toString(36) };
+  }
+
+  function fmtKst(iso){
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    var k = new Date(d.getTime() + 9 * 3600 * 1000);
+    function p2(n){ return (n < 10 ? "0" : "") + n; }
+    return p2(k.getUTCMonth() + 1) + "." + p2(k.getUTCDate()) + " " + p2(k.getUTCHours()) + ":" + p2(k.getUTCMinutes());
+  }
+
+  /* GitHub API — 최신 커밋 시각(보조). 실패하면 null */
+  function fetchCommit(){
+    if (typeof fetch !== "function") return Promise.resolve(null);
+    var url = "https://api.github.com/repos/flyeric2/psychology-transfer-2027/commits/main?path=index.html";
+    return fetch(url, { cache: "no-store", headers: { "Accept": "application/vnd.github+json" } })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){
+        if (!j || !j.commit || !j.commit.committer || !j.commit.committer.date) return null;
+        return { date: j.commit.committer.date, sha: (j.sha || "").slice(0, 7) };
+      })
+      .catch(function(){ return null; });
+  }
+
+  /* 같은 세션에서 자동 새로고침을 반복하지 않도록 막는다 */
+  var GUARD = "psych2027-update-reload";
+  function canReload(){
+    var now = Date.now(), list = [];
+    try { list = JSON.parse(sessionStorage.getItem(GUARD) || "[]") || []; } catch (e){ list = []; }
+    list = list.filter(function(t){ return now - t < 60000; });
+    try { sessionStorage.setItem(GUARD, JSON.stringify(list)); } catch (e){}
+    return list.length < 2;
+  }
+  function markReload(){
+    var list = [];
+    try { list = JSON.parse(sessionStorage.getItem(GUARD) || "[]") || []; } catch (e){ list = []; }
+    list.push(Date.now());
+    try { sessionStorage.setItem(GUARD, JSON.stringify(list.slice(-5))); } catch (e){}
+  }
+
+  function reloadNow(){
+    markReload();
+    location.replace(location.pathname + "?v=" + Date.now());
+  }
+
+  function check(){
+    if (busy) return;
+    setBusy(true);
+    hideToast();
+
+    var local = signature(document.documentElement);
+
+    var pageReq = fetch(location.pathname + "?t=" + Date.now(), { cache: "no-store", credentials: "same-origin" })
+      .then(function(r){
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.text();
+      })
+      .then(function(html){
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        if (!doc || !doc.documentElement) throw new Error("parse");
+        return { sig: signature(doc.documentElement), stamp: stampOf(doc.documentElement.textContent) || stampOf(html) };
+      })
+      .catch(function(){ return null; });
+
+    Promise.all([pageReq, fetchCommit()]).then(function(res){
+      var page = res[0], api = res[1];
+      var apiSub = api && api.date ? "최근 배포 " + fmtKst(api.date) + (api.sha ? " (" + api.sha + ")" : "") : "";
+
+      if (!page){
+        setBusy(false);
+        showToast("\u26a0\ufe0f \uc11c\ubc84 \ubc84\uc804\uc744 \ud655\uc778\ud558\uc9c0 \ubabb\ud588\uc5b4\uc694",
+                  (apiSub ? apiSub + " \u00b7 " : "") + "\uc7a0\uc2dc \ud6c4 \ub2e4\uc2dc \ub20c\ub7ec \uc8fc\uc138\uc694", 3500);
+        return;
+      }
+
+      var changed = page.sig.hash !== local.hash || page.sig.len !== local.len;
+      var stampSub = page.stamp ? "서버 기준일 " + page.stamp : "";
+      var detail = [stampSub, apiSub].filter(Boolean).join(" \u00b7 ");
+
+      if (!changed){
+        setBusy(false);
+        showToast(OK_MSG, detail, 3500);
+        return;
+      }
+
+      if (canReload()){
+        showToast(NEW_MSG, stampSub, 0);   /* '확인 중' 상태를 유지한 채 새로고침 */
+        setTimeout(reloadNow, 800);
+      } else {
+        setBusy(false);
+        showToast(OK_MSG, "방금 새로고침했지만 서버 응답이 조금 달라요 · 잠시 뒤 다시 눌러 주세요", 4000);
+      }
+    }).catch(function(){
+      setBusy(false);
+      showToast("\u26a0\ufe0f \uc5c5\ub370\uc774\ud2b8\ub97c \ud655\uc778\ud558\uc9c0 \ubabb\ud588\uc5b4\uc694", "\ub124\ud2b8\uc6cc\ud06c\ub97c \ud655\uc778\ud55c \ub4a4 \ub2e4\uc2dc \ub204\ub7ec \uc8fc\uc138\uc694", 3500);
+    });
+  }
+
+  btn.addEventListener("click", check);
 })();
 </script>
 </body>
