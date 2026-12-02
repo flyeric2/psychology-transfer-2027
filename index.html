@@ -1232,6 +1232,7 @@
   var NEW_MSG = "\ud83d\udd04 \uc0c8 \uc5c5\ub370\uc774\ud2b8\uac00 \uc788\uc5b4 \uc0c8\ub85c\uace0\uce68\ud569\ub2c8\ub2e4...";
   var busy = false;
   var toastTimer = 0;
+  var checkSeq = 0;
 
   function showToast(main, sub, ms){
     tMain.textContent = main;
@@ -1332,12 +1333,23 @@
     location.replace(location.pathname + "?v=" + Date.now());
   }
 
+  /* 결과는 페이지 비교만으로 바로 보여주고, GitHub 커밋 정보는 도착하면 덧붙인다 */
   function check(){
     if (busy) return;
     setBusy(true);
     hideToast();
+    var seq = ++checkSeq;
 
     var local = signature(document.documentElement);
+    var apiReq = withTimeout(fetchCommit(), 4000, null);
+
+    function later(sub){
+      /* 토스트가 아직 떠 있을 때만 커밋 정보를 덧붙인다 */
+      if (seq !== checkSeq || !sub) return;
+      if (!toast.classList.contains("is-show")) return;
+      var now = tSub.textContent;
+      tSub.textContent = now ? now + " \u00b7 " + sub : sub;
+    }
 
     var pageReq = withTimeout(fetch(location.pathname + "?t=" + Date.now(), { cache: "no-store", credentials: "same-origin" })
       .then(function(r){
@@ -1350,24 +1362,25 @@
         return { sig: signature(doc.documentElement), stamp: stampOf(doc.documentElement.textContent) || stampOf(html) };
       }), 6000, null);
 
-    Promise.all([pageReq, withTimeout(fetchCommit(), 3500, null)]).then(function(res){
-      var page = res[0], api = res[1];
-      var apiSub = api && api.date ? "index.html 최근 커밋 " + fmtKst(api.date) + (api.sha ? " (" + api.sha + ")" : "") : "";
+    pageReq.then(function(page){
+      if (seq !== checkSeq) return;
 
       if (!page){
         setBusy(false);
-        showToast("\u26a0\ufe0f \uc11c\ubc84 \ubc84\uc804\uc744 \ud655\uc778\ud558\uc9c0 \ubabb\ud588\uc5b4\uc694",
-                  (apiSub ? apiSub + " \u00b7 " : "") + "\uc7a0\uc2dc \ud6c4 \ub2e4\uc2dc \ub20c\ub7ec \uc8fc\uc138\uc694", 3500);
+        showToast("\u26a0\ufe0f \uc11c\ubc84 \ubc84\uc804\uc744 \ud655\uc778\ud558\uc9c0 \ubabb\ud588\uc5b4\uc694", "\uc7a0\uc2dc \ud6c4 \ub2e4\uc2dc \ub20c\ub7ec \uc8fc\uc138\uc694", 3500);
         return;
       }
 
       var changed = page.sig.hash !== local.hash || page.sig.len !== local.len;
       var stampSub = page.stamp ? "서버 기준일 " + page.stamp : "";
-      var detail = [stampSub, apiSub].filter(Boolean).join(" \u00b7 ");
 
       if (!changed){
         setBusy(false);
-        showToast(OK_MSG, detail, 3500);
+        showToast(OK_MSG, stampSub, 3500);
+        apiReq.then(function(api){
+          if (!api || !api.date) return;
+          later("index.html 최근 커밋 " + fmtKst(api.date) + (api.sha ? " (" + api.sha + ")" : ""));
+        });
         return;
       }
 
@@ -1378,9 +1391,6 @@
         setBusy(false);
         showToast(OK_MSG, "방금 새로고침했지만 서버 응답이 조금 달라요 · 잠시 뒤 다시 눌러 주세요", 4000);
       }
-    }).catch(function(){
-      setBusy(false);
-      showToast("\u26a0\ufe0f \uc5c5\ub370\uc774\ud2b8\ub97c \ud655\uc778\ud558\uc9c0 \ubabb\ud588\uc5b4\uc694", "\ub124\ud2b8\uc6cc\ud06c\ub97c \ud655\uc778\ud55c \ub4a4 \ub2e4\uc2dc \ub204\ub7ec \uc8fc\uc138\uc694", 3500);
     });
   }
 
