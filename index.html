@@ -1282,13 +1282,14 @@
     return p2(k.getUTCMonth() + 1) + "." + p2(k.getUTCDate()) + " " + p2(k.getUTCHours()) + ":" + p2(k.getUTCMinutes());
   }
 
-  /* GitHub API — 최신 커밋 시각(보조). 실패·지연이면 null */
+  /* GitHub API — index.html의 최신 커밋 시각(보조). 실패·지연이면 null */
   function fetchCommit(){
     if (typeof fetch !== "function") return Promise.resolve(null);
-    var url = "https://api.github.com/repos/flyeric2/psychology-transfer-2027/commits/main?path=index.html";
+    var url = "https://api.github.com/repos/flyeric2/psychology-transfer-2027/commits?path=index.html&per_page=1";
     return fetch(url, { cache: "no-store", headers: { "Accept": "application/vnd.github+json" } })
       .then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(j){
+      .then(function(list){
+        var j = list && list[0];
         if (!j || !j.commit || !j.commit.committer || !j.commit.committer.date) return null;
         return { date: j.commit.committer.date, sha: (j.sha || "").slice(0, 7) };
       })
@@ -1351,7 +1352,7 @@
 
     Promise.all([pageReq, withTimeout(fetchCommit(), 3500, null)]).then(function(res){
       var page = res[0], api = res[1];
-      var apiSub = api && api.date ? "최근 배포 " + fmtKst(api.date) + (api.sha ? " (" + api.sha + ")" : "") : "";
+      var apiSub = api && api.date ? "index.html 최근 커밋 " + fmtKst(api.date) + (api.sha ? " (" + api.sha + ")" : "") : "";
 
       if (!page){
         setBusy(false);
