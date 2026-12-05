@@ -130,6 +130,7 @@
 
   /* charts */
   .charts{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+  .charts-2{grid-template-columns:1fr 1.1fr}
   .chartbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 10px;box-shadow:var(--shadow-sm)}
   .chartbox h3{font-size:13.5px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
   .chartbox h3 span{font-size:11px;font-weight:600;color:var(--muted)}
@@ -179,7 +180,7 @@
 
   @media (max-width:1080px){
     .kpis{grid-template-columns:repeat(3,1fr)}
-    .charts{grid-template-columns:1fr}
+    .charts,.charts-2{grid-template-columns:1fr}
     .rgrid{grid-template-columns:repeat(2,1fr)}
   }
   @media (max-width:760px){
@@ -212,7 +213,7 @@
   <div class="wrap">
     <h1>성복동 · 서원마을 아파트 매매가 모니터</h1>
     <div class="sub">용인시 수지구 <b>성복동 전체 24개 단지</b> + <b>상현동 서원마을 4개 단지</b> · 평형 98개 · 국토교통부 실거래가(아파트하다 API) 기반</div>
-    <div class="stamp"><span class="dot"></span>집계 기준일 2026.12.05 · 실거래 계약일 2026-12-04까지 · 갱신 2026-12-05 14:43</div>
+    <div class="stamp"><span class="dot"></span>집계 기준일 2026.12.05 · 실거래 계약일 2026-12-04까지 · 갱신 2026-12-05 14:46</div>
     <div class="kpis" id="kpis"></div>
   </div>
 </header>
@@ -314,7 +315,7 @@
   const cls = v => v==null ? 'flat' : (v>0.05?'up':(v<-0.05?'down':'flat'));
 
   // ---------------- load
-  fetch('data.json?v=202612051443', {cache:'no-store'}).then(r=>{
+  fetch('data.json?v=202612051446', {cache:'no-store'}).then(r=>{
     if(!r.ok) throw new Error('HTTP '+r.status);
     return r.json();
   }).then(d=>{ D=d; boot(); }).catch(e=>{
@@ -341,6 +342,7 @@
     const key = {
       pp: (x)=>-(x.b.pp1y||0), pp_asc:(x)=>x.b.pp1y||0, price:(x)=>-(x.b.last.price||0),
       med: (x)=>-(x.b.med1y||0), trades:(x)=>-(x.b.n1y||0), recovery:(x)=>-(x.b.vsPeak==null?-999:x.b.vsPeak),
+      ratio:(x)=>-(x.b.ratio==null?-999:x.b.ratio), label:(x)=>x.b.label,
       built:(x)=>-(x.c.built||0), built_asc:(x)=>x.c.built||0, name:(x)=>x.c.name
     }[S.sort] || ((x)=>-(x.b.pp1y||0));
     return list.sort((a,b)=> key(a)-key(b) || (a.c.name>b.c.name?1:-1));
@@ -387,7 +389,7 @@
     $('#pins').innerHTML = '<span style="font-size:12px;color:var(--muted);font-weight:700">주력 단지</span>' +
       D.complexes.filter(c=>c.pin).map(c=>`<button class="pin" data-sel="${c.id}"><span class="pt">${c.dong}</span>${c.nameShort} →</button>`).join('') +
       `<button class="pin" data-sel="${topBy('pp')}"><span class="pt" style="background:#b45309">평당가 1위</span>${D.complexes.find(c=>c.id===topBy('pp')).nameShort}</button>` +
-      `<button class="pin" data-sel="${topBy('trades')}"><span class="pt" style="background:#0f7a5a">거래 1위</span>${D.complexes.find(c=>c.id===topBy('trades')).nameShort}</button>`;
+      `<button class="pin" data-sel="${topBy('trades')}"><span class="pt" style="background:#0f7a5a">거래 최다</span>${D.complexes.find(c=>c.id===topBy('trades')).nameShort}</button>`;
 
     $('#links').innerHTML = D.sources.concat(D.extraLinks||[]).map(s=>`<a href="${s.url}" target="_blank" rel="noopener">${s.label} ↗</a>`).join('');
 
@@ -536,7 +538,7 @@
             return [ d._n, `준공 ${d.x}년 · 평당 ${ppf(d.y)}만`, `최근 ${eok(d._p)} (${dt(d._d)})`,
                      `1년 ${d._t}건 · 전고점 ${pct(d._v)}` ]; } } } },
         scales:{ x:{ title:{display:true,text:'준공연도',font:{size:11}}, grid:{color:'#eef2f8'},
-                     ticks:{ stepSize:2, font:{size:10} } },
+                     ticks:{ stepSize:2, font:{size:10}, callback:v=>String(v) } },
                  y:{ title:{display:true,text:'전용 평당가(만원)',font:{size:11}}, grid:{color:'#eef2f8'},
                      ticks:{ font:{size:10}, callback:v=>v.toLocaleString() } } },
         onHover:(e,els)=>{ e.native.target.style.cursor = els.length?'pointer':'default'; } }
@@ -613,7 +615,7 @@
         <div class="chartbox"><h3>연도별 매매 중위 · 전세 중위 <span>막대=매매, 선=전세</span></h3><div class="cwrap"><canvas id="dYear"></canvas></div></div>
         <div class="chartbox"><h3>최근 36개월 매매 중위가 · 평당가 <span>선=중위가(억), 점선=평당가</span></h3><div class="cwrap"><canvas id="dMon"></canvas></div></div>
       </div>
-      <div class="charts" style="margin-top:14px;grid-template-columns:1fr 1.1fr">
+      <div class="charts charts-2" style="margin-top:14px">
         <div class="chartbox"><h3>분기 전세가율 <span>전세보증금 중위 ÷ 매매 중위</span></h3><div class="cwrap"><canvas id="dRatio"></canvas></div></div>
         <div class="chartbox">
           <h3>실거래 내역 <span id="dtCount"></span>
