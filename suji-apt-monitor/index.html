@@ -29,7 +29,7 @@
     --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:132px}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;
     letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
   a{color:var(--brand);text-decoration:none}
@@ -197,6 +197,7 @@
     .cwrap,.cwrap.tall{height:320px}
     input[type=search]{max-width:none;flex:1 1 100%}
     .controls{position:static}
+    html{scroll-padding-top:0}
     .toTop{right:10px;bottom:10px;padding:9px 12px;font-size:11.5px}
     .cards{padding-bottom:52px}
     .detail{padding-bottom:20px}
@@ -220,7 +221,7 @@
   <div class="wrap">
     <h1>성복동 · 서원마을 아파트 매매가 모니터</h1>
     <div class="sub">용인시 수지구 <b>성복동 전체 24개 단지</b> + <b>상현동 서원마을 4개 단지</b> · 평형 98개 · 국토교통부 실거래가(아파트하다 API) 기반</div>
-    <div class="stamp"><span class="dot"></span>집계 기준일 2026.12.05 · 실거래 계약일 2026-12-04까지 · 갱신 2026-12-05 14:56</div>
+    <div class="stamp"><span class="dot"></span>집계 기준일 2026.12.05 · 실거래 계약일 2026-12-04까지 · 갱신 2026-12-05 14:58</div>
     <div class="kpis" id="kpis"></div>
   </div>
 </header>
@@ -323,7 +324,7 @@
   const cls = v => v==null ? 'flat' : (v>0.05?'up':(v<-0.05?'down':'flat'));
 
   // ---------------- load
-  fetch('data.json?v=202612051456', {cache:'no-store'}).then(r=>{
+  fetch('data.json?v=202612051458', {cache:'no-store'}).then(r=>{
     if(!r.ok) throw new Error('HTTP '+r.status);
     return r.json();
   }).then(d=>{ D=d; boot(); }).catch(e=>{
