@@ -3,5 +3,9 @@
 <style>html,body{margin:0;background:#a8b3c4;font-family:system-ui}</style></head>
 <body>
 <iframe id="f" src="./index.html?m=1" style="width:390px;height:820px;border:0;display:block;margin:0 auto;background:#fff"></iframe>
-<script>if(location.hash)document.getElementById('f').src='./index.html?m=1'+location.hash;</script>
+<script>
+var p=new URLSearchParams(location.search), f=document.getElementById('f');
+f.onload=function(){ var y=+(p.get('y')||0); if(y) f.contentWindow.scrollTo(0,y); };
+if(location.hash) f.src='./index.html?m=1'+location.hash;
+</script>
 </body></html>
