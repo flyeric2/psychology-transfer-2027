@@ -221,7 +221,7 @@
   <div class="wrap">
     <h1>버들치마을 · 서원마을 아파트 매매가 모니터</h1>
     <div class="sub">용인시 수지구 <b>성복동 버들치마을 7개 단지</b> + <b>상현동 서원마을 4개 단지</b> · 평형 43개 · 국토교통부 실거래가(아파트하다 API) 기반</div>
-    <div class="stamp"><span class="dot"></span>집계 기준일 2026.12.09 · 실거래 계약일 2026-12-08까지 · 갱신 2026-12-09 18:56</div>
+    <div class="stamp"><span class="dot"></span>집계 기준일 2026.12.09 · 실거래 계약일 2026-12-08까지 · 갱신 2026-12-09 20:00</div>
     <div class="kpis" id="kpis"></div>
   </div>
 </header>
@@ -261,6 +261,36 @@
     <div class="chartbox">
       <h3>권역별 기준선 vs 최근 실거래 · 1년 중위 <span id="benchChartSub">버들치·서원마을 84㎡ 중위가와 함께 비교 (단위: 억원)</span></h3>
       <div class="cwrap" style="height:310px"><canvas id="benchChart"></canvas></div>
+    </div>
+  </section>
+
+  <section id="sujiHotSec" hidden>
+    <div class="sec-head">
+      <h2>수지구 거래량 급증 · 매매가 급상승 단지</h2>
+      <div class="desc" id="surgeDesc">수지구 전체 활성 단지 대상 · 최근 90일 vs 직전 9개월 실거래 비교</div>
+    </div>
+    <div class="panel">
+      <div class="tnote" style="align-items:center">
+        <div class="tabs" id="surgeTabs" role="group" aria-label="수지구 급등·급증 기준">
+          <button data-st="vol" aria-pressed="true">🔥 거래량 급증</button>
+          <button data-st="price" aria-pressed="false">📈 매매가 급상승</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <select id="surgeDong" aria-label="법정동 필터">
+            <option value="all">수지구 전체 동</option>
+            <option value="풍덕천동">풍덕천동</option>
+            <option value="죽전동">죽전동</option>
+            <option value="동천동">동천동</option>
+            <option value="신봉동">신봉동</option>
+            <option value="성복동">성복동</option>
+            <option value="상현동">상현동</option>
+          </select>
+          <span id="surgeInfo" style="font-size:12px;color:var(--muted)"></span>
+        </div>
+      </div>
+      <div class="tscroll"><table class="cmp" id="surgeTbl" style="min-width:860px"><thead></thead><tbody></tbody></table></div>
+      <div class="cards" id="surgeCards"></div>
+      <div class="empty" id="surgeEmpty" hidden>해당 동에 조건을 충족하는 단지가 없습니다.</div>
     </div>
   </section>
 
@@ -342,7 +372,7 @@
   const cls = v => v==null ? 'flat' : (v>0.05?'up':(v<-0.05?'down':'flat'));
 
   // ---------------- load
-  fetch('data.json?v=202612091856', {cache:'no-store'}).then(r=>{
+  fetch('data.json?v=202612092000', {cache:'no-store'}).then(r=>{
     if(!r.ok) throw new Error('HTTP '+r.status);
     return r.json();
   }).then(d=>{ D=d; boot(); }).catch(e=>{
@@ -422,6 +452,7 @@
 
     bind();
     renderBench();
+    renderSujiSurge();
     render();
     // 깊은 링크: #c=41465-283
     const m = location.hash.match(/c=([\w-]+)/);
@@ -468,6 +499,80 @@
           <div><div class="k">버들치·서원 대비</div><div class="v">${b.diffLocal!=null?('+'+(b.diffLocal/10000).toFixed(1)+'억'):'-'}</div></div>
         </div></div>`;
     }).join('');
+  }
+
+  function renderSujiSurge(){
+    const sg = D.sujiSurge;
+    if(!sg) return;
+    $('#sujiHotSec').hidden = false;
+    $('#surgeDesc').textContent = `수지구 전체 활성 ${sg.scanned}개 단지(100세대↑) 대상 · 최근 90일(${dt(sg.from90d)}~) vs 직전 9개월 비교`;
+    let tab = 'vol', dong = 'all';
+
+    function draw(){
+      [...$('#surgeTabs').children].forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.st===tab)));
+      const raw = tab==='vol' ? (sg.volumeSurge||[]) : (sg.priceSurge||[]);
+      const rows = dong==='all' ? raw : raw.filter(x=>x.dong===dong);
+      $('#surgeInfo').textContent = tab==='vol'
+        ? '최근 90일 6건↑ · 월평균 거래량 배수순'
+        : '동일 평형 최근 90일 2건↑ · 직전 9개월 3건↑ 중위가 상승률순';
+      $('#surgeEmpty').hidden = rows.length > 0;
+      $('#surgeTbl').hidden = rows.length === 0;
+
+      if(tab==='vol'){
+        $('#surgeTbl thead').innerHTML = `<tr>
+          <th class="l">순위</th><th class="l">단지 (법정동)</th><th>세대수 · 준공</th>
+          <th>최근 90일</th><th>직전 9개월</th><th>거래량 배수</th><th>최근 실거래</th>
+        </tr>`;
+        $('#surgeTbl tbody').innerHTML = rows.map((x,i)=>`<tr style="cursor:default">
+          <td class="l"><b>${i+1}</b></td>
+          <td class="l"><div class="cnm">${x.name} <span class="rg" style="background:#0b1f3a">${x.dong}</span></div></td>
+          <td>${x.households.toLocaleString()}세대<div class="sub">${x.built}년</div></td>
+          <td><b>${x.r90}건</b><div class="sub">월 ${x.r90m}건</div></td>
+          <td>${x.p275}건<div class="sub">월 ${x.p275m}건</div></td>
+          <td class="chg up"><b>${x.ratio.toFixed(2)}배</b></td>
+          <td><span class="price">${eok(x.lastPrice)}</span><div class="sub">${dt(x.lastDate)} · ${x.lastArea}㎡ ${x.lastFloor||'-'}층</div></td>
+        </tr>`).join('');
+        $('#surgeCards').innerHTML = rows.map((x,i)=>`<div class="mcard" style="cursor:default">
+          <div class="r1"><div><div class="nm">${i+1}. ${x.name}</div>
+            <div class="meta">${x.dong} · ${x.households.toLocaleString()}세대 · ${x.built}년</div></div>
+            <div class="pr up">${x.ratio.toFixed(2)}배<div class="sub">월 ${x.p275m}→${x.r90m}건</div></div></div>
+          <div class="g">
+            <div><div class="k">최근 90일</div><div class="v">${x.r90}건</div></div>
+            <div><div class="k">직전 9개월</div><div class="v">${x.p275}건</div></div>
+            <div><div class="k">최근 거래 (${x.lastArea}㎡)</div><div class="v">${eokShort(x.lastPrice)}</div></div>
+          </div></div>`).join('');
+      } else {
+        $('#surgeTbl thead').innerHTML = `<tr>
+          <th class="l">순위</th><th class="l">단지 (법정동)</th><th>급상승 평형</th>
+          <th>직전 9개월 중위</th><th>최근 90일 중위</th><th>상승률</th><th>최근 실거래</th>
+        </tr>`;
+        $('#surgeTbl tbody').innerHTML = rows.map((x,i)=>`<tr style="cursor:default">
+          <td class="l"><b>${i+1}</b></td>
+          <td class="l"><div class="cnm">${x.name} <span class="rg" style="background:#0b1f3a">${x.dong}</span>${x.newHigh?'<span class="pill hi">신고가</span>':''}</div>
+            <div class="cmeta">${x.households.toLocaleString()}세대 · ${x.built}년</div></td>
+          <td><b>${x.area}㎡</b><div class="sub">90일 ${x.r90}건 / 이전 ${x.p275}건</div></td>
+          <td>${eok(x.med275)}</td>
+          <td><b>${eok(x.med90)}</b></td>
+          <td class="chg up"><b>+${x.pct.toFixed(1)}%</b></td>
+          <td><span class="price">${eok(x.lastPrice)}</span><div class="sub">${dt(x.lastDate)} · ${x.lastFloor||'-'}층</div></td>
+        </tr>`).join('');
+        $('#surgeCards').innerHTML = rows.map((x,i)=>`<div class="mcard" style="cursor:default">
+          <div class="r1"><div><div class="nm">${i+1}. ${x.name} (${x.area}㎡) ${x.newHigh?'<span class="pill hi">신고가</span>':''}</div>
+            <div class="meta">${x.dong} · ${x.households.toLocaleString()}세대 · ${x.built}년</div></div>
+            <div class="pr up">+${x.pct.toFixed(1)}%<div class="sub">${eokShort(x.med275)}→${eokShort(x.med90)}</div></div></div>
+          <div class="g">
+            <div><div class="k">직전 9개월 중위</div><div class="v">${eokShort(x.med275)}</div></div>
+            <div><div class="k">최근 90일 중위</div><div class="v">${eokShort(x.med90)}</div></div>
+            <div><div class="k">최근 거래</div><div class="v">${eokShort(x.lastPrice)}</div></div>
+          </div></div>`).join('');
+      }
+    }
+    $('#surgeTabs').addEventListener('click', e=>{
+      const b=e.target.closest('button[data-st]'); if(!b) return;
+      tab=b.dataset.st; draw();
+    });
+    $('#surgeDong').addEventListener('change', e=>{ dong=e.target.value; draw(); });
+    draw();
   }
 
   function topBy(kind){
