@@ -259,8 +259,8 @@
     .theme{flex:0 0 auto;min-height:42px;justify-content:center}
     .table-scroll{max-height:none;-webkit-overflow-scrolling:touch}
     .bcwrap{min-width:0}
+    .rdwrap{width:calc(100vw - 62px)}
     .rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .blist{flex-wrap:nowrap}
     .toast{width:auto;left:14px;right:14px;max-width:none;transform:translateY(14px);bottom:16px}
     .toast.is-show{transform:translateY(0)}
   }
@@ -542,9 +542,9 @@
                  '<span class="rv">' + fmt(x[1]) + '</span></div>';
     });
     return '<tr class="rank-detail" data-detail="' + key + '"' + (state.open[key] ? "" : " hidden") + '>' +
-      '<td colspan="9"><div class="rdhead">' + key.replace("-", ".") + ' 수입 브랜드 신규등록 1~10위' +
+      '<td colspan="9"><div class="rdwrap"><div class="rdhead">' + key.replace("-", ".") + ' 수입 브랜드 신규등록 1~10위' +
       (rk.t ? ' · 테슬라 <b>' + rk.t + '위</b>' : '') + '</div>' +
-      '<div class="rgrid">' + items + '</div></td></tr>';
+      '<div class="rgrid">' + items + '</div></div></td></tr>';
   }
 
   function drawTable(){
