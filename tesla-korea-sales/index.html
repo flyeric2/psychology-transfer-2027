@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>한국 테슬라 월별 판매량 대시보드 (2023–2026)</title>
-<meta name="description" content="2023년 1월부터 2026년 11월까지 한국 테슬라 신규 등록(판매) 대수를 월별 상세 표로. 카이즈유·KAIDA 기준, 2026.12.02 갱신.">
+<meta name="description" content="2023년 1월부터 2026년 11월까지 한국 테슬라 신규 등록(판매) 대수와 월별 수입 브랜드 순위(1~10위)를 상세 표로. 카이즈유·KAIDA·DataFact 기준, 2026.12.02 갱신.">
 <meta name="theme-color" content="#0b0f17">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
 <style>
@@ -165,7 +165,7 @@
 
   /* table */
   .table-scroll{overflow:auto;max-height:calc(100vh - 230px);min-height:300px;border:1px solid var(--line);border-radius:12px;margin-top:8px}
-  table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;min-width:680px}
+  table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;min-width:1060px}
   thead th{
     position:sticky;top:0;z-index:2;background:var(--surface-2);text-align:left;
     font-size:11.5px;letter-spacing:.02em;color:var(--muted);font-weight:800;
@@ -191,6 +191,53 @@
   tbody tr.year-total td{border-top:1px solid var(--line)}
   .empty{color:var(--muted);font-size:12px}
 
+  /* 브랜드 순위 */
+  .rank-badge{
+    display:inline-flex;align-items:center;justify-content:center;min-width:46px;
+    font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;
+    padding:3px 8px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface-2);color:var(--ink-2);white-space:nowrap;
+  }
+  .rank-badge.r1{background:#fef3c7;border-color:#fcd34d;color:#92400e}
+  .rank-badge.r2{background:#e2e8f0;border-color:#cbd5e1;color:#334155}
+  .rank-badge.r3{background:#fde8dc;border-color:#fdba74;color:#9a3412}
+  html[data-theme="dark"] .rank-badge.r1{background:#2b2410;border-color:#7c5a12;color:#fbbf24}
+  html[data-theme="dark"] .rank-badge.r2{background:#1d2635;border-color:#3b4a60;color:#cbd5e1}
+  html[data-theme="dark"] .rank-badge.r3{background:#2a1a12;border-color:#7c4a24;color:#fdba74}
+  .bcwrap{display:flex;flex-direction:column;gap:5px;min-width:238px}
+  .blist{display:flex;flex-wrap:wrap;gap:4px}
+  .bchip{
+    display:inline-flex;align-items:center;gap:5px;font-size:11.5px;line-height:1.5;color:var(--ink-2);
+    background:var(--surface-2);border:1px solid var(--line-2);border-radius:7px;padding:2px 7px;white-space:nowrap;
+  }
+  .bchip b{font-weight:800;color:var(--muted);font-size:10.5px}
+  .bchip em{font-style:normal;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+  .bchip.is-tesla{background:var(--brand-soft);border-color:rgba(225,29,46,.35)}
+  .bchip.is-tesla b,.bchip.is-tesla em{color:var(--brand)}
+  .expand-btn{
+    align-self:flex-start;appearance:none;cursor:pointer;font:inherit;font-size:11.5px;font-weight:700;
+    color:var(--muted);background:transparent;border:1px dashed var(--line);border-radius:7px;
+    padding:1px 8px;line-height:1.7;
+  }
+  .expand-btn:hover{color:var(--ink);border-color:var(--muted);background:var(--surface-2)}
+  .expand-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  tbody tr.row{cursor:pointer}
+  tbody tr.row.is-open{background:var(--surface-2)}
+  tr.rank-detail td{background:var(--surface-2);padding:10px 12px;border-bottom:1px solid var(--line)}
+  tr.rank-detail[hidden]{display:none}
+  .rdhead{font-size:11.5px;color:var(--muted);font-weight:700;margin:0 0 8px}
+  .rdhead b{color:var(--brand)}
+  .rgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .ritem{
+    display:flex;align-items:center;gap:8px;font-size:12px;padding:6px 9px;border-radius:9px;
+    background:var(--surface);border:1px solid var(--line-2);min-width:0;
+  }
+  .ritem .rr{min-width:15px;text-align:right;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;font-size:11px}
+  .ritem .rb{flex:1 1 auto;font-weight:700;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ritem .rv{font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+  .ritem.is-tesla{border-color:rgba(225,29,46,.45);background:var(--brand-soft)}
+  .ritem.is-tesla .rb,.ritem.is-tesla .rv,.ritem.is-tesla .rr{color:var(--brand)}
+
   footer{border-top:1px solid var(--line);padding:18px 0 34px;color:var(--muted);font-size:12px}
   footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
@@ -211,6 +258,9 @@
     .update-btn{flex:1 1 auto;min-height:42px;padding:10px 14px;font-size:13px}
     .theme{flex:0 0 auto;min-height:42px;justify-content:center}
     .table-scroll{max-height:none;-webkit-overflow-scrolling:touch}
+    .bcwrap{min-width:0}
+    .rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .blist{flex-wrap:nowrap}
     .toast{width:auto;left:14px;right:14px;max-width:none;transform:translateY(14px);bottom:16px}
     .toast.is-show{transform:translateY(0)}
   }
@@ -228,7 +278,7 @@
       <div>
         <span class="eyebrow"><span class="dot"></span>2026.12.02 기준 · KAIDA 2026년 11월분 반영</span>
         <h1>한국 테슬라 <span class="em">월별 판매량</span> 대시보드</h1>
-        <p class="sub">2023년 1월부터 2026년 11월까지, 국내 신규 등록(판매) 대수를 월별 상세 표로 정리했습니다. 2023년은 카이즈유 데이터연구소, 2024년 이후는 한국수입자동차협회(KAIDA) 기준입니다.</p>
+        <p class="sub">2023년 1월부터 2026년 11월까지, 국내 신규 등록(판매) 대수를 월별 상세 표로 정리했습니다. 2023년은 카이즈유 데이터연구소, 2024년 이후는 한국수입자동차협회(KAIDA) 기준입니다. 같은 달 수입 브랜드 순위(1~10위)와 테슬라 순위를 나란히 볼 수 있습니다.</p>
         <div class="meta">
           <span class="chip">기간 <b>2023.01 – 2026.11</b></span>
           <span class="chip">47개월 수록 · 최신 <b>2026.11</b></span>
@@ -256,7 +306,7 @@
       <div class="card-head">
         <div>
           <h2>월별 판매량 상세 <span id="tableCount"></span></h2>
-          <p class="desc">전월 대비(MoM)와 전년 동월 대비(YoY), 연간 누적, 그 달의 특이사항을 함께 정리했습니다. 2024년 YoY는 2023년(카이즈유 기준) 대비이므로 * 표시. 기준월이 1~5대뿐인 달은 퍼센트 대신 배수(×N배)로 표기합니다.</p>
+          <p class="desc">전월 대비(MoM)와 전년 동월 대비(YoY), 연간 누적, 그 달의 특이사항을 함께 정리했습니다. 2024년 YoY는 2023년(카이즈유 기준) 대비이므로 * 표시. 기준월이 1~5대뿐인 달은 퍼센트 대신 배수(×N배)로 표기합니다.<br><b>브랜드 순위 기준</b> — 2024년 1월~2026년 11월은 공단 등록 승용·픽업 순위(DataFact), 2023년은 KAIDA 회원사 브랜드 수치에 카이즈유 테슬라 등록대수를 합친 순위입니다. 순위표 수치는 본표 판매량과 몇 대 차이가 날 수 있습니다.</p>
         </div>
         <div class="filters" id="tableFilters" role="group" aria-label="표 연도 필터">
           <button type="button" data-year="all" aria-pressed="true">전체</button>
@@ -272,6 +322,8 @@
             <tr>
               <th class="sortable" data-sort="ym" scope="col">연도 / 월 <span class="arrow">▼</span></th>
               <th class="num sortable" data-sort="value" scope="col">판매량(대) <span class="arrow"></span></th>
+              <th class="num" scope="col">테슬라 순위</th>
+              <th scope="col">월별 브랜드 순위 (기업명 · 판매량)</th>
               <th class="num" scope="col">MoM</th>
               <th class="num" scope="col">YoY</th>
               <th class="num" scope="col">연간 누적</th>
@@ -282,7 +334,7 @@
           <tbody id="tableBody"></tbody>
         </table>
       </div>
-      <p class="hint">2026년 12월분은 2027년 1월 초 KAIDA 발표 예정으로 아직 집계 중입니다(현재 표에 넣지 않음).</p>
+      <p class="hint">행을 누르거나 <b>전체 순위</b> 버튼을 누르면 그 달 1~10위가 펼쳐집니다(테슬라 강조 표시). 2026년 12월분은 2027년 1월 초 KAIDA 발표 예정으로 아직 집계 중입니다(현재 표에 넣지 않음).</p>
     </section>
 
   </div>
@@ -291,7 +343,7 @@
 <footer>
   <div class="wrap">
     <span>한국 테슬라 월별 판매량 대시보드 · 2026.12.02 갱신 · 카이즈유(2023) / KAIDA(2024~)</span>
-    <span>자료: 한국수입자동차협회 · 카이즈유 데이터연구소 · DataFact</span>
+    <span>자료: 한국수입자동차협회 · 카이즈유 데이터연구소 · DataFact(브랜드 순위)</span>
   </div>
 </footer>
 
@@ -356,6 +408,56 @@
     [2026,11,12706,"k","누적 111,019대 — 수입차 사상 첫 연간 10만대 돌파"]
   ];
 
+  var RANK = {
+    "2023-01":{"t":22,"l":[["BMW",6089],["메르세데스-벤츠",2900],["아우디",2454],["볼보",1007],["포르쉐",726],["렉서스",576],["랜드로버",475],["쉐보레",360],["미니",279],["토요타",265]]},
+    "2023-02":{"t":21,"l":[["BMW",6381],["메르세데스-벤츠",5519],["아우디",2200],["렉서스",1344],["포르쉐",1123],["볼보",827],["토요타",695],["지프",599],["미니",587],["폭스바겐",517]]},
+    "2023-03":{"t":6,"l":[["메르세데스-벤츠",6533],["BMW",5664],["아우디",2260],["볼보",2156],["렉서스",1376],["테슬라",1258],["포르쉐",1117],["미니",786],["토요타",785],["랜드로버",633]]},
+    "2023-04":{"t":15,"l":[["메르세데스-벤츠",6176],["BMW",5836],["볼보",1599],["포르쉐",1146],["렉서스",1025],["미니",946],["쉐보레",706],["폭스바겐",675],["토요타",638],["아우디",473]]},
+    "2023-05":{"t":10,"l":[["메르세데스-벤츠",6292],["BMW",6036],["볼보",1502],["포르쉐",1005],["렉서스",974],["아우디",902],["미니",862],["폭스바겐",862],["토요타",629],["테슬라",424]]},
+    "2023-06":{"t":3,"l":[["BMW",8100],["메르세데스-벤츠",8003],["테슬라",1891],["렉서스",1655],["볼보",1372],["아우디",1347],["포르쉐",1109],["미니",970],["토요타",966],["폭스바겐",538]]},
+    "2023-07":{"t":16,"l":[["BMW",5931],["메르세데스-벤츠",5394],["아우디",1504],["볼보",1409],["폭스바겐",1195],["렉서스",1088],["포르쉐",953],["미니",798],["토요타",622],["쉐보레",539]]},
+    "2023-08":{"t":10,"l":[["메르세데스-벤츠",6588],["BMW",6304],["아우디",1551],["폭스바겐",1417],["포르쉐",1111],["렉서스",1091],["볼보",1080],["미니",1036],["토요타",733],["테슬라",696]]},
+    "2023-09":{"t":3,"l":[["메르세데스-벤츠",6971],["BMW",6188],["테슬라",4501],["볼보",1555],["아우디",1416],["폭스바겐",1114],["렉서스",916],["미니",738],["토요타",712],["포르쉐",695]]},
+    "2023-10":{"t":3,"l":[["메르세데스-벤츠",6612],["BMW",5985],["테슬라",2829],["볼보",1263],["아우디",1151],["렉서스",963],["폭스바겐",853],["미니",732],["토요타",722],["포르쉐",705]]},
+    "2023-11":{"t":3,"l":[["메르세데스-벤츠",7168],["BMW",7032],["테슬라",3563],["볼보",1640],["아우디",1392],["렉서스",1183],["미니",997],["폭스바겐",966],["토요타",835],["포르쉐",752]]},
+    "2023-12":{"t":7,"l":[["메르세데스-벤츠",8541],["BMW",7849],["볼보",1608],["폭스바겐",1462],["렉서스",1370],["아우디",1218],["테슬라",1022],["포르쉐",913],["토요타",893],["미니",804]]},
+    "2024-01":{"t":23,"l":[["BMW",4340],["메르세데스-벤츠",2935],["렉서스",999],["볼보",973],["토요타",789],["포르쉐",677],["미니",543],["랜드로버",340],["링컨",285],["포드",238]]},
+    "2024-02":{"t":13,"l":[["BMW",6099],["메르세데스-벤츠",3596],["볼보",970],["렉서스",919],["포르쉐",829],["미니",756],["토요타",737],["폭스바겐",463],["포드",314],["랜드로버",275]]},
+    "2024-03":{"t":2,"l":[["BMW",6531],["테슬라",6026],["메르세데스-벤츠",4201],["렉서스",1223],["볼보",1086],["폭스바겐",948],["미니",913],["포르쉐",784],["토요타",764],["아우디",654]]},
+    "2024-04":{"t":3,"l":[["메르세데스-벤츠",6695],["BMW",5654],["테슬라",1723],["볼보",1214],["렉서스",923],["토요타",898],["아우디",771],["미니",677],["포르쉐",623],["폭스바겐",566]]},
+    "2024-05":{"t":3,"l":[["BMW",6203],["메르세데스-벤츠",5953],["테슬라",4165],["볼보",1527],["렉서스",1319],["아우디",830],["미니",723],["토요타",702],["폭스바겐",445],["포드",395]]},
+    "2024-06":{"t":3,"l":[["메르세데스-벤츠",6670],["BMW",6166],["테슬라",5295],["볼보",1458],["렉서스",1047],["아우디",902],["미니",746],["토요타",665],["랜드로버",414],["폭스바겐",401]]},
+    "2024-07":{"t":3,"l":[["BMW",6388],["메르세데스-벤츠",4373],["테슬라",2681],["볼보",1418],["렉서스",1109],["포르쉐",1013],["아우디",923],["토요타",852],["폭스바겐",838],["미니",575]]},
+    "2024-08":{"t":3,"l":[["BMW",5893],["메르세데스-벤츠",5294],["테슬라",2215],["폭스바겐",1447],["렉서스",1355],["볼보",1255],["아우디",1012],["토요타",912],["포르쉐",748],["포드",411]]},
+    "2024-09":{"t":3,"l":[["메르세데스-벤츠",8389],["BMW",7093],["테슬라",1354],["렉서스",1313],["볼보",1291],["아우디",996],["토요타",783],["폭스바겐",765],["포르쉐",723],["랜드로버",446]]},
+    "2024-10":{"t":4,"l":[["메르세데스-벤츠",6434],["BMW",6123],["렉서스",1287],["테슬라",1265],["볼보",1171],["아우디",946],["토요타",756],["폭스바겐",743],["포르쉐",703],["미니",538]]},
+    "2024-11":{"t":3,"l":[["BMW",6675],["메르세데스-벤츠",5093],["테슬라",3621],["렉서스",1373],["볼보",1329],["폭스바겐",1080],["아우디",916],["토요타",808],["포르쉐",773],["미니",618]]},
+    "2024-12":{"t":4,"l":[["메르세데스-벤츠",6846],["BMW",6523],["볼보",1457],["테슬라",1256],["렉서스",1121],["토요타",1105],["아우디",919],["포르쉐",768],["미니",761],["폭스바겐",543]]},
+    "2025-01":{"t":25,"l":[["BMW",5973],["메르세데스-벤츠",3795],["렉서스",1126],["볼보",1036],["포르쉐",645],["토요타",432],["포드",371],["랜드로버",326],["아우디",315],["미니",235]]},
+    "2025-02":{"t":3,"l":[["BMW",6287],["메르세데스-벤츠",4662],["테슬라",2224],["렉서스",1338],["볼보",1050],["포르쉐",704],["토요타",627],["아우디",601],["미니",538],["폭스바겐",501]]},
+    "2025-03":{"t":3,"l":[["메르세데스-벤츠",6765],["BMW",6388],["테슬라",2594],["볼보",1427],["렉서스",1415],["포르쉐",1093],["아우디",1082],["토요타",1037],["미니",620],["폭스바겐",584]]},
+    "2025-04":{"t":3,"l":[["BMW",6717],["메르세데스-벤츠",4912],["테슬라",1451],["렉서스",1353],["포르쉐",1078],["볼보",1073],["토요타",886],["아우디",809],["미니",661],["포드",583]]},
+    "2025-05":{"t":1,"l":[["테슬라",6576],["메르세데스-벤츠",6419],["BMW",6413],["포르쉐",1193],["볼보",1136],["렉서스",1135],["아우디",1019],["토요타",728],["미니",590],["폭스바겐",536]]},
+    "2025-06":{"t":2,"l":[["BMW",6560],["테슬라",6378],["메르세데스-벤츠",6039],["렉서스",1233],["볼보",1075],["포르쉐",1057],["아우디",1041],["토요타",812],["미니",775],["폭스바겐",723]]},
+    "2025-07":{"t":1,"l":[["테슬라",7365],["BMW",6497],["메르세데스-벤츠",4476],["렉서스",1370],["아우디",1258],["볼보",1023],["포르쉐",1016],["토요타",787],["미니",725],["폭스바겐",607]]},
+    "2025-08":{"t":1,"l":[["테슬라",7981],["BMW",6475],["메르세데스-벤츠",4337],["볼보",1320],["아우디",1262],["렉서스",1250],["토요타",890],["포르쉐",766],["미니",665],["랜드로버",446]]},
+    "2025-09":{"t":1,"l":[["테슬라",9077],["메르세데스-벤츠",6909],["BMW",6621],["아우디",1429],["렉서스",1420],["볼보",1407],["BYD",1020],["토요타",924],["포르쉐",803],["미니",799]]},
+    "2025-10":{"t":3,"l":[["BMW",6189],["메르세데스-벤츠",5841],["테슬라",4357],["볼보",1438],["렉서스",1226],["BYD",824],["토요타",818],["아우디",688],["미니",657],["포르쉐",596]]},
+    "2025-11":{"t":1,"l":[["테슬라",7639],["BMW",6537],["메르세데스-벤츠",6140],["볼보",1464],["BYD",1164],["렉서스",1041],["미니",919],["토요타",870],["포르쉐",800],["아우디",705]]},
+    "2025-12":{"t":3,"l":[["메르세데스-벤츠",8208],["BMW",6601],["테슬라",4325],["볼보",1524],["BYD",1152],["토요타",1017],["포르쉐",1007],["렉서스",998],["미니",810],["아우디",751]]},
+    "2026-01":{"t":3,"l":[["BMW",6275],["메르세데스-벤츠",5123],["테슬라",1970],["렉서스",1466],["BYD",1347],["볼보",1043],["아우디",847],["포르쉐",703],["토요타",622],["미니",567]]},
+    "2026-02":{"t":1,"l":[["테슬라",7870],["BMW",6319],["메르세데스-벤츠",5325],["렉서스",1113],["볼보",1099],["아우디",991],["BYD",957],["토요타",797],["폭스바겐",602],["미니",511]]},
+    "2026-03":{"t":1,"l":[["테슬라",11135],["BMW",6797],["메르세데스-벤츠",5421],["BYD",1664],["볼보",1499],["아우디",1300],["렉서스",1179],["포르쉐",912],["미니",878],["토요타",741]]},
+    "2026-04":{"t":1,"l":[["테슬라",13195],["BMW",6665],["메르세데스-벤츠",4788],["BYD",2023],["볼보",1108],["렉서스",1079],["아우디",919],["토요타",836],["미니",696],["포르쉐",680]]},
+    "2026-05":{"t":1,"l":[["테슬라",10868],["BMW",6568],["메르세데스-벤츠",3555],["아우디",1509],["렉서스",1292],["볼보",1065],["BYD",1032],["포르쉐",821],["토요타",807],["미니",604]]},
+    "2026-06":{"t":1,"l":[["테슬라",11121],["BMW",6577],["메르세데스-벤츠",5569],["BYD",4653],["아우디",1758],["렉서스",1696],["볼보",1692],["토요타",1407],["미니",837],["포르쉐",716]]},
+    "2026-07":{"t":1,"l":[["테슬라",10245],["BMW",6552],["메르세데스-벤츠",3960],["BYD",2846],["렉서스",1477],["토요타",1351],["볼보",966],["아우디",935],["포르쉐",638],["미니",632]]},
+    "2026-08":{"t":1,"l":[["테슬라",10411],["BMW",6192],["메르세데스-벤츠",4041],["BYD",3003],["토요타",1024],["렉서스",843],["아우디",813],["볼보",778],["포르쉐",739],["미니",703]]},
+    "2026-09":{"t":1,"l":[["테슬라",12381],["BMW",6074],["메르세데스-벤츠",5479],["BYD",2614],["볼보",1417],["렉서스",1065],["토요타",984],["아우디",901],["포르쉐",879],["폴스타",769]]},
+    "2026-10":{"t":1,"l":[["테슬라",9169],["메르세데스-벤츠",6746],["BMW",5645],["볼보",1686],["BYD",1594],["렉서스",1348],["토요타",1044],["폭스바겐",955],["포르쉐",769],["미니",704]]},
+    "2026-11":{"t":1,"l":[["테슬라",12712],["BMW",6354],["메르세데스-벤츠",4010],["볼보",1529],["렉서스",1515],["BYD",1362],["포르쉐",1040],["토요타",984],["폭스바겐",813],["미니",641]]}
+  };
+
   var YEARS = [2023,2024,2025,2026];
   var COLORS = {2023:"var(--y2023)",2024:"var(--y2024)",2025:"var(--y2025)",2026:"var(--y2026)"};
 
@@ -410,9 +512,41 @@
   function srcLabel(s){ return s === "c" ? "카이즈유" : "KAIDA"; }
   function el(id){ return document.getElementById(id); }
 
-  var state = { year: "all", sort: "ym", sortDir: -1 };
+  var state = { year: "all", sort: "ym", sortDir: -1, open: {} };
 
   /* ---------- table ---------- */
+  function pad2(n){ return n < 10 ? "0" + n : "" + n; }
+  function keyOf(r){ return r.y + "-" + pad2(r.m); }
+
+  function rankBadge(t){
+    if(!t) return '<span class="empty">—</span>';
+    var cls = t <= 3 ? " r" + t : "";
+    return '<span class="rank-badge' + cls + '">' + t + "위</span>";
+  }
+  function top3Chips(rk){
+    var out = "";
+    rk.l.slice(0,3).forEach(function(x,i){
+      var t = x[0] === "테슬라";
+      out += '<span class="bchip' + (t ? " is-tesla" : "") + '"><b>' + (i+1) + '</b>' + x[0] +
+             '<em>' + fmt(x[1]) + '</em></span>';
+    });
+    return out;
+  }
+  function detailHTML(rk, key){
+    var items = "";
+    rk.l.forEach(function(x,i){
+      var t = x[0] === "테슬라";
+      items += '<div class="ritem' + (t ? " is-tesla" : "") + '">' +
+                 '<span class="rr">' + (i+1) + '</span>' +
+                 '<span class="rb">' + x[0] + '</span>' +
+                 '<span class="rv">' + fmt(x[1]) + '</span></div>';
+    });
+    return '<tr class="rank-detail" data-detail="' + key + '"' + (state.open[key] ? "" : " hidden") + '>' +
+      '<td colspan="9"><div class="rdhead">' + key.replace("-", ".") + ' 수입 브랜드 신규등록 1~10위' +
+      (rk.t ? ' · 테슬라 <b>' + rk.t + '위</b>' : '') + '</div>' +
+      '<div class="rgrid">' + items + '</div></td></tr>';
+  }
+
   function drawTable(){
     var body = el("tableBody");
     var rows = ROWS.filter(function(r){ return state.year === "all" || String(r.y) === state.year; });
@@ -428,15 +562,26 @@
         : '<span class="pct ' + pctClass(r.mom) + '">' + deltaText(r.mom, r.momMult) + '</span>';
       var yoyTxt = r.yoy === null ? '<span class="empty">–</span>'
         : '<span class="pct ' + pctClass(r.yoy) + '">' + deltaText(r.yoy, r.yoyMult) + (r.yoyDiff ? "*" : "") + '</span>';
-      html += '<tr>' +
-        '<td><span class="ym"><i class="k" style="background:' + COLORS[r.y] + '"></i>' + r.y + '.' + (r.m<10?"0"+r.m:r.m) + '</span></td>' +
+      var key = keyOf(r);
+      var rk = RANK[key] || null;
+      var open = !!state.open[key];
+      html += '<tr class="row' + (open ? " is-open" : "") + '" data-key="' + key + '">' +
+        '<td><span class="ym"><i class="k" style="background:' + COLORS[r.y] + '"></i>' + r.y + '.' + pad2(r.m) + '</span></td>' +
         '<td class="num">' + fmt(r.v) + '</td>' +
+        '<td class="num">' + rankBadge(rk ? rk.t : null) + '</td>' +
+        '<td class="brands">' + (rk
+          ? '<div class="bcwrap"><div class="blist">' + top3Chips(rk) + '</div>' +
+            '<button type="button" class="expand-btn" aria-expanded="' + (open ? "true" : "false") + '"' +
+            ' aria-label="' + key.replace("-", ".") + ' 전체 순위 펼치기">' +
+            (open ? "접기 ▴" : "전체 순위 ▾") + '</button></div>'
+          : '<span class="empty">—</span>') + '</td>' +
         '<td class="num">' + momTxt + '</td>' +
         '<td class="num">' + yoyTxt + '</td>' +
         '<td class="num">' + fmt(r.cum) + '</td>' +
         '<td><span class="src">' + srcLabel(r.src) + '</span></td>' +
         '<td class="note">' + (r.note || '<span class="empty">—</span>') + '</td>' +
       '</tr>';
+      if(rk) html += detailHTML(rk, key);
     });
     body.innerHTML = html;
     el("tableCount").textContent = state.year === "all" ? rows.length + "개월" : state.year + "년 " + rows.length + "개월";
@@ -448,6 +593,26 @@
       } else {
         arrow.textContent = "";
       }
+    });
+  }
+
+  /* 행 클릭 / 전체 순위 버튼 → 그 달 1~10위 펼침 */
+  var tableBody = el("tableBody");
+  if(tableBody){
+    tableBody.addEventListener("click", function(e){
+      var tr = e.target && e.target.closest ? e.target.closest("tr.row") : null;
+      if(!tr) return;
+      var key = tr.getAttribute("data-key");
+      if(!key) return;
+      state.open[key] = !state.open[key];
+      tr.classList.toggle("is-open", state.open[key]);
+      var btn = tr.querySelector(".expand-btn");
+      if(btn){
+        btn.setAttribute("aria-expanded", state.open[key] ? "true" : "false");
+        btn.textContent = state.open[key] ? "접기 ▴" : "전체 순위 ▾";
+      }
+      var detail = tableBody.querySelector('tr.rank-detail[data-detail="' + key + '"]');
+      if(detail) detail.hidden = !state.open[key];
     });
   }
 
