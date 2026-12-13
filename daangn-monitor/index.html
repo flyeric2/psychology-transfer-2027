@@ -63,8 +63,39 @@
   .btn.primary{background:var(--orange);border-color:var(--orange);color:#fff}
   .btn.primary:hover{filter:brightness(1.05)}
   .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn.update{
+    background:var(--orange);border-color:var(--orange);color:#fff;
+    font-size:13.5px;font-weight:800;padding:10px 16px;border-radius:11px;
+    box-shadow:0 6px 16px rgba(255,111,15,.3);flex:none;
+  }
+  .btn.update:hover{filter:brightness(1.05);background:var(--orange)}
+  .btn.update .ico{display:inline-block;font-size:16px;line-height:1;transform-origin:50% 50%}
+  .btn.update.loading .ico{animation:spin .9s linear infinite}
+  .btn.update:disabled{opacity:.75}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){
+    .btn.update.loading .ico{animation:none}
+  }
   .stamp{font-size:12px;color:var(--muted);white-space:nowrap}
   .stamp b{color:var(--text);font-weight:700}
+
+  /* ── 업데이트 결과 안내 ── */
+  .update-note{
+    margin:14px 0 0;border:1px solid var(--orange-line);background:var(--orange-soft);
+    border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.6;color:var(--text);
+    box-shadow:var(--shadow);
+  }
+  .update-note[hidden]{display:none}
+  .update-note.ok{
+    background:color-mix(in srgb, #12A67A 10%, var(--card));
+    border-color:color-mix(in srgb, #12A67A 34%, var(--line));
+  }
+  .update-note.error{
+    background:color-mix(in srgb, #D6336C 10%, var(--card));
+    border-color:color-mix(in srgb, #D6336C 34%, var(--line));
+  }
+  .update-note b{font-weight:800}
+  .update-note a{color:var(--orange);font-weight:800;text-decoration:underline}
 
   /* ── Summary ── */
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 14px}
@@ -211,12 +242,16 @@
     </div>
     <div class="top-actions">
       <span class="stamp">기준 <b id="stamp">–</b></span>
-      <button class="btn" id="refreshBtn" title="data.json을 다시 불러옵니다">🔄 새로고침</button>
+      <button class="btn update" id="updateBtn" type="button" title="최신 data.json을 다시 불러옵니다">
+        <span class="ico" id="updateIco" aria-hidden="true">↻</span><span id="updateLabel">업데이트</span>
+      </button>
     </div>
   </div>
 </header>
 
 <main class="wrap">
+
+  <div class="update-note" id="updateNote" role="status" aria-live="polite" hidden></div>
 
   <section class="stats">
     <div class="stat"><div class="k">통합 매물</div><div class="v"><span id="statTotal">–</span><small>건</small></div></div>
@@ -498,7 +533,7 @@
     const list = filteredItems(currentTab);
 
     if (!DATA){
-      const e = el("div","empty"); e.innerHTML = '<span class="big">📡</span>데이터를 불러오지 못했습니다.<br><a href="data.json" target="_blank">data.json</a> 확인 후 <b>새로고침</b>을 눌러 주세요.';
+      const e = el("div","empty"); e.innerHTML = '<span class="big">📡</span>데이터를 불러오지 못했습니다.<br><a href="data.json" target="_blank">data.json</a> 확인 후 <b>↻ 업데이트</b>를 눌러 주세요.';
       grid.appendChild(e); return;
     }
     if (!activeKeywords.length){
@@ -510,7 +545,7 @@
       if (currentTab !== "__all__" && !hasData(currentTab)){
         e.innerHTML = '<span class="big">⏳</span><b>' + escapeHtml(currentTab) + '</b> 검색어는 아직 수집되지 않았습니다.<br>아래 <b>당근마켓에서 지금 검색하기</b>로 바로 확인할 수 있어요.';
       } else {
-        e.innerHTML = '<span class="big">🍊</span>조건에 맞는 매물이 없습니다.<br>필터를 바꾸거나 잠시 후 새로고침해 보세요.';
+        e.innerHTML = '<span class="big">🍊</span>조건에 맞는 매물이 없습니다.<br>필터를 바꾸거나 잠시 후 <b>↻ 업데이트</b>를 눌러 보세요.';
       }
       grid.appendChild(e); return;
     }
@@ -575,17 +610,20 @@
 
   // ── 데이터 로드 ──
   async function loadData(bust){
+    let next;
     try {
-      const res = await fetch("data.json" + (bust ? "?v=" + Date.now() : ""), { cache: "no-store" });
+      const res = await fetch("data.json" + (bust ? "?t=" + Date.now() : ""), { cache: "no-store" });
       if (!res.ok) throw new Error("HTTP " + res.status);
-      DATA = await res.json();
+      next = await res.json();
     } catch(e){
-      DATA = null;
-      $("stamp").textContent = "불러오기 실패";
-      toast("data.json을 불러오지 못했습니다");
-      renderAll();
-      return;
+      // 업데이트 실패 때는 이미 보이는 목록을 지우지 않는다
+      if (!DATA){
+        $("stamp").textContent = "불러오기 실패";
+        renderAll();
+      }
+      return { ok: false, error: (e && e.message) ? e.message : "네트워크 오류" };
     }
+    DATA = next;
     $("stamp").textContent = DATA.updatedAtText ? DATA.updatedAtText + " KST" : "–";
     $("footStamp").textContent = DATA.updatedAtText || "–";
     $("regionLabel").textContent = DATA.regionName || "수지구 성복동";
@@ -598,6 +636,63 @@
     // 서버 검색어에 없는 탭이 남아 있으면 전체로
     if (currentTab !== "__all__" && !activeKeywords.includes(currentTab)) currentTab = "__all__";
     renderAll();
+    return { ok: true };
+  }
+
+  // ── 수동 업데이트 ──
+  let updating = false;
+  let noteTimer = null;
+
+  function hideNote(){
+    clearTimeout(noteTimer);
+    const n = $("updateNote"); if (n) n.hidden = true;
+  }
+  function showNote(html, kind, ms){
+    const n = $("updateNote"); if (!n) return;
+    n.className = "update-note" + (kind ? " " + kind : "");
+    n.innerHTML = html;
+    n.hidden = false;
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(() => { n.hidden = true; }, ms || 6000);
+  }
+  function mineCount(){
+    const items = (DATA && DATA.items) || [];
+    return items.filter(it => !activeKeywords.length || (it.keywords||[]).some(k => activeKeywords.includes(k))).length;
+  }
+  function searchUrlFor(kw){
+    const region = (DATA && DATA.region) || "성복동-1697";
+    return "https://www.daangn.com/kr/search/buy-sell/?in=" + encodeURIComponent(region) + "&q=" + encodeURIComponent(kw);
+  }
+
+  async function runUpdate(){
+    if (updating) return;
+    updating = true;
+    const b = $("updateBtn"), ico = $("updateIco"), label = $("updateLabel");
+    hideNote();
+    b.disabled = true; b.classList.add("loading");
+    ico.textContent = "↻"; label.textContent = "업데이트 중...";
+
+    const r = await loadData(true);
+
+    b.disabled = false; b.classList.remove("loading");
+    label.textContent = "업데이트";
+    updating = false;
+
+    if (!r.ok){
+      showNote("⚠️ 최신 데이터를 불러오지 못했습니다 (" + escapeHtml(r.error) + "). 잠시 후 <b>↻ 업데이트</b>를 다시 눌러 주세요.", "error", 8000);
+      return;
+    }
+
+    const stampText = DATA.updatedAtText ? DATA.updatedAtText + " KST" : "–";
+    const base = "✅ 최신 데이터 반영 완료 (<b>" + mineCount() + "건</b>) · 기준 <b>" + escapeHtml(stampText) + "</b>";
+    const missing = activeKeywords.filter(k => !hasData(k));
+    if (missing.length){
+      const names = missing.map(escapeHtml).join(", ");
+      showNote(base + "<br>미수집 검색어(<b>" + names + "</b>)는 피팀장에게 업데이트를 요청하거나 " +
+        '<a href="' + escapeHtml(searchUrlFor(missing[0])) + '" target="_blank" rel="noopener">당근 실시간 검색</a> 바로가기를 이용해 주세요.', "ok", 10000);
+    } else {
+      showNote(base, "ok", 6000);
+    }
   }
 
   // ── 이벤트 ──
@@ -610,12 +705,7 @@
     saveKeywords(); renderAll();
     toast("서버에 수집된 검색어로 되돌렸습니다");
   });
-  $("refreshBtn").addEventListener("click", async () => {
-    const b = $("refreshBtn"); b.disabled = true; b.textContent = "불러오는 중…";
-    await loadData(true);
-    b.disabled = false; b.textContent = "🔄 새로고침";
-    toast("최신 data.json을 불러왔습니다");
-  });
+  $("updateBtn").addEventListener("click", runUpdate);
   $("sortSel").addEventListener("change", (e) => { sortMode = e.target.value; savePrefs(); renderGrid(); renderTabs(); });
   $("distanceSel").addEventListener("change", (e) => { maxDistance = Number(e.target.value) || 0; savePrefs(); renderGrid(); renderTabs(); });
   $("ongoingOnly").addEventListener("change", (e) => {
@@ -637,7 +727,9 @@
     $("distanceSel").value = String(maxDistance);
     $("ongoingOnly").checked = ongoingOnly;
     $("ongoingWrap").classList.toggle("on", ongoingOnly);
-    loadData(false);
+    loadData(false).then(r => {
+      if (r && !r.ok) toast("data.json을 불러오지 못했습니다");
+    });
   })();
 })();
 </script>
