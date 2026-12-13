@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FF6F0F">
+<title>당근마켓 최신 검색결과 · 수지구 성복동</title>
+<style>
+  :root{
+    --orange:#FF6F0F;
+    --orange-soft:#FFF1E7;
+    --orange-line:#FFD6BC;
+    --bg:#FAF7F4;
+    --card:#FFFFFF;
+    --text:#1E1B18;
+    --muted:#7A736D;
+    --line:#EDE7E1;
+    --shadow:0 1px 2px rgba(30,27,24,.05), 0 6px 20px rgba(30,27,24,.06);
+    --kw0:#FF6F0F; --kw1:#2E7DF6; --kw2:#12A67A; --kw3:#8A4DE0; --kw4:#D6336C;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141210; --card:#1E1B19; --text:#F3EFEA; --muted:#A79F98;
+      --line:#2C2825; --orange-soft:#2A1B11; --orange-line:#4A2C19;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 24px rgba(0,0,0,.28);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:48px;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+
+  /* ── Header ── */
+  header.top{
+    position:sticky;top:0;z-index:30;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .top-inner{display:flex;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .brand .mark{
+    width:36px;height:36px;border-radius:11px;background:var(--orange);
+    display:grid;place-items:center;font-size:19px;flex:none;
+    box-shadow:0 4px 12px rgba(255,111,15,.32);
+  }
+  .brand h1{font-size:17px;margin:0;font-weight:800;letter-spacing:-.3px;line-height:1.25}
+  .brand p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+  .top-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+  .btn{
+    border:1px solid var(--line);background:var(--card);color:var(--text);
+    border-radius:10px;padding:9px 13px;font-size:13px;font-weight:600;
+    display:inline-flex;align-items:center;gap:6px;transition:.15s;
+  }
+  .btn:hover{border-color:var(--orange-line);background:var(--orange-soft)}
+  .btn.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+  .btn.primary:hover{filter:brightness(1.05)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .stamp{font-size:12px;color:var(--muted);white-space:nowrap}
+  .stamp b{color:var(--text);font-weight:700}
+
+  /* ── Summary ── */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 14px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+  .stat .k{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.2px}
+  .stat .v{font-size:22px;font-weight:800;margin-top:3px;letter-spacing:-.6px}
+  .stat .v small{font-size:12px;font-weight:600;color:var(--muted);margin-left:3px}
+
+  /* ── Keyword manager ── */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow);margin-bottom:14px}
+  .panel-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+  .panel-title{font-size:13.5px;font-weight:800;letter-spacing:-.2px}
+  .counter{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+  .counter.full{color:var(--orange);border-color:var(--orange-line);background:var(--orange-soft)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:7px 8px 7px 11px;font-size:13px;font-weight:700;transition:.15s;
+  }
+  .chip .dot{width:8px;height:8px;border-radius:50%;background:var(--dot,var(--orange));flex:none}
+  .chip .cnt{font-size:11px;font-weight:700;color:var(--muted);background:var(--bg);border-radius:999px;padding:2px 7px}
+  .chip .cnt.zero{color:var(--orange);background:var(--orange-soft)}
+  .chip .x{
+    border:0;background:transparent;color:var(--muted);font-size:15px;line-height:1;
+    width:20px;height:20px;border-radius:50%;display:grid;place-items:center;padding:0;
+  }
+  .chip .x:hover{background:var(--orange-soft);color:var(--orange)}
+  .chip-add{display:flex;gap:8px}
+  .chip-add input{
+    flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--text);
+    border-radius:10px;padding:11px 13px;font-size:14px;font-family:inherit;
+  }
+  .chip-add input:focus{outline:2px solid var(--orange);outline-offset:-1px;border-color:transparent;background:var(--card)}
+  .hint{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+  .hint.warn{color:var(--orange)}
+  .hint a{color:var(--orange);font-weight:700;text-decoration:underline}
+
+  /* ── Pending banner ── */
+  .pending{display:flex;gap:12px;align-items:flex-start;background:var(--orange-soft);border:1px solid var(--orange-line);border-radius:14px;padding:13px 14px;margin-bottom:14px}
+  .pending .ico{font-size:18px;line-height:1.2}
+  .pending .body{font-size:13px;line-height:1.6;min-width:0}
+  .pending .body b{color:var(--orange)}
+  .pending .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+  .pending .btn{font-size:12px;padding:7px 11px}
+
+  /* ── Controls ── */
+  .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;flex:1;min-width:0}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:none;border:1px solid var(--line);background:var(--card);color:var(--muted);
+    border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;
+  }
+  .tab .n{font-size:11px;font-weight:700;opacity:.75}
+  .tab.active{background:var(--orange);border-color:var(--orange);color:#fff}
+  .tab.active .n{opacity:.9}
+  .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .toolbar input[type=search]{
+    border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;
+    padding:9px 12px;font-size:13px;width:190px;font-family:inherit;
+  }
+  .toolbar select{
+    border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;
+    padding:9px 10px;font-size:13px;font-family:inherit;
+  }
+  .switch{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--muted);border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 11px;cursor:pointer}
+  .switch input{accent-color:var(--orange);width:15px;height:15px;margin:0}
+  .switch.on{color:var(--text);border-color:var(--orange-line);background:var(--orange-soft)}
+
+  /* ── Grid ── */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:14px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.16s;position:relative;
+  }
+  .card:hover{transform:translateY(-2px);border-color:var(--orange-line);box-shadow:0 10px 26px rgba(255,111,15,.14)}
+  .thumb{position:relative;aspect-ratio:4/3;background:var(--bg);overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .ph{width:100%;height:100%;display:grid;place-items:center;font-size:30px;color:var(--orange-line);background:var(--orange-soft)}
+  .badge{
+    position:absolute;top:8px;left:8px;font-size:11px;font-weight:800;padding:4px 8px;border-radius:8px;
+    background:rgba(30,27,24,.72);color:#fff;backdrop-filter:blur(4px);
+  }
+  .badge.reserved{background:rgba(214,51,108,.9)}
+  .badge.done{background:rgba(122,115,109,.9)}
+  .badge.new{left:auto;right:8px;background:var(--orange)}
+  .cbody{padding:12px 13px 13px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .ctitle{font-size:14.5px;font-weight:700;line-height:1.4;letter-spacing:-.2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all}
+  .price{font-size:16px;font-weight:800;color:var(--orange);letter-spacing:-.3px}
+  .meta{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted);margin-top:auto;flex-wrap:wrap}
+  .meta .sep{opacity:.5}
+  .kwbadges{display:flex;flex-wrap:wrap;gap:5px}
+  .kwb{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--orange-soft);color:var(--kw,var(--orange));border:1px solid color-mix(in srgb, var(--kw,var(--orange)) 30%, transparent)}
+  .empty{
+    grid-column:1/-1;text-align:center;padding:52px 18px;background:var(--card);
+    border:1px dashed var(--line);border-radius:16px;color:var(--muted);font-size:13.5px;line-height:1.7;
+  }
+  .empty .big{font-size:28px;display:block;margin-bottom:8px}
+  .empty a{color:var(--orange);font-weight:700;text-decoration:underline}
+
+  footer{max-width:1280px;margin:26px auto 0;padding:0 16px;color:var(--muted);font-size:12px;line-height:1.8}
+  footer b{color:var(--text)}
+
+  /* ── Toast ── */
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);
+    background:var(--text);color:var(--bg);font-size:13px;font-weight:700;
+    padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.22s;z-index:60;
+    max-width:calc(100% - 32px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:720px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+    .brand h1{font-size:15.5px}
+    .ctitle{font-size:13.5px}
+    .price{font-size:15px}
+    .toolbar input[type=search]{width:100%}
+    .toolbar{width:100%}
+    .toolbar select{flex:1}
+    .ms-hide{display:none}
+  }
+  @media (max-width:400px){
+    .grid{grid-template-columns:1fr 1fr;gap:9px}
+    .cbody{padding:10px 10px 11px}
+    .kwb{font-size:10px;padding:2px 6px}
+    .chip{font-size:12px;padding:6px 7px 6px 10px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand">
+      <div class="mark">🥕</div>
+      <div>
+        <h1>당근마켓 최신 검색결과</h1>
+        <p><span id="regionLabel">수지구 성복동</span> · 검색어 최대 5개</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="stamp">기준 <b id="stamp">–</b></span>
+      <button class="btn" id="refreshBtn" title="data.json을 다시 불러옵니다">🔄 새로고침</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="stats">
+    <div class="stat"><div class="k">통합 매물</div><div class="v"><span id="statTotal">–</span><small>건</small></div></div>
+    <div class="stat"><div class="k">검색어</div><div class="v"><span id="statKeywords">–</span><small>/ 5</small></div></div>
+    <div class="stat"><div class="k">판매중</div><div class="v"><span id="statOngoing">–</span><small>건</small></div></div>
+    <div class="stat"><div class="k">24시간 내 등록·끌올</div><div class="v"><span id="statFresh">–</span><small>건</small></div></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div class="panel-title">검색어 관리</div>
+      <div class="counter" id="counter">0 / 5</div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="chip-add">
+      <input id="kwInput" type="text" placeholder="검색어 입력 (예: 맥북 에어 M2)" maxlength="30" autocomplete="off" enterkeyhint="done">
+      <button class="btn primary" id="addBtn">추가</button>
+      <button class="btn" id="resetBtn" title="서버(data.json)에 수집된 검색어로 되돌립니다">초기화</button>
+    </div>
+    <div class="hint" id="kwHint">검색어는 이 브라우저에 저장됩니다. 새로 추가한 검색어는 다음 수집 때 반영됩니다.</div>
+  </section>
+
+  <section class="pending" id="pendingBanner" style="display:none">
+    <div class="ico">🔎</div>
+    <div class="body">
+      <div id="pendingText"></div>
+      <div class="acts">
+        <a class="btn primary" id="pendingSearch" target="_blank" rel="noopener">당근마켓에서 지금 검색하기</a>
+        <button class="btn" id="pendingCopy">수집 요청 문구 복사</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="toolbar">
+      <label class="switch on" id="ongoingWrap"><input type="checkbox" id="ongoingOnly" checked> 판매중만</label>
+      <select id="sortSel" aria-label="정렬">
+        <option value="latest">최신순</option>
+        <option value="priceAsc">낮은 가격순</option>
+        <option value="priceDesc">높은 가격순</option>
+      </select>
+      <input id="quickFilter" type="search" placeholder="제목·동네 검색" aria-label="빠른 필터">
+    </div>
+  </div>
+
+  <section class="grid" id="grid" aria-live="polite"></section>
+</main>
+
+<footer class="wrap">
+  <div><b>데이터 출처</b> · 당근마켓 중고거래 검색 (기준 지역 <span id="footRegion">수지구 성복동</span>) · <span id="footStamp">–</span> 수집</div>
+  <div>이 페이지는 정적 웹(GitHub Pages)이라 브라우저에서 당근마켓을 직접 호출할 수 없습니다. 새로 추가한 검색어는 <b>당근마켓에서 지금 검색하기</b>로 바로 확인하고, 수집 반영은 피팀장에게 요청하면 됩니다.</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  const LS_KW = "daangn.keywords.v1";
+  const LS_PREFS = "daangn.prefs.v1";
+  const MAX_KW = 5;
+  const PALETTE = ["var(--kw0)","var(--kw1)","var(--kw2)","var(--kw3)","var(--kw4)"];
+
+  let DATA = null;
+  let activeKeywords = [];
+  let sortMode = "latest";
+  let ongoingOnly = true;
+  let quick = "";
+  let currentTab = "__all__";
+
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+  function readLS(key, fallback){
+    try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch(e){ return fallback; }
+  }
+  function writeLS(key, value){
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch(e){}
+  }
+
+  function toast(msg){
+    const t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove("show"), 2200);
+  }
+
+  // ── 날짜/시간 ──
+  function relTime(iso){
+    if (!iso) return "";
+    const d = new Date(iso); if (isNaN(d)) return "";
+    const diff = (Date.now() - d.getTime()) / 1000;
+    if (diff < 60) return "방금 전";
+    if (diff < 3600) return Math.floor(diff/60) + "분 전";
+    if (diff < 86400) return Math.floor(diff/3600) + "시간 전";
+    if (diff < 86400*30) return Math.floor(diff/86400) + "일 전";
+    return (d.getMonth()+1) + "월 " + d.getDate() + "일";
+  }
+  function itemTime(it){ return it.boostedAt || it.createdAt || ""; }
+  function sortKey(it){ return itemTime(it) || ""; }
+  function isNew(it){
+    const t = new Date(itemTime(it)); if (isNaN(t)) return false;
+    return (Date.now() - t.getTime()) < 6*3600*1000;
+  }
+  function numPrice(it){ return typeof it.price === "number" ? it.price : null; }
+
+  // ── 상태 ──
+  function savePrefs(){ writeLS(LS_PREFS, { sortMode, ongoingOnly }); }
+  function saveKeywords(){ writeLS(LS_KW, activeKeywords); }
+
+  function kwCount(kw){
+    if (!DATA) return 0;
+    if (Array.isArray(DATA.items)) return DATA.items.filter(it => (it.keywords||[]).includes(kw)).length;
+    return (DATA.countsByKeyword || {})[kw] || 0;
+  }
+  function hasData(kw){
+    if (!DATA) return false;
+    return Object.prototype.hasOwnProperty.call(DATA.countsByKeyword || {}, kw);
+  }
+  function colorOf(kw){
+    const i = activeKeywords.indexOf(kw);
+    return PALETTE[(i < 0 ? 0 : i) % PALETTE.length];
+  }
+
+  // ── 렌더: 키워드 칩 ──
+  function renderChips(){
+    const box = $("chips"); box.innerHTML = "";
+    activeKeywords.forEach(kw => {
+      const chip = el("div","chip");
+      const dot = el("span","dot"); dot.style.setProperty("--dot", colorOf(kw));
+      const cnt = el("span","cnt", kwCount(kw) + "건");
+      if (!hasData(kw)) cnt.classList.add("zero");
+      const x = el("button","x","×"); x.title = kw + " 삭제"; x.setAttribute("aria-label", kw + " 검색어 삭제");
+      x.addEventListener("click", () => removeKeyword(kw));
+      chip.append(dot, el("span", null, kw), cnt, x);
+      box.appendChild(chip);
+    });
+    if (!activeKeywords.length){
+      box.appendChild(el("div","hint","등록된 검색어가 없습니다. 아래에 검색어를 추가해 주세요."));
+    }
+    const c = $("counter");
+    c.textContent = activeKeywords.length + " / " + MAX_KW;
+    c.classList.toggle("full", activeKeywords.length >= MAX_KW);
+    $("addBtn").disabled = activeKeywords.length >= MAX_KW;
+    $("kwInput").disabled = activeKeywords.length >= MAX_KW;
+    $("statKeywords").textContent = activeKeywords.length;
+
+    const hint = $("kwHint");
+    if (activeKeywords.length >= MAX_KW){
+      hint.className = "hint warn";
+      hint.textContent = "검색어는 최대 5개까지 지원합니다. 새 검색어를 넣으려면 기존 검색어의 × 를 눌러 삭제해 주세요.";
+    } else {
+      hint.className = "hint";
+      hint.textContent = "검색어는 이 브라우저에 저장됩니다. 새로 추가한 검색어는 다음 수집 때 반영됩니다. (" + activeKeywords.length + "/5)";
+    }
+  }
+
+  function addKeyword(raw){
+    const kw = (raw || "").trim().replace(/\s+/g, " ");
+    if (!kw) return;
+    if (activeKeywords.length >= MAX_KW){ toast("검색어는 최대 5개까지 지원합니다"); return; }
+    if (activeKeywords.some(k => k.toLowerCase() === kw.toLowerCase())){ toast("이미 등록된 검색어입니다"); return; }
+    activeKeywords.push(kw);
+    saveKeywords(); renderAll();
+    $("kwInput").value = "";
+    toast("'" + kw + "' 검색어를 추가했습니다");
+  }
+  function removeKeyword(kw){
+    activeKeywords = activeKeywords.filter(k => k !== kw);
+    if (currentTab === kw) currentTab = "__all__";
+    saveKeywords(); renderAll();
+    toast("'" + kw + "' 검색어를 삭제했습니다");
+  }
+
+  // ── 렌더: 탭 ──
+  function renderTabs(){
+    const box = $("tabs"); box.innerHTML = "";
+    const all = el("button","tab" + (currentTab === "__all__" ? " active" : ""));
+    all.append(document.createTextNode("전체 통합"));
+    const nAll = el("span","n", String(filteredItems("__all__", true).length));
+    all.appendChild(nAll);
+    all.addEventListener("click", () => { currentTab = "__all__"; renderAll(); });
+    box.appendChild(all);
+
+    activeKeywords.forEach(kw => {
+      const b = el("button","tab" + (currentTab === kw ? " active" : ""));
+      b.append(document.createTextNode(kw));
+      b.appendChild(el("span","n", String(kwCount(kw))));
+      b.addEventListener("click", () => { currentTab = kw; renderAll(); });
+      box.appendChild(b);
+    });
+  }
+
+  // ── 데이터 필터 ──
+  function filteredItems(tab, ignoreQuick){
+    let list = (DATA && DATA.items) ? DATA.items.slice() : [];
+    if (tab !== "__all__") list = list.filter(it => (it.keywords||[]).includes(tab));
+    else list = list.filter(it => !activeKeywords.length || (it.keywords||[]).some(k => activeKeywords.includes(k)));
+    if (ongoingOnly) list = list.filter(it => (it.status || "") === "Ongoing");
+    if (!ignoreQuick && quick){
+      const q = quick.toLowerCase();
+      list = list.filter(it => (it.title||"").toLowerCase().includes(q) || (it.regionName||"").toLowerCase().includes(q) || (it.summary||"").toLowerCase().includes(q));
+    }
+    if (sortMode === "priceAsc") list.sort((a,b) => (numPrice(a) ?? Number.MAX_SAFE_INTEGER) - (numPrice(b) ?? Number.MAX_SAFE_INTEGER) || (sortKey(b) > sortKey(a) ? 1 : -1));
+    else if (sortMode === "priceDesc") list.sort((a,b) => (numPrice(b) ?? -1) - (numPrice(a) ?? -1) || (sortKey(b) > sortKey(a) ? 1 : -1));
+    else list.sort((a,b) => sortKey(b) > sortKey(a) ? 1 : (sortKey(b) < sortKey(a) ? -1 : 0));
+    return list;
+  }
+
+  function statusBadge(status){
+    if (status === "Reserved" || status === "reserved") return ["예약중","badge reserved"];
+    if (status === "Closed" || status === "Done" || status === "completed") return ["거래완료","badge done"];
+    if (!status || status === "Ongoing") return ["판매중","badge"];
+    return [status, "badge"];
+  }
+
+  function makeCard(it){
+    const a = el("a","card"); a.href = it.url; a.target = "_blank"; a.rel = "noopener";
+    const th = el("div","thumb");
+    if (it.thumbnail){
+      const img = document.createElement("img");
+      img.src = it.thumbnail; img.loading = "lazy"; img.alt = it.title || "매물 사진"; img.referrerPolicy = "no-referrer";
+      img.addEventListener("error", () => { th.innerHTML = ""; th.appendChild(el("div","ph","🥕")); });
+      th.appendChild(img);
+    } else {
+      th.appendChild(el("div","ph","🥕"));
+    }
+    const [sText, sCls] = statusBadge(it.status);
+    th.appendChild(el("span", sCls, sText));
+    if (isNew(it)) th.appendChild(el("span","badge new","NEW"));
+
+    const body = el("div","cbody");
+    body.appendChild(el("div","ctitle", it.title || "(제목 없음)"));
+    body.appendChild(el("div","price", it.priceText || "가격 미정"));
+
+    const kwRow = el("div","kwbadges");
+    (it.keywords || []).forEach(k => {
+      const b = el("span","kwb", k);
+      b.style.setProperty("--kw", colorOf(k));
+      kwRow.appendChild(b);
+    });
+    if (kwRow.childNodes.length) body.appendChild(kwRow);
+
+    const meta = el("div","meta");
+    meta.appendChild(el("span", null, it.regionName || "동네 미상"));
+    meta.appendChild(el("span","sep","·"));
+    meta.appendChild(el("span", null, relTime(itemTime(it))));
+    body.appendChild(meta);
+
+    a.append(th, body);
+    return a;
+  }
+
+  function renderGrid(){
+    const grid = $("grid"); grid.innerHTML = "";
+    const list = filteredItems(currentTab);
+
+    if (!DATA){
+      const e = el("div","empty"); e.innerHTML = '<span class="big">📡</span>데이터를 불러오지 못했습니다.<br><a href="data.json" target="_blank">data.json</a> 확인 후 <b>새로고침</b>을 눌러 주세요.';
+      grid.appendChild(e); return;
+    }
+    if (!activeKeywords.length){
+      const e = el("div","empty"); e.innerHTML = '<span class="big">🔍</span>검색어를 1개 이상 등록해 주세요.<br>등록한 검색어의 최신 매물이 통합되어 표시됩니다.';
+      grid.appendChild(e); return;
+    }
+    if (!list.length){
+      const e = el("div","empty");
+      if (currentTab !== "__all__" && !hasData(currentTab)){
+        e.innerHTML = '<span class="big">⏳</span><b>' + escapeHtml(currentTab) + '</b> 검색어는 아직 수집되지 않았습니다.<br>아래 <b>당근마켓에서 지금 검색하기</b>로 바로 확인할 수 있어요.';
+      } else {
+        e.innerHTML = '<span class="big">🍊</span>조건에 맞는 매물이 없습니다.<br>필터를 바꾸거나 잠시 후 새로고침해 보세요.';
+      }
+      grid.appendChild(e); return;
+    }
+    const frag = document.createDocumentFragment();
+    list.forEach(it => frag.appendChild(makeCard(it)));
+    grid.appendChild(frag);
+  }
+
+  function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+  // ── 렌더: 미수집 배너 ──
+  function renderPending(){
+    const missing = activeKeywords.filter(k => !hasData(k));
+    const banner = $("pendingBanner");
+    if (!missing.length){ banner.style.display = "none"; return; }
+    banner.style.display = "flex";
+    $("pendingText").innerHTML = "아직 수집되지 않은 검색어: <b>" + missing.map(escapeHtml).join(", ") + "</b><br>" +
+      "아래 버튼으로 당근마켓 실시간 결과를 바로 보거나, 수집 반영을 요청할 수 있습니다.";
+    const region = (DATA && DATA.region) || "성복동-1697";
+    const q = missing[0];
+    $("pendingSearch").href = "https://www.daangn.com/kr/search/buy-sell/?in=" + encodeURIComponent(region) + "&q=" + encodeURIComponent(q);
+    $("pendingCopy").onclick = () => {
+      const text = "당근 대시보드 검색어 [" + activeKeywords.join(", ") + "] 로 업데이트해줘";
+      copyText(text);
+    };
+  }
+
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(() => toast("요청 문구를 복사했습니다")).catch(() => fallbackCopy(text));
+    } else fallbackCopy(text);
+  }
+  function fallbackCopy(text){
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast("요청 문구를 복사했습니다"); }
+    catch(e){ toast("복사가 차단되었습니다: " + text); }
+    document.body.removeChild(ta);
+  }
+
+  // ── 렌더: 요약 지표 ──
+  function renderStats(){
+    const items = (DATA && DATA.items) || [];
+    const mine = items.filter(it => !activeKeywords.length || (it.keywords||[]).some(k => activeKeywords.includes(k)));
+    $("statTotal").textContent = mine.length;
+    const ongoing = mine.filter(it => (it.status||"") === "Ongoing").length;
+    $("statOngoing").textContent = ongoing;
+    const fresh = mine.filter(it => {
+      const t = new Date(itemTime(it)); return !isNaN(t) && (Date.now() - t.getTime()) < 86400*1000;
+    }).length;
+    $("statFresh").textContent = fresh;
+  }
+
+  function renderAll(){
+    renderChips();
+    renderTabs();
+    renderPending();
+    renderStats();
+    renderGrid();
+  }
+
+  // ── 데이터 로드 ──
+  async function loadData(bust){
+    try {
+      const res = await fetch("data.json" + (bust ? "?v=" + Date.now() : ""), { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      DATA = await res.json();
+    } catch(e){
+      DATA = null;
+      $("stamp").textContent = "불러오기 실패";
+      toast("data.json을 불러오지 못했습니다");
+      renderAll();
+      return;
+    }
+    $("stamp").textContent = DATA.updatedAtText ? DATA.updatedAtText + " KST" : "–";
+    $("footStamp").textContent = DATA.updatedAtText || "–";
+    $("regionLabel").textContent = DATA.regionName || "수지구 성복동";
+    $("footRegion").textContent = DATA.regionName || "수지구 성복동";
+
+    if (!activeKeywords.length){
+      activeKeywords = (DATA.keywords || []).slice(0, MAX_KW);
+      saveKeywords();
+    }
+    // 서버 검색어에 없는 탭이 남아 있으면 전체로
+    if (currentTab !== "__all__" && !activeKeywords.includes(currentTab)) currentTab = "__all__";
+    renderAll();
+  }
+
+  // ── 이벤트 ──
+  $("addBtn").addEventListener("click", () => addKeyword($("kwInput").value));
+  $("kwInput").addEventListener("keydown", (e) => { if (e.key === "Enter"){ e.preventDefault(); addKeyword($("kwInput").value); } });
+  $("resetBtn").addEventListener("click", () => {
+    if (!DATA) return;
+    activeKeywords = (DATA.keywords || []).slice(0, MAX_KW);
+    currentTab = "__all__";
+    saveKeywords(); renderAll();
+    toast("서버에 수집된 검색어로 되돌렸습니다");
+  });
+  $("refreshBtn").addEventListener("click", async () => {
+    const b = $("refreshBtn"); b.disabled = true; b.textContent = "불러오는 중…";
+    await loadData(true);
+    b.disabled = false; b.textContent = "🔄 새로고침";
+    toast("최신 data.json을 불러왔습니다");
+  });
+  $("sortSel").addEventListener("change", (e) => { sortMode = e.target.value; savePrefs(); renderGrid(); renderTabs(); });
+  $("ongoingOnly").addEventListener("change", (e) => {
+    ongoingOnly = e.target.checked; savePrefs();
+    $("ongoingWrap").classList.toggle("on", ongoingOnly);
+    renderGrid(); renderTabs();
+  });
+  $("quickFilter").addEventListener("input", (e) => { quick = e.target.value.trim(); renderGrid(); renderTabs(); });
+
+  // ── 초기화 ──
+  (function init(){
+    const stored = readLS(LS_KW, null);
+    if (Array.isArray(stored)) activeKeywords = stored.filter(k => typeof k === "string" && k.trim()).slice(0, MAX_KW);
+    const prefs = readLS(LS_PREFS, {});
+    if (prefs.sortMode) sortMode = prefs.sortMode;
+    if (typeof prefs.ongoingOnly === "boolean") ongoingOnly = prefs.ongoingOnly;
+    $("sortSel").value = sortMode;
+    $("ongoingOnly").checked = ongoingOnly;
+    $("ongoingWrap").classList.toggle("on", ongoingOnly);
+    loadData(false);
+  })();
+})();
+</script>
+</body>
+</html>
