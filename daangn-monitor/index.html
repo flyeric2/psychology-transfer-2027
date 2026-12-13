@@ -404,7 +404,7 @@
     const box = $("tabs"); box.innerHTML = "";
     const all = el("button","tab" + (currentTab === "__all__" ? " active" : ""));
     all.append(document.createTextNode("전체 통합"));
-    const nAll = el("span","n", String(filteredItems("__all__", true).length));
+    const nAll = el("span","n", String(filteredItems("__all__").length));
     all.appendChild(nAll);
     all.addEventListener("click", () => { currentTab = "__all__"; renderAll(); });
     box.appendChild(all);
@@ -412,7 +412,7 @@
     activeKeywords.forEach(kw => {
       const b = el("button","tab" + (currentTab === kw ? " active" : ""));
       b.append(document.createTextNode(kw));
-      b.appendChild(el("span","n", String(kwCount(kw))));
+      b.appendChild(el("span","n", String(filteredItems(kw).length)));
       b.addEventListener("click", () => { currentTab = kw; renderAll(); });
       box.appendChild(b);
     });
