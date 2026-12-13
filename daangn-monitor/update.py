@@ -107,7 +107,8 @@ def parse_articles(html, keyword, region, center):
                 "title": (art.get("title") or "").strip(),
                 "price": price_num if price_num is not None else (price_raw or ""),
                 "priceText": format_price(price_num if price_num is not None else price_raw),
-                "thumbnail": art.get("thumbnail") or "",
+                "thumbnail": optimize_thumb(art.get("thumbnail") or ""),
+                "thumbnailOriginal": art.get("thumbnail") or "",
                 "status": art.get("status") or "",
                 "regionName": (art.get("region") or {}).get("name") or "",
                 "createdAt": art.get("createdAt") or "",
@@ -125,6 +126,13 @@ def parse_articles(html, keyword, region, center):
         "regionName": region_info.get("fullName") or region,
         "total": len(raw),
     }
+
+
+def optimize_thumb(url):
+    """목록용으로 작은 썸네일(400x400)을 쓴다. 같은 이미지의 축소본이라 로딩이 10배 이상 빠르다."""
+    if not url:
+        return ""
+    return url.replace("s=1440x1440", "s=400x400").replace("q=95", "q=80")
 
 
 def distance_km(coords, center):
