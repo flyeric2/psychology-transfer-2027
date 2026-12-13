@@ -7,6 +7,7 @@
 - 사용법: python3 update.py
 """
 import json
+import math
 import re
 import sys
 import time
@@ -49,14 +50,20 @@ def load_config():
         if kw and kw not in keywords:
             keywords.append(kw)
     keywords = keywords[:MAX_KEYWORDS]
+    center = cfg.get("center") or {}
+    try:
+        center = {"lat": float(center["lat"]), "lng": float(center["lng"])}
+    except (KeyError, TypeError, ValueError):
+        center = {"lat": 37.3164878, "lng": 127.0690422}
     return (
         keywords,
         cfg.get("region") or "성복동-1697",
         cfg.get("regionName") or "수지구 성복동",
+        center,
     )
 
 
-def fetch_search(keyword, region, session):
+def fetch_search(keyword, region, session, center):
     url = SEARCH_URL.format(region=quote(region, safe="-"), query=quote(keyword))
     last_err = None
     for attempt in range(2):
@@ -65,14 +72,14 @@ def fetch_search(keyword, region, session):
             if res.status_code != 200:
                 last_err = f"HTTP {res.status_code}"
             else:
-                return parse_articles(res.content.decode("utf-8", "replace"), keyword, region)
+                return parse_articles(res.content.decode("utf-8", "replace"), keyword, region, center)
         except Exception as exc:  # noqa: BLE001
             last_err = f"{type(exc).__name__}: {exc}"
         time.sleep(1.0 + attempt)
     raise RuntimeError(last_err or "unknown error")
 
 
-def parse_articles(html, keyword, region):
+def parse_articles(html, keyword, region, center):
     match = REMIX_RE.search(html)
     if not match:
         raise RuntimeError("검색 결과 데이터(window.__remixContext)를 찾지 못했습니다")
@@ -82,7 +89,7 @@ def parse_articles(html, keyword, region):
     raw = shell.get("buySellArticles") or []
     region_info = shell.get("searchRegion") or {}
     items = []
-    for art in raw[:PER_KEYWORD_LIMIT]:
+    for idx, art in enumerate(raw[:PER_KEYWORD_LIMIT]):
         href = art.get("href") or art.get("id") or ""
         if not href.startswith("/kr/"):
             continue
@@ -108,6 +115,8 @@ def parse_articles(html, keyword, region):
                 "url": ARTICLE_URL.format(href=href),
                 "summary": summary,
                 "keywords": [keyword],
+                "searchRank": idx,
+                "distanceKm": distance_km(art.get("contentCoordinates"), center),
             }
         )
     return {
@@ -116,6 +125,28 @@ def parse_articles(html, keyword, region):
         "regionName": region_info.get("fullName") or region,
         "total": len(raw),
     }
+
+
+def distance_km(coords, center):
+    """매물 좌표(들)의 중심에서 기준 동네까지의 직선 거리(km). 좌표가 없으면 None."""
+    if not coords:
+        return None
+    pts = []
+    for c in coords:
+        try:
+            pts.append((float(c["latitude"]), float(c["longitude"])))
+        except (KeyError, TypeError, ValueError):
+            continue
+    if not pts:
+        return None
+    lat = sum(p[0] for p in pts) / len(pts)
+    lng = sum(p[1] for p in pts) / len(pts)
+    r = 6371.0
+    p1, p2 = math.radians(center["lat"]), math.radians(lat)
+    dphi = math.radians(lat - center["lat"])
+    dlam = math.radians(lng - center["lng"])
+    a = math.sin(dphi / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dlam / 2) ** 2
+    return round(2 * r * math.asin(math.sqrt(a)), 1)
 
 
 def format_price(price):
@@ -136,7 +167,7 @@ def sort_key(item):
 
 
 def build_data():
-    keywords, region, region_name = load_config()
+    keywords, region, region_name, center = load_config()
     session = requests.Session()
     merged = {}
     counts = {}
@@ -145,7 +176,7 @@ def build_data():
 
     for kw in keywords:
         try:
-            result = fetch_search(kw, region, session)
+            result = fetch_search(kw, region, session, center)
         except Exception as exc:  # noqa: BLE001
             errors.append({"keyword": kw, "error": str(exc)})
             counts[kw] = 0
@@ -159,12 +190,20 @@ def build_data():
             if item["id"] in merged:
                 if kw not in merged[item["id"]]["keywords"]:
                     merged[item["id"]]["keywords"].append(kw)
+                # 당근 검색 결과 순서(가까운 동네 우선) 중 가장 앞선 순서를 남긴다
+                prev_rank = merged[item["id"]].get("searchRank")
+                if prev_rank is None or item["searchRank"] < prev_rank:
+                    merged[item["id"]]["searchRank"] = item["searchRank"]
+                if merged[item["id"]].get("distanceKm") is None and item.get("distanceKm") is not None:
+                    merged[item["id"]]["distanceKm"] = item["distanceKm"]
                 # 더 최신 정보로 갱신
                 prev = merged[item["id"]]
                 if sort_key(item) > sort_key(prev):
                     keep_kw = prev["keywords"]
+                    keep_rank = prev["searchRank"]
                     prev.update(item)
                     prev["keywords"] = keep_kw
+                    prev["searchRank"] = keep_rank
             else:
                 merged[item["id"]] = item
         time.sleep(0.6)
@@ -181,6 +220,7 @@ def build_data():
         "region": region,
         "regionName": region_name,
         "regionFullName": region_full,
+        "center": center,
         "keywords": keywords,
         "countsByKeyword": counts,
         "items": items,

@@ -157,6 +157,7 @@
   .price{font-size:16px;font-weight:800;color:var(--orange);letter-spacing:-.3px}
   .meta{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted);margin-top:auto;flex-wrap:wrap}
   .meta .sep{opacity:.5}
+  .meta .dist{color:var(--text);font-weight:700}
   .kwbadges{display:flex;flex-wrap:wrap;gap:5px}
   .kwb{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--orange-soft);color:var(--kw,var(--orange));border:1px solid color-mix(in srgb, var(--kw,var(--orange)) 30%, transparent)}
   .empty{
@@ -253,8 +254,15 @@
     <div class="tabs" id="tabs" role="tablist"></div>
     <div class="toolbar">
       <label class="switch on" id="ongoingWrap"><input type="checkbox" id="ongoingOnly" checked> 판매중만</label>
+      <select id="distanceSel" aria-label="거리" title="성복동 기준 직선거리">
+        <option value="0">거리 전체</option>
+        <option value="3">3km 이내</option>
+        <option value="10">10km 이내</option>
+        <option value="30">30km 이내</option>
+      </select>
       <select id="sortSel" aria-label="정렬">
         <option value="latest">최신순</option>
+        <option value="distance">가까운 순</option>
         <option value="priceAsc">낮은 가격순</option>
         <option value="priceDesc">높은 가격순</option>
       </select>
@@ -268,6 +276,7 @@
 <footer class="wrap">
   <div><b>데이터 출처</b> · 당근마켓 중고거래 검색 (기준 지역 <span id="footRegion">수지구 성복동</span>) · <span id="footStamp">–</span> 수집</div>
   <div>이 페이지는 정적 웹(GitHub Pages)이라 브라우저에서 당근마켓을 직접 호출할 수 없습니다. 새로 추가한 검색어는 <b>당근마켓에서 지금 검색하기</b>로 바로 확인하고, 수집 반영은 피팀장에게 요청하면 됩니다.</div>
+  <div>거리는 성복동 기준 직선거리(매물 공개 좌표)이며, 당근마켓 검색 결과는 가까운 동네뿐 아니라 전국 매물이 함께 나옵니다.</div>
 </footer>
 
 <div class="toast" id="toast"></div>
@@ -283,6 +292,7 @@
   let DATA = null;
   let activeKeywords = [];
   let sortMode = "latest";
+  let maxDistance = 0;
   let ongoingOnly = true;
   let quick = "";
   let currentTab = "__all__";
@@ -322,7 +332,7 @@
   function numPrice(it){ return typeof it.price === "number" ? it.price : null; }
 
   // ── 상태 ──
-  function savePrefs(){ writeLS(LS_PREFS, { sortMode, ongoingOnly }); }
+  function savePrefs(){ writeLS(LS_PREFS, { sortMode, ongoingOnly, maxDistance }); }
   function saveKeywords(){ writeLS(LS_KW, activeKeywords); }
 
   function kwCount(kw){
@@ -414,12 +424,19 @@
     if (tab !== "__all__") list = list.filter(it => (it.keywords||[]).includes(tab));
     else list = list.filter(it => !activeKeywords.length || (it.keywords||[]).some(k => activeKeywords.includes(k)));
     if (ongoingOnly) list = list.filter(it => (it.status || "") === "Ongoing");
+    if (maxDistance > 0) list = list.filter(it => typeof it.distanceKm === "number" && it.distanceKm <= maxDistance);
     if (!ignoreQuick && quick){
       const q = quick.toLowerCase();
       list = list.filter(it => (it.title||"").toLowerCase().includes(q) || (it.regionName||"").toLowerCase().includes(q) || (it.summary||"").toLowerCase().includes(q));
     }
     if (sortMode === "priceAsc") list.sort((a,b) => (numPrice(a) ?? Number.MAX_SAFE_INTEGER) - (numPrice(b) ?? Number.MAX_SAFE_INTEGER) || (sortKey(b) > sortKey(a) ? 1 : -1));
     else if (sortMode === "priceDesc") list.sort((a,b) => (numPrice(b) ?? -1) - (numPrice(a) ?? -1) || (sortKey(b) > sortKey(a) ? 1 : -1));
+    else if (sortMode === "distance") list.sort((a,b) => {
+      const da = typeof a.distanceKm === "number" ? a.distanceKm : 99999;
+      const db = typeof b.distanceKm === "number" ? b.distanceKm : 99999;
+      if (da !== db) return da - db;
+      return sortKey(b) > sortKey(a) ? 1 : (sortKey(b) < sortKey(a) ? -1 : 0);
+    });
     else list.sort((a,b) => sortKey(b) > sortKey(a) ? 1 : (sortKey(b) < sortKey(a) ? -1 : 0));
     return list;
   }
@@ -460,6 +477,10 @@
 
     const meta = el("div","meta");
     meta.appendChild(el("span", null, it.regionName || "동네 미상"));
+    if (typeof it.distanceKm === "number"){
+      meta.appendChild(el("span","sep","·"));
+      meta.appendChild(el("span","dist", (it.distanceKm < 10 ? it.distanceKm.toFixed(1) : Math.round(it.distanceKm)) + "km"));
+    }
     meta.appendChild(el("span","sep","·"));
     meta.appendChild(el("span", null, relTime(itemTime(it))));
     body.appendChild(meta);
@@ -592,6 +613,7 @@
     toast("최신 data.json을 불러왔습니다");
   });
   $("sortSel").addEventListener("change", (e) => { sortMode = e.target.value; savePrefs(); renderGrid(); renderTabs(); });
+  $("distanceSel").addEventListener("change", (e) => { maxDistance = Number(e.target.value) || 0; savePrefs(); renderGrid(); renderTabs(); });
   $("ongoingOnly").addEventListener("change", (e) => {
     ongoingOnly = e.target.checked; savePrefs();
     $("ongoingWrap").classList.toggle("on", ongoingOnly);
@@ -606,7 +628,9 @@
     const prefs = readLS(LS_PREFS, {});
     if (prefs.sortMode) sortMode = prefs.sortMode;
     if (typeof prefs.ongoingOnly === "boolean") ongoingOnly = prefs.ongoingOnly;
+    if (typeof prefs.maxDistance === "number") maxDistance = prefs.maxDistance;
     $("sortSel").value = sortMode;
+    $("distanceSel").value = String(maxDistance);
     $("ongoingOnly").checked = ongoingOnly;
     $("ongoingWrap").classList.toggle("on", ongoingOnly);
     loadData(false);

@@ -1,9 +1,13 @@
 {
- "updatedAt": "2026-12-13T11:31:03+09:00",
- "updatedAtText": "2026-12-13 11:31",
+ "updatedAt": "2026-12-13T11:35:28+09:00",
+ "updatedAtText": "2026-12-13 11:35",
  "region": "성복동-1697",
  "regionName": "수지구 성복동",
  "regionFullName": "경기도 용인시 수지구 성복동",
+ "center": {
+  "lat": 37.3164878,
+  "lng": 127.0690422
+ },
  "keywords": [
   "맥미니",
   "아이폰 15 프로",
@@ -30,6 +34,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 25,
+   "distanceKm": 31.2,
    "rank": 1
   },
   {
@@ -47,6 +53,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 16,
+   "distanceKm": 35.4,
    "rank": 2
   },
   {
@@ -64,6 +72,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 14,
+   "distanceKm": 19.9,
    "rank": 3
   },
   {
@@ -81,6 +91,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 12,
+   "distanceKm": 20.5,
    "rank": 4
   },
   {
@@ -98,6 +110,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 24,
+   "distanceKm": 23.0,
    "rank": 5
   },
   {
@@ -115,6 +129,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 14,
+   "distanceKm": 13.3,
    "rank": 6
   },
   {
@@ -132,6 +148,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 0,
+   "distanceKm": 12.3,
    "rank": 7
   },
   {
@@ -149,6 +167,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 29,
+   "distanceKm": 210.6,
    "rank": 8
   },
   {
@@ -166,6 +186,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 14,
+   "distanceKm": 2.1,
    "rank": 9
   },
   {
@@ -183,6 +205,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 40,
+   "distanceKm": 266.4,
    "rank": 10
   },
   {
@@ -200,6 +224,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 20,
+   "distanceKm": 37.1,
    "rank": 11
   },
   {
@@ -217,6 +243,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 6,
+   "distanceKm": 211.0,
    "rank": 12
   },
   {
@@ -234,6 +262,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 51,
+   "distanceKm": 11.2,
    "rank": 13
   },
   {
@@ -251,6 +281,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 20,
+   "distanceKm": 153.4,
    "rank": 14
   },
   {
@@ -268,6 +300,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 36,
+   "distanceKm": 41.4,
    "rank": 15
   },
   {
@@ -285,6 +319,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 0,
+   "distanceKm": 114.3,
    "rank": 16
   },
   {
@@ -302,6 +338,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 26,
+   "distanceKm": 56.6,
    "rank": 17
   },
   {
@@ -319,6 +357,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 46,
+   "distanceKm": 40.9,
    "rank": 18
   },
   {
@@ -336,6 +376,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 11,
+   "distanceKm": 29.6,
    "rank": 19
   },
   {
@@ -353,6 +395,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 34,
+   "distanceKm": 29.3,
    "rank": 20
   },
   {
@@ -370,6 +414,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 42,
+   "distanceKm": 19.0,
    "rank": 21
   },
   {
@@ -387,6 +433,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 44,
+   "distanceKm": 7.7,
    "rank": 22
   },
   {
@@ -404,6 +452,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 39,
+   "distanceKm": 27.3,
    "rank": 23
   },
   {
@@ -421,6 +471,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 15,
+   "distanceKm": 14.9,
    "rank": 24
   },
   {
@@ -438,6 +490,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 17,
+   "distanceKm": 40.7,
    "rank": 25
   },
   {
@@ -455,6 +509,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 3,
+   "distanceKm": 167.9,
    "rank": 26
   },
   {
@@ -472,6 +528,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 41,
+   "distanceKm": 210.5,
    "rank": 27
   },
   {
@@ -489,6 +547,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 35,
+   "distanceKm": 8.0,
    "rank": 28
   },
   {
@@ -506,6 +566,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 17,
+   "distanceKm": 35.5,
    "rank": 29
   },
   {
@@ -523,6 +585,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 24,
+   "distanceKm": 31.0,
    "rank": 30
   },
   {
@@ -540,6 +604,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 21,
+   "distanceKm": 33.3,
    "rank": 31
   },
   {
@@ -557,6 +623,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 4,
+   "distanceKm": 28.7,
    "rank": 32
   },
   {
@@ -574,6 +642,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 29,
+   "distanceKm": 23.0,
    "rank": 33
   },
   {
@@ -591,6 +661,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 32,
+   "distanceKm": 34.3,
    "rank": 34
   },
   {
@@ -608,6 +680,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 27,
+   "distanceKm": 28.4,
    "rank": 35
   },
   {
@@ -625,6 +699,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 23,
+   "distanceKm": 32.6,
    "rank": 36
   },
   {
@@ -642,6 +718,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 33,
+   "distanceKm": 22.6,
    "rank": 37
   },
   {
@@ -659,6 +737,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 31,
+   "distanceKm": 209.5,
    "rank": 38
   },
   {
@@ -676,6 +756,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 1,
+   "distanceKm": 61.7,
    "rank": 39
   },
   {
@@ -693,6 +775,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 12,
+   "distanceKm": 23.8,
    "rank": 40
   },
   {
@@ -710,6 +794,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 37,
+   "distanceKm": 8.6,
    "rank": 41
   },
   {
@@ -727,6 +813,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 21,
+   "distanceKm": 25.4,
    "rank": 42
   },
   {
@@ -744,6 +832,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 19,
+   "distanceKm": 25.4,
    "rank": 43
   },
   {
@@ -761,6 +851,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 49,
+   "distanceKm": 26.0,
    "rank": 44
   },
   {
@@ -778,6 +870,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 26,
+   "distanceKm": 55.2,
    "rank": 45
   },
   {
@@ -795,6 +889,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 50,
+   "distanceKm": 249.2,
    "rank": 46
   },
   {
@@ -812,6 +908,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 34,
+   "distanceKm": 30.3,
    "rank": 47
   },
   {
@@ -829,6 +927,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 2,
+   "distanceKm": 23.9,
    "rank": 48
   },
   {
@@ -846,6 +946,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 16,
+   "distanceKm": 37.6,
    "rank": 49
   },
   {
@@ -863,6 +965,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 33,
+   "distanceKm": 29.3,
    "rank": 50
   },
   {
@@ -880,6 +984,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 31,
+   "distanceKm": 10.2,
    "rank": 51
   },
   {
@@ -897,6 +1003,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 22,
+   "distanceKm": 85.9,
    "rank": 52
   },
   {
@@ -914,6 +1022,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 28,
+   "distanceKm": 47.8,
    "rank": 53
   },
   {
@@ -931,6 +1041,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 37,
+   "distanceKm": 27.6,
    "rank": 54
   },
   {
@@ -948,6 +1060,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 18,
+   "distanceKm": 18.9,
    "rank": 55
   },
   {
@@ -965,6 +1079,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 37,
+   "distanceKm": 296.7,
    "rank": 56
   },
   {
@@ -982,6 +1098,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 40,
+   "distanceKm": 269.0,
    "rank": 57
   },
   {
@@ -999,6 +1117,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 19,
+   "distanceKm": 35.5,
    "rank": 58
   },
   {
@@ -1016,6 +1136,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 15,
+   "distanceKm": 37.3,
    "rank": 59
   },
   {
@@ -1033,6 +1155,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 26,
+   "distanceKm": 49.6,
    "rank": 60
   },
   {
@@ -1050,6 +1174,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 38,
+   "distanceKm": 51.2,
    "rank": 61
   },
   {
@@ -1067,6 +1193,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 5,
+   "distanceKm": 302.5,
    "rank": 62
   },
   {
@@ -1084,6 +1212,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 32,
+   "distanceKm": 21.9,
    "rank": 63
   },
   {
@@ -1101,6 +1231,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 15,
+   "distanceKm": 35.2,
    "rank": 64
   },
   {
@@ -1118,6 +1250,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 47,
+   "distanceKm": 26.4,
    "rank": 65
   },
   {
@@ -1135,6 +1269,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 1,
+   "distanceKm": 20.9,
    "rank": 66
   },
   {
@@ -1152,6 +1288,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 7,
+   "distanceKm": 57.1,
    "rank": 67
   },
   {
@@ -1169,6 +1307,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 0,
+   "distanceKm": 13.9,
    "rank": 68
   },
   {
@@ -1186,6 +1326,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 25,
+   "distanceKm": 11.0,
    "rank": 69
   },
   {
@@ -1203,6 +1345,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 47,
+   "distanceKm": 36.5,
    "rank": 70
   },
   {
@@ -1220,6 +1364,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 13,
+   "distanceKm": 37.6,
    "rank": 71
   },
   {
@@ -1237,7 +1383,28 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 16,
+   "distanceKm": 73.3,
    "rank": 72
+  },
+  {
+   "id": "/kr/buy-sell/%EB%A7%A5%EB%AF%B8%EB%8B%88-%EA%B1%B0%EC%B9%98%EB%8C%80-eahi1gemwz63/",
+   "title": "맥미니 거치대",
+   "price": 6000,
+   "priceText": "6,000원",
+   "thumbnail": "https://img.kr.gcp-karroter.net/origin/article/202611/192feca4-5309-4d6d-92c2-8858c55364f8.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
+   "status": "Ongoing",
+   "regionName": "주엽2동",
+   "createdAt": "2026-11-16T01:11:25.913Z",
+   "boostedAt": "2026-12-09T09:19:04.414Z",
+   "url": "https://www.daangn.com/kr/buy-sell/%EB%A7%A5%EB%AF%B8%EB%8B%88-%EA%B1%B0%EC%B9%98%EB%8C%80-eahi1gemwz63/",
+   "summary": "맥미니 거치대 입니다 1일 사용으로 깨끗합니다",
+   "keywords": [
+    "맥미니"
+   ],
+   "searchRank": 51,
+   "distanceKm": 48.4,
+   "rank": 73
   },
   {
    "id": "/kr/buy-sell/%EC%95%A0%ED%94%8C-%EC%95%84%EC%9D%B4%EB%A7%A5-2013-late-21-5%EC%9D%B8%EC%B9%98-i5-8gb-s6dds9om97wh/",
@@ -1254,7 +1421,9 @@
    "keywords": [
     "아이맥 5K"
    ],
-   "rank": 73
+   "searchRank": 17,
+   "distanceKm": 20.6,
+   "rank": 74
   },
   {
    "id": "/kr/buy-sell/%EB%AF%B8%EA%B0%9C%EB%B4%89-%EB%A7%A5-%EB%AF%B8%EB%8B%88-m5-pro-64gb-2tb-%EC%95%A0%EC%BC%80%ED%94%8C-%ED%8F%AC%ED%95%A8-skq8967vssta/",
@@ -1271,7 +1440,9 @@
    "keywords": [
     "맥미니"
    ],
-   "rank": 74
+   "searchRank": 8,
+   "distanceKm": 24.9,
+   "rank": 75
   },
   {
    "id": "/kr/buy-sell/%EB%B6%81%EB%AF%B8%ED%8C%90-2%EC%8B%AC%EC%B9%B4%EB%93%9C-%EC%95%84%EC%9D%B4%ED%8F%B0-11-pro-64gb-%EB%AF%B8%EB%93%9C%EB%82%98%EC%9E%87-%EA%B7%B8%EB%A6%B0-h6fc411pcctq/",
@@ -1288,7 +1459,9 @@
    "keywords": [
     "아이폰 15 프로"
    ],
-   "rank": 75
+   "searchRank": 48,
+   "distanceKm": 35.9,
+   "rank": 76
   },
   {
    "id": "/kr/buy-sell/%EC%95%A0%ED%94%8C-%EC%95%84%EC%9D%B4%EB%A7%A5-21-5-2011%EB%85%84%EC%8B%9D-%ED%8C%9D%EB%8B%88%EB%8B%A4-m9fzs9u6e2gf/",
@@ -1305,7 +1478,9 @@
    "keywords": [
     "아이맥 5K"
    ],
-   "rank": 76
+   "searchRank": 36,
+   "distanceKm": 54.4,
+   "rank": 77
   },
   {
    "id": "/kr/buy-sell/%EC%95%A0%ED%94%8C-15-pro-256-2cod8zakq4cp/",
@@ -1322,7 +1497,9 @@
    "keywords": [
     "아이폰 15 프로"
    ],
-   "rank": 77
+   "searchRank": 3,
+   "distanceKm": 33.1,
+   "rank": 78
   },
   {
    "id": "/kr/buy-sell/%EC%95%A0%ED%94%8C-%EC%95%84%EC%9D%B4%EB%A7%A5-21-5%EC%9D%B8%EC%B9%98-2011-16gb-ssd-120gb-y9jiatw4r81b/",
@@ -1339,7 +1516,9 @@
    "keywords": [
     "아이맥 5K"
    ],
-   "rank": 78
+   "searchRank": 33,
+   "distanceKm": 154.5,
+   "rank": 79
   },
   {
    "id": "/kr/buy-sell/%ED%95%98%EA%B8%B0%EB%B9%84%EC%8A%A4-mc25-pro-%EB%A7%A5%EB%AF%B8%EB%8B%88-%EB%8F%84%ED%82%B9%ED%97%88%EB%B8%8C-u4haehobbmtc/",
@@ -1356,7 +1535,9 @@
    "keywords": [
     "맥미니"
    ],
-   "rank": 79
+   "searchRank": 31,
+   "distanceKm": 37.5,
+   "rank": 80
   },
   {
    "id": "/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-xr-%EB%A0%88%EB%93%9C-64gb-9dufjs6x8y3r/",
@@ -1373,7 +1554,9 @@
    "keywords": [
     "아이폰 15 프로"
    ],
-   "rank": 80
+   "searchRank": 23,
+   "distanceKm": 7.9,
+   "rank": 81
   },
   {
    "id": "/kr/buy-sell/%EB%A7%A5%EB%AF%B8%EB%8B%88-m4-%EC%A0%84%EC%9A%A9-%EC%8B%A4%EB%A6%AC%EC%BD%98-%EC%BC%80%EC%9D%B4%EC%8A%A4-hsgqe1zsy9p4/",
@@ -1390,7 +1573,9 @@
    "keywords": [
     "맥미니"
    ],
-   "rank": 81
+   "searchRank": 39,
+   "distanceKm": 30.3,
+   "rank": 82
   },
   {
    "id": "/kr/buy-sell/%EC%B5%9C%EC%83%81%EA%B8%89-%EC%82%AC%EA%B3%BC15-p2k3p8ssyvcv/",
@@ -1407,7 +1592,9 @@
    "keywords": [
     "아이폰 15 프로"
    ],
-   "rank": 82
+   "searchRank": 21,
+   "distanceKm": 11.4,
+   "rank": 83
   },
   {
    "id": "/kr/buy-sell/m4-mac-mini-ssd-256gb-5grj98kh9gt8/",
@@ -1424,7 +1611,9 @@
    "keywords": [
     "맥미니"
    ],
-   "rank": 83
+   "searchRank": 18,
+   "distanceKm": 22.4,
+   "rank": 84
   },
   {
    "id": "/kr/buy-sell/ugreen-mac-mini-%EB%A7%A5%EB%AF%B8%EB%8B%88-m6-%EB%8B%A5%ED%82%B9%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%85%98-%EC%9C%A0%EA%B7%B8%EB%A6%B0-%EB%8F%84%ED%82%B9%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%85%98-%EB%A7%A5%EB%AF%B8%EB%8B%88%EC%9A%A9-sbozofdzf42m/",
@@ -1441,7 +1630,9 @@
    "keywords": [
     "맥미니"
    ],
-   "rank": 84
+   "searchRank": 27,
+   "distanceKm": 20.4,
+   "rank": 85
   },
   {
    "id": "/kr/buy-sell/orico-minipro-%EB%A7%A5%EB%AF%B8%EB%8B%88-%EC%BC%80%EC%9D%B4%EC%8A%A4-%EC%8B%A4%EB%B2%84-mh41dm6uqft9/",
@@ -1458,7 +1649,9 @@
    "keywords": [
     "맥미니"
    ],
-   "rank": 85
+   "searchRank": 45,
+   "distanceKm": 49.2,
+   "rank": 86
   },
   {
    "id": "/kr/buy-sell/%EA%B5%AC%EB%A7%A4-%EB%A7%A5-%EB%AF%B8%EB%8B%88-m4-%EB%98%90%EB%8A%94-m2-pro-%EA%B5%AC%EB%A7%A4%ED%95%A9%EB%8B%88%EB%8B%A4-k7nh9i2zqar1/",
@@ -1475,7 +1668,9 @@
    "keywords": [
     "맥미니"
    ],
-   "rank": 86
+   "searchRank": 9,
+   "distanceKm": 26.0,
+   "rank": 87
   },
   {
    "id": "/kr/buy-sell/mele-quieter2q-%EC%B4%88%EC%86%8C%ED%98%95-%EB%AF%B8%EB%8B%88pc-%EB%AC%B4%EC%86%8C%EC%9D%8C-%EC%A0%80%EC%A0%84%EB%A0%A5-kioghqnnrypi/",
@@ -1492,7 +1687,9 @@
    "keywords": [
     "맥미니"
    ],
-   "rank": 87
+   "searchRank": 42,
+   "distanceKm": 22.1,
+   "rank": 88
   },
   {
    "id": "/kr/buy-sell/%EC%95%A0%ED%94%8C-imac-21-5%EC%9D%B8%EC%B9%98-2015%EB%85%84%ED%98%95-%EC%8B%A4%EB%B2%84-jgz8yquxzsgh/",
@@ -1509,7 +1706,9 @@
    "keywords": [
     "아이맥 5K"
    ],
-   "rank": 88
+   "searchRank": 22,
+   "distanceKm": 80.8,
+   "rank": 89
   },
   {
    "id": "/kr/buy-sell/%EB%A7%A5%EB%AF%B8%EB%8B%88-m4-m6-%EC%BC%80%EC%9D%B4%EC%8A%A4-4ibmr5x84e63/",
@@ -1526,7 +1725,9 @@
    "keywords": [
     "맥미니"
    ],
-   "rank": 89
+   "searchRank": 38,
+   "distanceKm": 26.5,
+   "rank": 90
   },
   {
    "id": "/kr/buy-sell/%EC%95%84%EC%9D%B4%EB%A7%A5-27-5k-2015-%EC%A0%95%ED%92%88-%EB%A9%94%EB%AA%A8%EB%A6%AC-snu1b31jme9b/",
@@ -1543,7 +1744,9 @@
    "keywords": [
     "아이맥 5K"
    ],
-   "rank": 90
+   "searchRank": 44,
+   "distanceKm": 28.0,
+   "rank": 91
   },
   {
    "id": "/kr/buy-sell/mac-mini-%EC%A0%84%EC%9A%A9-%EC%8A%A4%ED%83%A0%EB%93%9C-%EC%83%88%EC%83%81%ED%92%88-c27sjwrhnknp/",
@@ -1560,7 +1763,9 @@
    "keywords": [
     "맥미니"
    ],
-   "rank": 91
+   "searchRank": 49,
+   "distanceKm": 31.8,
+   "rank": 92
   },
   {
    "id": "/kr/buy-sell/%EC%95%84%EC%9D%B4%EB%A7%A5-21-5%EC%9D%B8%EC%B9%98-%EC%8A%AC%EB%A6%BC%ED%98%95-%EB%9E%A8-16g-ssd-512g-%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C-%EC%A0%95%ED%92%88-%EB%B0%95%EC%8A%A4-%EB%B3%B4%EC%9C%A0-2ocnd1dpbxft/",
@@ -1577,7 +1782,9 @@
    "keywords": [
     "아이맥 5K"
    ],
-   "rank": 92
+   "searchRank": 19,
+   "distanceKm": 18.9,
+   "rank": 93
   },
   {
    "id": "/kr/buy-sell/%EC%95%A0%ED%94%8C-%EC%95%84%EC%9D%B4%EB%A7%A5-27%EC%9D%B8%EC%B9%98-a1312-zoqy2f6tkpqg/",
@@ -1594,7 +1801,9 @@
    "keywords": [
     "아이맥 5K"
    ],
-   "rank": 93
+   "searchRank": 25,
+   "distanceKm": 10.7,
+   "rank": 94
   },
   {
    "id": "/kr/buy-sell/ip-15p-128-vkh4jicwtva4/",
@@ -1611,7 +1820,9 @@
    "keywords": [
     "아이폰 15 프로"
    ],
-   "rank": 94
+   "searchRank": 13,
+   "distanceKm": 32.2,
+   "rank": 95
   },
   {
    "id": "/kr/buy-sell/%EC%95%A0%ED%94%8C-%EC%95%84%EC%9D%B4%EB%A7%A5-24%EC%9D%B8%EC%B9%98-early-2008-%EC%8B%A4%EB%B2%84-11ef9teaeb4e/",
@@ -1628,7 +1839,9 @@
    "keywords": [
     "아이맥 5K"
    ],
-   "rank": 95
+   "searchRank": 47,
+   "distanceKm": 31.7,
+   "rank": 96
   },
   {
    "id": "/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-12%EB%AF%B8%EB%8B%88-%EB%B8%94%EB%A3%A8-tkwxoiw4ivpc/",
@@ -1645,7 +1858,9 @@
    "keywords": [
     "아이폰 15 프로"
    ],
-   "rank": 96
+   "searchRank": 30,
+   "distanceKm": 29.5,
+   "rank": 97
   },
   {
    "id": "/kr/buy-sell/%EC%95%A0%ED%94%8C-%EC%95%84%EC%9D%B4%EB%A7%A5-27%EC%9D%B8%EC%B9%98-%EB%B0%8F-%ED%81%B4%EB%9E%98%EC%8B%9D-%ED%82%A4%EB%B3%B4%EB%93%9C-%EC%84%B8%ED%8A%B8-nuwjshyt8x8s/",
@@ -1662,7 +1877,9 @@
    "keywords": [
     "아이맥 5K"
    ],
-   "rank": 97
+   "searchRank": 18,
+   "distanceKm": 49.6,
+   "rank": 98
   },
   {
    "id": "/kr/buy-sell/%EB%A7%A5%EB%AF%B8%EB%8B%88-usb-c-%ED%97%88%EB%B8%8C-sd%EC%B9%B4%EB%93%9C-%EC%8A%AC%EB%A1%AF-%ED%8F%AC%ED%95%A8-r49s4cm4yhyd/",
@@ -1679,7 +1896,9 @@
    "keywords": [
     "맥미니"
    ],
-   "rank": 98
+   "searchRank": 36,
+   "distanceKm": 24.7,
+   "rank": 99
   },
   {
    "id": "/kr/buy-sell/mag-%EB%A7%A5%EB%AF%B8%EB%8B%88-%ED%95%B8%EB%93%9C%ED%8F%B0-%ED%99%98%ED%92%8D%EA%B8%B0-%EC%9E%90%EC%84%9D-%EA%B1%B0%EC%B9%98%EB%8C%80-f5z3m6chkhf8/",
@@ -1696,7 +1915,9 @@
    "keywords": [
     "맥미니"
    ],
-   "rank": 99
+   "searchRank": 43,
+   "distanceKm": 52.9,
+   "rank": 100
   },
   {
    "id": "/kr/buy-sell/%EC%95%A0%ED%94%8C-%EC%95%84%EC%9D%B4%EB%A7%A5-21-5%EC%9D%B8%EC%B9%98-%EC%8B%A4%EB%B2%84-i5-12gb-s242zxm41d25/",
@@ -1713,7 +1934,9 @@
    "keywords": [
     "아이맥 5K"
    ],
-   "rank": 100
+   "searchRank": 32,
+   "distanceKm": 10.4,
+   "rank": 101
   },
   {
    "id": "/kr/buy-sell/%EC%95%A0%ED%94%8C-%EC%95%84%EC%9D%B4%EB%A7%A5-21%EC%9D%B8%EC%B9%98-%EC%8B%A4%EB%B2%84-tk85c59qono2/",
@@ -1730,7 +1953,9 @@
    "keywords": [
     "아이맥 5K"
    ],
-   "rank": 101
+   "searchRank": 23,
+   "distanceKm": 28.1,
+   "rank": 102
   },
   {
    "id": "/kr/buy-sell/%EC%95%A0%ED%94%8C-%EB%A7%A5-%EB%AF%B8%EB%8B%88-%EC%8B%A4%EB%B2%84-vj7sys5h4m85/",
@@ -1747,7 +1972,9 @@
    "keywords": [
     "맥미니"
    ],
-   "rank": 102
+   "searchRank": 1,
+   "distanceKm": 61.1,
+   "rank": 103
   },
   {
    "id": "/kr/buy-sell/%EC%95%A0%ED%94%8C-mac-mini-110w-%EC%A0%84%EC%9B%90-%EC%96%B4%EB%8C%91%ED%84%B0-%ED%99%94%EC%9D%B4%ED%8A%B8-gduhxo5we76u/",
@@ -1764,7 +1991,9 @@
    "keywords": [
     "맥미니"
    ],
-   "rank": 103
+   "searchRank": 34,
+   "distanceKm": 301.7,
+   "rank": 104
   },
   {
    "id": "/kr/buy-sell/%EC%95%A0%ED%94%8C-%EC%95%84%EC%9D%B4%EB%A7%A5-%EC%8B%A4%EB%B2%84-21%EC%9D%B8%EC%B9%98-ezex9jr6mbip/",
@@ -1781,7 +2010,9 @@
    "keywords": [
     "아이맥 5K"
    ],
-   "rank": 104
+   "searchRank": 40,
+   "distanceKm": 56.0,
+   "rank": 105
   },
   {
    "id": "/kr/buy-sell/b1-pro-%EB%AF%B8%EB%8B%88-pc-%EB%B8%94%EB%9E%99-8gb-128gb-jwa5jwzu6rhr/",
@@ -1798,7 +2029,9 @@
    "keywords": [
     "맥미니"
    ],
-   "rank": 105
+   "searchRank": 24,
+   "distanceKm": 20.3,
+   "rank": 106
   },
   {
    "id": "/kr/buy-sell/%EB%B9%88%ED%8B%B0%EC%A7%80-%EC%95%A0%ED%94%8C-%EC%95%84%EC%9D%B4%EB%A7%A5-%ED%99%94%EC%9D%B4%ED%8A%B8-17%EC%9D%B8%EC%B9%98-1zyuc85wftt8/",
@@ -1815,7 +2048,9 @@
    "keywords": [
     "아이맥 5K"
    ],
-   "rank": 106
+   "searchRank": 35,
+   "distanceKm": 45.2,
+   "rank": 107
   },
   {
    "id": "/kr/buy-sell/%EC%95%A0%ED%94%8C-%EC%95%84%EC%9D%B4%ED%8F%B0-12-256gb-%EB%B8%94%EB%9E%99-q9tr3mr9cj8r/",
@@ -1832,7 +2067,9 @@
    "keywords": [
     "아이폰 15 프로"
    ],
-   "rank": 107
+   "searchRank": 45,
+   "distanceKm": 20.3,
+   "rank": 108
   },
   {
    "id": "/kr/buy-sell/%EC%95%A0%ED%94%8C-%EC%95%84%EC%9D%B4%EB%A7%A5-20%EC%9D%B8%EC%B9%98-2007%EB%85%84%ED%98%95-a1224-%ED%8C%90%EB%A7%A4%ED%95%A9%EB%8B%88%EB%8B%A4-cxq3yq391nfo/",
@@ -1849,7 +2086,9 @@
    "keywords": [
     "아이맥 5K"
    ],
-   "rank": 108
+   "searchRank": 46,
+   "distanceKm": 32.5,
+   "rank": 109
   },
   {
    "id": "/kr/buy-sell/%EC%95%A0%ED%94%8C-%EC%95%84%EC%9D%B4%EB%A7%A5-m4-24%EC%9D%B8%EC%B9%98-cto-32gb-1tb-4-5k-%EB%A0%88%ED%8B%B0%EB%82%98-%ED%8C%90%EB%A7%A4%ED%95%A9%EB%8B%88%EB%8B%A4-ubbk394jckyu/",
@@ -1866,7 +2105,9 @@
    "keywords": [
     "아이맥 5K"
    ],
-   "rank": 109
+   "searchRank": 9,
+   "distanceKm": 28.0,
+   "rank": 110
   },
   {
    "id": "/kr/buy-sell/%EC%95%84%EC%9D%B4%EB%A7%A5-%EC%9D%BC%EC%B2%B4%ED%98%95-2010%EB%85%84%EC%8B%9D-22%EC%9D%B8%EC%B9%98-hfxj8y4hkjww/",
@@ -1883,7 +2124,9 @@
    "keywords": [
     "아이맥 5K"
    ],
-   "rank": 110
+   "searchRank": 42,
+   "distanceKm": 26.6,
+   "rank": 111
   },
   {
    "id": "/kr/buy-sell/%EC%95%A0%ED%94%8C-imac-21-5%EC%9D%B8%EC%B9%98-mid-2011-%EC%8B%A4%EB%B2%84-znfc2v87n9q1/",
@@ -1900,7 +2143,9 @@
    "keywords": [
     "아이맥 5K"
    ],
-   "rank": 111
+   "searchRank": 39,
+   "distanceKm": 24.5,
+   "rank": 112
   },
   {
    "id": "/kr/buy-sell/%ED%95%98%EA%B8%B0%EB%B9%84%EC%8A%A4-%EB%A7%A5%EB%AF%B8%EB%8B%88-%EB%8F%84%ED%82%B9%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%85%98-hagibis-mc25-pro-k2cjfg3kezs1/",
@@ -1917,7 +2162,9 @@
    "keywords": [
     "맥미니"
    ],
-   "rank": 112
+   "searchRank": 44,
+   "distanceKm": 211.1,
+   "rank": 113
   },
   {
    "id": "/kr/buy-sell/%EC%95%84%EC%9D%B4%ED%8F%B0-14%ED%94%84%EB%A1%9C-15%ED%94%84%EB%A1%9C-%EA%B5%AC%ED%95%B4%EC%9A%94-%EA%B8%89%ED%95%B4%EC%9A%94-%EB%A7%8E%EC%9D%80%EC%97%B0%EB%9D%BD-%EB%B6%80%ED%83%81%EB%93%9C%EB%A0%A4%EC%9A%94-edhm5fa72ybd/",
@@ -1934,7 +2181,9 @@
    "keywords": [
     "아이폰 15 프로"
    ],
-   "rank": 113
+   "searchRank": 4,
+   "distanceKm": 33.6,
+   "rank": 114
   },
   {
    "id": "/kr/buy-sell/%EC%95%A0%ED%94%8C-%EC%95%84%EC%9D%B4%ED%8F%B0-13-%ED%94%84%EB%A1%9C-%EA%B7%B8%EB%A6%B0-128gb-cn7r8zx61msn/",
@@ -1951,7 +2200,9 @@
    "keywords": [
     "아이폰 15 프로"
    ],
-   "rank": 114
+   "searchRank": 28,
+   "distanceKm": 21.5,
+   "rank": 115
   },
   {
    "id": "/kr/buy-sell/%EC%95%A0%ED%94%8C-%EC%95%84%EC%9D%B4%EB%A7%A5-%EC%8B%A4%EB%B2%84-27%EC%9D%B8%EC%B9%98-%EB%93%B1-m5vzpww6mkjq/",
@@ -1968,7 +2219,9 @@
    "keywords": [
     "아이맥 5K"
    ],
-   "rank": 115
+   "searchRank": 28,
+   "distanceKm": 45.3,
+   "rank": 116
   },
   {
    "id": "/kr/buy-sell/%EC%95%A0%ED%94%8C%EC%97%AC%EB%9F%AC%EB%AA%A8%EB%8B%88%ED%84%B0%EC%97%90%EC%9A%94-i1j9m84c8yvi/",
@@ -1985,7 +2238,9 @@
    "keywords": [
     "아이맥 5K"
    ],
-   "rank": 116
+   "searchRank": 27,
+   "distanceKm": 45.3,
+   "rank": 117
   },
   {
    "id": "/kr/buy-sell/%EC%95%84%EC%B9%B4%EC%8B%9C%EC%8A%A4-%EB%A7%A5%EB%AF%B8%EB%8B%88%EB%8F%85-m4-%EB%8F%84%ED%82%B9-%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%85%98-%EC%8B%A4%EB%B2%84-zb4jn99w7dae/",
@@ -2002,7 +2257,9 @@
    "keywords": [
     "맥미니"
    ],
-   "rank": 117
+   "searchRank": 46,
+   "distanceKm": 211.8,
+   "rank": 118
   },
   {
    "id": "/kr/buy-sell/%EB%A7%A5%EB%AF%B8%EB%8B%88-nvme-ssd-256gb-r7h2nf9pa3kb/",
@@ -2019,7 +2276,9 @@
    "keywords": [
     "맥미니"
    ],
-   "rank": 118
+   "searchRank": 41,
+   "distanceKm": 25.3,
+   "rank": 119
   },
   {
    "id": "/kr/buy-sell/%EC%95%A0%ED%94%8C-%EC%95%84%EC%9D%B4%EB%A7%A5-21-5%EC%9D%B8%EC%B9%98-mid-2011-7tgcsneks3qs/",
@@ -2036,7 +2295,9 @@
    "keywords": [
     "아이맥 5K"
    ],
-   "rank": 119
+   "searchRank": 41,
+   "distanceKm": 222.1,
+   "rank": 120
   },
   {
    "id": "/kr/buy-sell/%EC%95%A0%ED%94%8C-imac-21-5%EC%9D%B8%EC%B9%98-2010%EB%85%84%ED%98%95-%EC%8B%A4%EB%B2%84-9yypcagb25wd/",
@@ -2053,23 +2314,8 @@
    "keywords": [
     "아이맥 5K"
    ],
-   "rank": 120
-  },
-  {
-   "id": "/kr/buy-sell/%EC%9C%84%EC%A6%88%ED%94%8C%EB%9E%AB-m470-pro-%EB%A7%A5%EB%AF%B8%EB%8B%88-%EB%8F%84%ED%82%B9%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%85%98-fp46cnguyre1/",
-   "title": "위즈플랫 M470 PRO 맥미니 도킹스테이션",
-   "price": 70000,
-   "priceText": "70,000원",
-   "thumbnail": "https://img.kr.gcp-karroter.net/origin/article/202611/1794035520190229511e7946ee8623c131626c772153ab8d6a12ab7699a310154fabcd34466c20.webp?q=95&s=1440x1440&t=inside&service=web-mixer",
-   "status": "Ongoing",
-   "regionName": "어은동",
-   "createdAt": "2026-11-07T07:15:31.055Z",
-   "boostedAt": "2026-11-19T08:14:45.465Z",
-   "url": "https://www.daangn.com/kr/buy-sell/%EC%9C%84%EC%A6%88%ED%94%8C%EB%9E%AB-m470-pro-%EB%A7%A5%EB%AF%B8%EB%8B%88-%EB%8F%84%ED%82%B9%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%85%98-fp46cnguyre1/",
-   "summary": "맥미니 M4 및 M4 Pro 모델과 호환되는 7-in-1 도킹스테이션이에요. USC C, A, SD카드, HDMI 4K 지원과 NVME M.2 SSD 외장 케이스 기능이 포함된 구",
-   "keywords": [
-    "맥미니"
-   ],
+   "searchRank": 45,
+   "distanceKm": 270.9,
    "rank": 121
   },
   {
@@ -2087,6 +2333,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 2,
+   "distanceKm": 25.8,
    "rank": 122
   },
   {
@@ -2104,6 +2352,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 22,
+   "distanceKm": 39.6,
    "rank": 123
   },
   {
@@ -2121,6 +2371,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 4,
+   "distanceKm": 35.4,
    "rank": 124
   },
   {
@@ -2138,6 +2390,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 30,
+   "distanceKm": 30.5,
    "rank": 125
   },
   {
@@ -2155,6 +2409,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 7,
+   "distanceKm": 264.9,
    "rank": 126
   },
   {
@@ -2172,6 +2428,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 10,
+   "distanceKm": 54.9,
    "rank": 127
   },
   {
@@ -2189,6 +2447,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 13,
+   "distanceKm": 44.1,
    "rank": 128
   },
   {
@@ -2206,6 +2466,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 43,
+   "distanceKm": 299.7,
    "rank": 129
   },
   {
@@ -2223,6 +2485,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 48,
+   "distanceKm": 55.2,
    "rank": 130
   },
   {
@@ -2240,6 +2504,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 35,
+   "distanceKm": 11.7,
    "rank": 131
   },
   {
@@ -2257,6 +2523,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 38,
+   "distanceKm": 38.9,
    "rank": 132
   },
   {
@@ -2274,6 +2542,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 50,
+   "distanceKm": 29.4,
    "rank": 133
   },
   {
@@ -2291,6 +2561,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 43,
+   "distanceKm": 5.7,
    "rank": 134
   },
   {
@@ -2308,6 +2580,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 2,
+   "distanceKm": 28.5,
    "rank": 135
   },
   {
@@ -2325,6 +2599,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 30,
+   "distanceKm": 294.0,
    "rank": 136
   },
   {
@@ -2342,6 +2618,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 11,
+   "distanceKm": 8.0,
    "rank": 137
   },
   {
@@ -2359,6 +2637,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 5,
+   "distanceKm": 234.4,
    "rank": 138
   },
   {
@@ -2376,6 +2656,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 8,
+   "distanceKm": 16.8,
    "rank": 139
   },
   {
@@ -2393,6 +2675,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 9,
+   "distanceKm": 303.2,
    "rank": 140
   },
   {
@@ -2410,6 +2694,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 48,
+   "distanceKm": 23.4,
    "rank": 141
   },
   {
@@ -2427,6 +2713,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 10,
+   "distanceKm": 274.1,
    "rank": 142
   },
   {
@@ -2444,6 +2732,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 20,
+   "distanceKm": 46.5,
    "rank": 143
   },
   {
@@ -2461,6 +2751,8 @@
    "keywords": [
     "아이폰 15 프로"
    ],
+   "searchRank": 6,
+   "distanceKm": 48.9,
    "rank": 144
   },
   {
@@ -2478,6 +2770,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 12,
+   "distanceKm": 55.5,
    "rank": 145
   },
   {
@@ -2495,6 +2789,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 11,
+   "distanceKm": 195.4,
    "rank": 146
   },
   {
@@ -2512,6 +2808,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 6,
+   "distanceKm": 35.1,
    "rank": 147
   },
   {
@@ -2529,6 +2827,8 @@
    "keywords": [
     "맥미니"
    ],
+   "searchRank": 29,
+   "distanceKm": 28.4,
    "rank": 148
   },
   {
@@ -2546,6 +2846,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 3,
+   "distanceKm": 241.0,
    "rank": 149
   },
   {
@@ -2563,6 +2865,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 8,
+   "distanceKm": 37.7,
    "rank": 150
   },
   {
@@ -2580,6 +2884,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 7,
+   "distanceKm": 46.3,
    "rank": 151
   },
   {
@@ -2597,6 +2903,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 5,
+   "distanceKm": 33.3,
    "rank": 152
   },
   {
@@ -2614,6 +2922,8 @@
    "keywords": [
     "아이맥 5K"
    ],
+   "searchRank": 10,
+   "distanceKm": 25.6,
    "rank": 153
   }
  ],
