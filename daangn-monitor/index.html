@@ -448,12 +448,16 @@
     return [status, "badge"];
   }
 
-  function makeCard(it){
+  function makeCard(it, idx){
     const a = el("a","card"); a.href = it.url; a.target = "_blank"; a.rel = "noopener";
     const th = el("div","thumb");
     if (it.thumbnail){
       const img = document.createElement("img");
-      img.src = it.thumbnail; img.loading = "lazy"; img.alt = it.title || "매물 사진"; img.referrerPolicy = "no-referrer";
+      img.src = it.thumbnail;
+      // 첫 화면에 걸리는 카드는 바로, 나머지는 스크롤할 때 불러온다
+      if (idx < 10){ img.loading = "eager"; img.fetchPriority = idx < 4 ? "high" : "auto"; }
+      else { img.loading = "lazy"; }
+      img.alt = it.title || "매물 사진"; img.referrerPolicy = "no-referrer";
       img.addEventListener("error", () => { th.innerHTML = ""; th.appendChild(el("div","ph","🥕")); });
       th.appendChild(img);
     } else {
@@ -511,7 +515,7 @@
       grid.appendChild(e); return;
     }
     const frag = document.createDocumentFragment();
-    list.forEach(it => frag.appendChild(makeCard(it)));
+    list.forEach((it, i) => frag.appendChild(makeCard(it, i)));
     grid.appendChild(frag);
   }
 
