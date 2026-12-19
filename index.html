@@ -469,7 +469,14 @@
     .card:hover{transform:none}
   }
 </style>
-<style>.hl-uni{background:#fde047 !important;padding:3px 10px;border-radius:6px;color:#111 !important}</style></head>
+<style>.hl-uni{background:#fde047 !important;padding:3px 10px;border-radius:6px;color:#111 !important}
+.ap-card--focus,.card--focus{background:linear-gradient(180deg,#fff8cf,#ffedb0) !important;border-color:#eab308 !important;box-shadow:0 0 0 2px #facc15,0 12px 30px rgba(202,138,4,.24) !important}
+.ap-card--focus::before,.card--focus::before{background:linear-gradient(90deg,#eab308,#f97316) !important;height:6px !important}
+.ap-card--focus .ap-foot{background:rgba(255,255,255,.55) !important;border-top-color:#ecd06a !important}
+.ap-card--focus .ap-rows li{border-top-color:#ecd06a}
+.card--focus .fact{background:rgba(255,255,255,.58) !important}
+.card--focus .facts{background:#ecd06a !important}
+</style></head>
 <body>
 
 <header class="hero">
@@ -550,7 +557,7 @@
 
     <div class="ap-grid">
 
-      <article class="ap-card ap-card--now">
+      <article class="ap-card ap-card--now ap-card--focus">
         <div class="ap-head">
           <div>
             <h3><span class="hl-uni">이화여자대학교</span><span class="ap-dept">심리학과</span></h3>
@@ -586,7 +593,7 @@
         <div class="ap-foot">서류·학업계획서와 2단계 전형료를 같은 기간에 마쳐야 합니다 → <a href="#card-konkuk">카드 보기</a></div>
       </article>
 
-      <article class="ap-card">
+      <article class="ap-card ap-card--focus">
         <div class="ap-head">
           <div>
             <h3><span class="hl-uni">경희대학교</span><span class="ap-dept">사회학과</span></h3>
@@ -694,7 +701,7 @@
         <div class="ap-foot">인문 17:10 시험이라 같은 날 서강대(14:00~15:00)와 연속 응시가 가능합니다 → <a href="#card-hanyang">카드 보기</a></div>
       </article>
 
-      <article class="ap-card">
+      <article class="ap-card ap-card--focus">
         <div class="ap-head">
           <div>
             <h3><span class="hl-uni">중앙대학교(서울)</span><span class="ap-dept">심리학과</span></h3>
@@ -770,7 +777,7 @@
     <div class="cards" id="cards">
 
       <!-- 이화여대 -->
-      <article class="card is-applied" data-status="ok" data-applied="1" id="card-ewha">
+      <article class="card is-applied card--focus" data-status="ok" data-applied="1" id="card-ewha">
         <div class="card__head">
           <div>
             <h3><span class="hl-uni">이화여자대학교</span></h3>
@@ -889,7 +896,7 @@
       </article>
 
       <!-- 경희대 -->
-      <article class="card is-applied" data-status="ok" data-applied="1" id="card-khu">
+      <article class="card is-applied card--focus" data-status="ok" data-applied="1" id="card-khu">
         <div class="card__head">
           <div>
             <h3><span class="hl-uni">경희대학교</span></h3>
@@ -1203,10 +1210,10 @@
       </article>
 
       <!-- 중앙대 -->
-      <article class="card is-applied" data-status="ok" data-applied="1" id="card-cau">
+      <article class="card is-applied card--focus" data-status="ok" data-applied="1" id="card-cau">
         <div class="card__head">
           <div>
-            <h3>중앙대학교</h3>
+            <h3><span class="hl-uni">중앙대학교</span></h3>
             <p class="card__dept">사회과학대학 심리학과 (일반 8 · 학사 2) · <b>✅ 원서접수 완료</b></p>
           </div>
           <div class="badge-col">
