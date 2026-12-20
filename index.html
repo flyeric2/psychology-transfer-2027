@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027학년도 편입학 현황 · 지원 확정 9개 학과 일정</title>
 <meta name="description" content="2027학년도 지원 확정 9개 대학·학과(이화여대 심리, 건국대 미디어커뮤니케이션, 경희대 사회, 홍익대 국어국문, 성균관대 아동·청소년, 서울시립대 세무, 서강대 심리, 한양대 사회, 중앙대 심리)의 모집인원·필기·서류·합격 일정. 2026.12.16 확인 기준.">
-<meta name="theme-color" content="#0b1f3a">
+<meta name="theme-color" content="#421d24">
 <meta property="og:title" content="2027학년도 편입학 · 지원 확정 9개 학과">
 <meta property="og:description" content="지원 확정 9개 학과의 일반편입 모집인원·필기·서류·합격 일정. 2027 편입학 모집요강 확정 9개교 (2026.12.16 확인 기준)">
 <meta property="og:type" content="website">
@@ -476,7 +476,173 @@
 .ap-card--focus .ap-rows li{border-top-color:#ecd06a}
 .card--focus .fact{background:rgba(255,255,255,.58) !important}
 .card--focus .facts{background:#ecd06a !important}
-</style></head>
+</style><style>
+/* Refero · Superhuman (golden hour editorial) — https://styles.refero.design/style/418b374a-be64-44f0-b17e-1d45308c7e62 */
+:root{
+  --bg:#f2f0eb;--surface:#ffffff;
+  --ink:#292827;--ink-2:#4a4642;--muted:#716c64;
+  --line:#e3e3e2;--line-2:#eeeae2;
+  --navy:#421d24;--navy-2:#5a2a33;
+  --brand:#714cb6;--brand-soft:#f0eaff;
+  --ok:#0c4243;--ok-soft:#e6f0ee;--ok-line:#a8c8c4;
+  --wait:#96600f;--wait-soft:#fbf0dd;--wait-line:#e8cf9f;
+  --stop:#9c2b2e;--stop-soft:#f9e8e6;--stop-line:#e3b3ae;
+  --ref:#716c64;--ref-soft:#f7f3ec;
+  --wine:#421d24;--violet:#714cb6;--lilac:#d4c7ff;--lagoon:#0c4243;--parchment:#f2f0eb;
+  --shadow-sm:0 1px 2px rgba(66,29,36,.04);
+  --shadow:0 8px 24px rgba(66,29,36,.08);
+  --shadow-lg:0 16px 40px rgba(66,29,36,.14);
+  --radius:16px;
+  --font:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Display","Apple SD Gothic Neo","Pretendard","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;
+}
+::selection{background:var(--lilac);color:var(--ink)}
+body{background:var(--parchment);color:var(--ink)}
+a{color:var(--violet)}
+
+/* hero — flat Midnight Wine, no gradient/grid */
+.hero{background:var(--wine);color:#fff}
+.hero::after{display:none}
+.brandmark{color:#e9dfe8}
+.brandmark .dot{background:var(--lilac);box-shadow:0 0 0 4px rgba(212,199,255,.18)}
+.topnav a{color:#e9dfe8;border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.06);border-radius:16px}
+.topnav a:hover{background:rgba(255,255,255,.14);color:#fff}
+.eyebrow{color:var(--lilac);font-weight:600}
+h1{font-weight:600;letter-spacing:-.028em}
+h1 .accent{color:var(--lilac)}
+h1 .h1-sub{color:#d8c6ca}
+.hero-sub{color:#e3d3d7}
+.hero-chip{border-radius:16px;border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#f3ecec}
+.hero-chip.ok{border-color:rgba(168,200,196,.5);background:rgba(12,66,67,.45)}
+.hero-chip.wait{border-color:rgba(232,207,159,.45);background:rgba(150,96,15,.28)}
+.hero-chip.stop{border-color:rgba(227,179,174,.45);background:rgba(156,43,46,.32)}
+
+/* update button / toast (psych) — flat, no glass */
+.update-btn{color:#f3ecec;border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.08);
+  -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-radius:16px;font-weight:700}
+.update-btn:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.36);box-shadow:none}
+.update-btn:focus-visible{outline:2px solid var(--lilac);outline-offset:3px}
+.toast{background:var(--wine);color:#f3ecec;border-color:rgba(255,255,255,.16);border-radius:16px;
+  -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 16px 40px rgba(66,29,36,.28)}
+.toast .toast-sub{color:#d8c6ca}
+
+/* countdown */
+.cd-card{background:#ffffff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-lg)}
+.cd-title{color:var(--ink-2);font-weight:700}
+.pill--live{background:var(--ok-soft);color:var(--lagoon);border-color:var(--ok-line)}
+.pill--before{background:var(--brand-soft);color:var(--violet);border-color:var(--lilac)}
+.pill--closed{background:var(--ref-soft);color:var(--muted);border-color:var(--line)}
+.cd-event{font-weight:700;letter-spacing:-.028em}
+.cd-range code{background:var(--parchment);color:var(--ink-2)}
+.count .unit{background:var(--lagoon);border-radius:16px;box-shadow:none}
+.count .unit span{color:#bcd8d6}
+.cd-foot .kst{background:var(--parchment);color:var(--ink-2)}
+.cd-facts li{background:#fbf9f5;border-color:var(--line-2);border-radius:16px}
+.cd-side{background:#fbf9f5}
+.ms.is-dday .ms-dday{color:#b45309}
+
+/* sections / kpi / conclusion */
+.sec-title{font-weight:600;letter-spacing:-.028em}
+.sec-title .num{background:var(--wine);border-radius:16px}
+.kpi{background:#ffffff;border-color:var(--line);border-radius:16px;box-shadow:var(--shadow-sm)}
+.kpi::before{background:var(--wine)}
+.kpi.ok::before{background:var(--lagoon)}
+.kpi.wait::before{background:var(--wait)}
+.kpi.stop::before{background:var(--stop)}
+.kpi.go::before{background:var(--violet)}
+.kpi .k-value b{font-weight:600;letter-spacing:-.028em}
+.kpi.ok .k-value b{color:var(--lagoon)}
+.kpi.go .k-value b{color:var(--violet)}
+.conclusion{background:#ffffff;border:1px solid var(--line);border-left:4px solid var(--wine);border-radius:16px;box-shadow:var(--shadow-sm)}
+.conclusion h3{color:var(--wine)}
+.conclusion .em{color:var(--violet)}
+
+/* filters */
+.chip{background:#ffffff;border-color:var(--line);color:var(--ink-2);border-radius:16px;box-shadow:none}
+.chip:hover{border-color:rgba(113,76,182,.45)}
+.chip .c{background:var(--parchment);color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:#fff;box-shadow:none}
+
+/* cards */
+.card,.ap-card{background:#ffffff;border-color:var(--line);border-radius:16px;box-shadow:var(--shadow-sm)}
+.card:hover{border-color:rgba(113,76,182,.45);box-shadow:var(--shadow)}
+.card::before{background:#c9c2b4}
+.card[data-status="ok"]::before{background:var(--lagoon)}
+.card[data-status="wait"]::before{background:var(--wait)}
+.card[data-status="stop"]::before{background:var(--stop)}
+.card.is-applied{border-color:var(--lilac);box-shadow:0 0 0 1px var(--brand-soft),var(--shadow-sm)}
+.card.is-applied::before{background:var(--violet)}
+.ap-card{border-color:var(--lilac)}
+.ap-card::before{background:var(--violet)}
+.ap-card--now{border-color:#e8cf9f;box-shadow:0 0 0 2px #f3e2bd,var(--shadow-sm)}
+.ap-card--now::before{background:#c26a2d}
+.ap-head h3 .ap-dept{color:var(--violet)}
+.exam-date{background:#f9e3e0;color:#9c2b2e;border-color:#e3b3ae}
+.ap-rows .v .soon{color:var(--wait)}
+.ap-foot{background:#fbf9f5;border-top-color:var(--line-2)}
+.qline b{color:var(--violet);background:var(--brand-soft);border-color:var(--lilac)}
+.qline .n{background:var(--parchment)}
+.badge--go{background:var(--brand-soft);color:var(--violet);border-color:var(--lilac)}
+.badge--ref{border-color:#d8d2c6}
+.tag{background:#f7f3ec;color:#5c574f;border-color:var(--line-2)}
+.tag--info,.tag--go{background:var(--brand-soft);color:var(--violet);border-color:var(--lilac)}
+.tag--warn{background:var(--wait-soft);color:var(--wait);border-color:var(--wait-line)}
+.tag--no{background:var(--stop-soft);color:var(--stop);border-color:var(--stop-line)}
+.facts{background:var(--line-2);border-top-color:var(--line-2);border-bottom-color:var(--line-2)}
+.fact{background:#fbf9f5}
+.refbox{border-color:#d8d2c6;border-radius:16px}
+.refbox ul{color:var(--ink-2)}
+.warnbox{background:#fdf8ec;border-color:var(--wait-line);color:#7c5410;border-radius:16px}
+.lnk{border-color:var(--lilac);background:#f6f1ff;color:var(--violet);border-radius:16px}
+.lnk:hover{background:var(--lilac);color:var(--wine)}
+.lnk.secondary{background:#ffffff;border-color:var(--line);color:var(--ink-2)}
+.no-results{background:#ffffff;border-color:var(--line);border-radius:16px}
+
+/* highlighted universities — Lilac Mist emphasis, kept distinct */
+.hl-uni{background:var(--lilac) !important;color:var(--wine) !important;border-radius:8px}
+.ap-card--focus,.card--focus{background:#efe8ff !important;border-color:var(--violet) !important;
+  box-shadow:0 0 0 2px rgba(113,76,182,.35),0 12px 30px rgba(66,29,36,.12) !important}
+.ap-card--focus::before,.card--focus::before{background:var(--wine) !important;height:6px !important}
+.ap-card--focus .ap-foot{background:rgba(255,255,255,.6) !important;border-top-color:#ddd0ff !important}
+.ap-card--focus .ap-rows li{border-top-color:#ddd0ff}
+.card--focus .fact{background:rgba(255,255,255,.65) !important}
+.card--focus .facts{background:#ddd0ff !important}
+
+/* table / timeline / checklist */
+.tablecard,.tl,.checkcard{background:#ffffff;border-color:var(--line);border-radius:16px;box-shadow:var(--shadow-sm)}
+thead th{background:#f7f3ec;color:var(--ink-2)}
+tbody tr:hover td{background:#fbf9f5}
+.hl{color:var(--violet)}
+.tl-list::before{background:linear-gradient(180deg,var(--lilac),var(--line-2))}
+.tl-item::before{border-color:#b9a8e0}
+.tl-item.key::before{border-color:var(--lagoon);background:var(--lagoon)}
+.tl-item.soon::before{border-color:#c26a2d;background:#e0a05a}
+.tl-date{background:var(--parchment);color:var(--wine)}
+.tl-item.soon .tl-date{background:var(--wait-soft);color:#9a5b06}
+.prog .bar{background:var(--line-2)}
+.prog .bar i{background:var(--lagoon)}
+.btn-reset{border-color:var(--line);color:var(--muted);border-radius:16px}
+.btn-reset:hover{background:#f7f3ec;color:var(--ink-2)}
+.chk:hover{background:#fbf9f5}
+.chk .box{border-color:#cfc8bd;background:#ffffff}
+.chk input:checked + .box{background:var(--lagoon);border-color:var(--lagoon)}
+.chk input:focus-visible + .box{outline-color:var(--violet)}
+.chk input:checked ~ .txt .t{color:#9a948a;text-decoration-color:#cfc8bd}
+.chk .due{background:var(--wait-soft);color:#9a5b06}
+.chk .due.wait{background:var(--brand-soft);color:var(--violet)}
+
+/* footer */
+footer{background:var(--wine);color:#d8c6ca}
+footer strong{color:#ffffff}
+footer a{color:var(--lilac)}
+
+@media (max-width:760px){
+  td:first-child{background:#f7f3ec}
+}
+@media print{
+  .hero{background:var(--wine)!important}
+}
+</style>
+</head>
 <body>
 
 <header class="hero">
