@@ -1,0 +1,17 @@
+:root{--ui-accent:#714cb6;--ui-bar:rgba(255,255,255,.86);--ui-text:#292827;--ui-sub:#6f6a63;--ui-line:#e3e3e2;--ui-card:#fff}
+html[data-theme="dark"]{--ui-accent:#b79cff;--ui-bar:rgba(13,15,20,.86);--ui-text:#f4f4f6;--ui-sub:#a7abb6;--ui-line:#2a2e38;--ui-card:#171a21}
+.ui-topbar{position:sticky;top:0;z-index:9999;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:var(--ui-bar);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ui-line);color:var(--ui-text);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.ui-home{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:800;font-size:14px;color:#fff;background:var(--ui-accent);padding:7px 14px;border-radius:999px;white-space:nowrap}
+html[data-theme="dark"] .ui-home{color:#17102b}
+.ui-title{font-weight:800;font-size:15px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ui-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.ui-topbar .theme-seg,.ui-topbar [class*="theme"]{margin:0!important}
+.ui-bottombar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;margin-top:24px;border-top:1px solid var(--ui-line);background:var(--ui-bar);color:var(--ui-sub);font-size:13px;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.ui-bottombar a,.ui-bottombar button{color:var(--ui-accent);font-weight:700;text-decoration:none;background:var(--ui-card);border:1px solid var(--ui-line);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+body.ui-full .ui-topbar{position:fixed;top:10px;left:12px;right:12px;height:46px;border:1px solid var(--ui-line);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.16)}
+body.ui-full .ui-bottombar{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:9999;margin:0;padding:6px 10px;border:1px solid var(--ui-line);border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.16);white-space:nowrap}
+body.ui-full .ui-bottombar .ui-brand{display:none}
+.theme-seg{display:inline-flex!important;gap:2px;padding:2px;border:1px solid var(--ui-line)!important;border-radius:999px!important;background:var(--ui-card)!important}
+.theme-seg button{font-size:12px!important;font-weight:700;padding:6px 12px!important;border:0!important;border-radius:999px!important;background:transparent;color:var(--ui-sub);cursor:pointer}
+.theme-seg button[aria-pressed="true"]{background:var(--ui-text)!important;color:var(--ui-card)!important}
+@media(max-width:640px){.ui-title{font-size:13px}.ui-topbar{padding:0 10px;gap:8px}.ui-home{padding:6px 11px;font-size:13px}}
