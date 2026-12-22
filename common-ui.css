@@ -34,3 +34,13 @@ body.ui-full .wrap{padding-top:16px;padding-bottom:44px}
 /* Normal pages: page sticky headers stick below the common top bar, not under it */
 body:not(.ui-full)>header:not(.ui-topbar),body:not(.ui-full) .topbar{top:53px}
 @media(max-width:640px){body.ui-full .top-bar{top:var(--ui-top-reserve)}}
+
+/* Unified topbar on every page (2026-12-22): identical position, height, shape, buttons */
+.ui-topbar{position:fixed!important;top:10px!important;left:12px!important;right:12px!important;height:46px!important;padding:0 12px!important;gap:12px!important;border:1px solid var(--ui-line)!important;border-radius:16px!important;box-shadow:0 8px 28px rgba(0,0,0,.16);z-index:9999!important}
+body{padding-top:66px!important}
+.ui-home{height:32px;box-sizing:border-box;padding:0 14px!important;font-size:14px!important}
+.ui-title{font-size:15px!important}
+.ui-topbar .theme-seg{position:static!important;height:32px;box-sizing:border-box;align-items:center;margin:0!important;box-shadow:none!important}
+.ui-topbar .theme-seg button{height:26px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 12px!important;font-size:12px!important}
+body:not(.ui-full)>header:not(.ui-topbar),body:not(.ui-full) .topbar{top:66px}
+@media(max-width:640px){.ui-topbar{padding:0 10px!important;gap:8px!important}.ui-title{font-size:13px!important}.ui-home{padding:0 11px!important;font-size:13px!important}}
