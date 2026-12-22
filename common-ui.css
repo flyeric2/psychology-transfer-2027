@@ -44,3 +44,8 @@ body{padding-top:66px!important}
 .ui-topbar .theme-seg button{height:26px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 12px!important;font-size:12px!important}
 body:not(.ui-full)>header:not(.ui-topbar),body:not(.ui-full) .topbar{top:66px}
 @media(max-width:640px){.ui-topbar{padding:0 10px!important;gap:8px!important}.ui-title{font-size:13px!important}.ui-home{padding:0 11px!important;font-size:13px!important}}
+
+/* Identical topbar buttons on every page */
+.ui-home{width:64px;justify-content:center}
+.ui-topbar .theme-seg{width:115px}
+.ui-topbar .theme-seg button{flex:1;justify-content:center}

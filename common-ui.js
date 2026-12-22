@@ -8,8 +8,8 @@ function init(){
  bar.innerHTML='<a class="ui-home" href="'+hub+'">'+'← 허브'+'</a><div class="ui-title"></div><div class="ui-right"></div>';
  bar.querySelector('.ui-title').textContent=document.title||'허브';
  document.body.insertBefore(bar,document.body.firstChild);
- var btn=document.querySelector('button[data-theme-value],button[data-theme-set]');
- if(btn){var seg=btn.closest('.theme-seg')||btn.parentElement;if(seg&&seg!==bar)bar.querySelector('.ui-right').appendChild(seg);}
+ var btn=document.querySelector('button[data-theme-value],button[data-theme-set],button[data-theme-btn]');
+ if(btn){var seg=btn.closest('.theme-seg,.theme-toggle,.theme-switch')||btn.parentElement;if(seg)seg.classList.add('theme-seg');if(seg&&seg!==bar)bar.querySelector('.ui-right').appendChild(seg);}
  if(!isHub){document.querySelectorAll('a[href$="hub/"],a[href$="hub"]').forEach(function(a){if(!bar.contains(a))a.style.display='none';});}
  var foot=document.createElement('footer');foot.className='ui-bottombar';
  foot.innerHTML='<span class="ui-brand">허브 · '+(document.title||'')+'</span><a href="'+hub+'">← 허브로</a><button type="button">맨 위로 ↑</button>';
