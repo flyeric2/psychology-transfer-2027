@@ -74,7 +74,7 @@ function initRadio(box){
  function stopAll(){
   playing=false;tries=0;token++;
   destroyHls();
-  audio.pause();audio.removeAttribute("src");audio.load();
+  try{audio.pause()}catch(e){}try{audio.removeAttribute("src")}catch(e){}try{audio.load()}catch(e){}
   box.classList.remove("playing");
   btn.textContent="📻 랜덤 라디오";nameEl.textContent="";cur=-1;
  }
