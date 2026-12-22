@@ -49,3 +49,18 @@ body:not(.ui-full)>header:not(.ui-topbar),body:not(.ui-full) .topbar{top:66px}
 .ui-home{width:64px;justify-content:center}
 .ui-topbar .theme-seg{width:115px}
 .ui-topbar .theme-seg button{flex:1;justify-content:center}
+
+/* Random radio in the common topbar on every page (2026-12-22) */
+body.ui-hub .content>#radioBox,body.ui-hub .content>.theme-seg{position:absolute;visibility:hidden;pointer-events:none}
+.ui-title{min-width:0}
+.ui-right{flex:none}
+.ui-topbar .radio{display:flex;align-items:center;gap:6px;margin:0!important}
+.ui-topbar .radio button{height:32px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 12px!important;font-family:inherit;font-size:12.5px;font-weight:700;color:#fff;background:#7f1d2d;border:0;border-radius:999px;white-space:nowrap;cursor:pointer}
+.ui-topbar .radio button:hover{filter:brightness(1.18)}
+.ui-topbar .radio button:active{transform:scale(.96)}
+.ui-topbar .radio .rstop{display:none;padding:0 10px!important;background:#134e4a}
+.ui-topbar .radio.playing .rstop{display:inline-flex}
+.ui-topbar .radio .rname{font-size:12.5px;font-weight:600;color:var(--ui-sub);max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme="white"] .ui-topbar .radio button{background:#421d24}
+html[data-theme="white"] .ui-topbar .radio .rstop{background:#0c4243}
+@media(max-width:640px){.ui-title{display:none}.ui-topbar .radio .rname{display:none}.ui-topbar .radio button{padding:0 9px!important;font-size:12px}}
