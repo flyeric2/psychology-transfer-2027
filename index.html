@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="white">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script>(function(){var K='theme-psychology-transfer';try{var t=localStorage.getItem(K);if(t==='dark'||t==='white')document.documentElement.setAttribute('data-theme',t);}catch(e){}document.addEventListener('DOMContentLoaded',function(){var bs=document.querySelectorAll('.theme-toggle button[data-theme-set]');function sync(v){bs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-theme-set')===v?'true':'false');});}sync(document.documentElement.getAttribute('data-theme')||'white');bs.forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-theme-set');document.documentElement.setAttribute('data-theme',v);sync(v);try{localStorage.setItem(K,v);}catch(e){}});});});})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027학년도 편입학 현황 · 지원 확정 9개 학과 일정</title>
 <meta name="description" content="2027학년도 지원 확정 9개 대학·학과(이화여대 심리, 건국대 미디어커뮤니케이션, 경희대 사회, 홍익대 국어국문, 성균관대 아동·청소년, 서울시립대 세무, 서강대 심리, 한양대 사회, 중앙대 심리)의 모집인원·필기·서류·합격 일정. 2026.12.16 확인 기준.">
@@ -642,7 +642,18 @@ footer a{color:var(--lilac)}
   .hero{background:var(--wine)!important}
 }
 </style>
-</head>
+<style id="theme-toggle-css">
+.theme-toggle{display:inline-flex;flex:none;gap:2px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px}
+.theme-toggle button{font:inherit;font-size:13px;font-weight:700;color:#e9dfe8;background:transparent;border:0;border-radius:999px;padding:5px 14px;cursor:pointer}
+.theme-toggle button[aria-pressed="true"]{background:#fff;color:#292827}
+html[data-theme="dark"]{color-scheme:dark;--bg:#17171b;--parchment:#17171b;--surface:#212127;--ink:#ece9e2;--ink-2:#d8d3ca;--muted:#a7a29a;--line:#33333c;--line-2:#2b2b33;--brand-soft:#2c2547;--ok-soft:#123332;--ok-line:#1f5c58;--wait-soft:#3a2c14;--wait-line:#6b5220;--stop-soft:#3d1d20;--stop-line:#6e3036;--ref-soft:#26262c;--shadow-sm:none;--shadow:none;--shadow-lg:none}
+html[data-theme="dark"] body{background:#17171b;color:var(--ink)}
+html[data-theme="dark"] .cd-card,html[data-theme="dark"] .kpi,html[data-theme="dark"] .conclusion,html[data-theme="dark"] .chip,html[data-theme="dark"] .card,html[data-theme="dark"] .panel,html[data-theme="dark"] .table-wrap,html[data-theme="dark"] .tl-item,html[data-theme="dark"] .check-item{background:var(--surface)!important;border-color:var(--line)!important;color:var(--ink)}
+html[data-theme="dark"] .cd-facts li,html[data-theme="dark"] .cd-side,html[data-theme="dark"] .facts,html[data-theme="dark"] th,html[data-theme="dark"] .cd-range code,html[data-theme="dark"] .cd-foot .kst{background:#26262c!important;color:var(--ink-2)}
+html[data-theme="dark"] td,html[data-theme="dark"] th{border-color:var(--line)!important}
+html[data-theme="dark"] .card--focus .facts{background:#4a3d16!important}
+@media(max-width:640px){.theme-toggle button{padding:4px 9px;font-size:12px}}
+</style></head>
 <body>
 
 <header class="hero">
@@ -659,7 +670,7 @@ footer a{color:var(--lilac)}
           <a href="#timeline">타임라인</a>
           <a href="#checklist">체크리스트</a>
         </nav>
-        <button type="button" class="update-btn" id="updateBtn" title="서버의 최신 버전인지 확인합니다" aria-label="업데이트 확인">
+        <div class="theme-toggle" role="group" aria-label="테마 선택"><button type="button" data-theme-set="dark" aria-pressed="false">Dark</button><button type="button" data-theme-set="white" aria-pressed="true">White</button></div><button type="button" class="update-btn" id="updateBtn" title="서버의 최신 버전인지 확인합니다" aria-label="업데이트 확인">
           <span class="update-ic" id="updateIc" aria-hidden="true">🔄</span><span class="update-tx" id="updateTx">업데이트</span>
         </button>
       </div>
