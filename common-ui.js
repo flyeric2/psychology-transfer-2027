@@ -83,7 +83,7 @@ function initRadio(box){
  stop.addEventListener("click",stopAll);
  window.addEventListener("pagehide",stopAll);
 }
-function init(){
+function init(){document.documentElement.dataset.designSystem="v1";
  if(document.querySelector('.ui-topbar'))return;
  if(mode==='full')document.body.classList.add('ui-full');
  var bar=document.createElement('header');bar.className='ui-topbar';

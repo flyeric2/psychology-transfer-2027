@@ -1,61 +1,129 @@
-:root{--ui-top-reserve:66px;--ui-bottom-reserve:0px;--ui-accent:#714cb6;--ui-bar:rgba(255,255,255,.86);--ui-text:#292827;--ui-sub:#6f6a63;--ui-line:#e3e3e2;--ui-card:#fff}
-html[data-theme="dark"]{--ui-accent:#b79cff;--ui-bar:rgba(13,15,20,.86);--ui-text:#f4f4f6;--ui-sub:#a7abb6;--ui-line:#2a2e38;--ui-card:#171a21}
-html{scroll-padding-top:64px}
-.ui-topbar{box-sizing:border-box;position:sticky;top:0;z-index:9999;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:var(--ui-bar);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ui-line);color:var(--ui-text);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
-.ui-home{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:800;font-size:14px;color:#fff;background:var(--ui-accent);padding:7px 14px;border-radius:999px;white-space:nowrap}
-html[data-theme="dark"] .ui-home{color:#17102b}
-.ui-title{font-weight:800;font-size:15px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ui-right{margin-left:auto;display:flex;align-items:center;gap:8px}
-.ui-topbar .theme-seg,.ui-topbar [class*="theme"]{margin:0!important}
-body.ui-full .ui-topbar{position:fixed;top:10px;left:12px;right:12px;height:46px;border:1px solid var(--ui-line);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.16)}
-.theme-seg{display:inline-flex!important;gap:2px;padding:2px;border:1px solid var(--ui-line)!important;border-radius:999px!important;background:var(--ui-card)!important}
-.theme-seg button{font-size:12px!important;font-weight:700;padding:6px 12px!important;border:0!important;border-radius:999px!important;background:transparent;color:var(--ui-sub);cursor:pointer}
-.theme-seg button[aria-pressed="true"]{background:var(--ui-text)!important;color:var(--ui-card)!important}
-@media(max-width:640px){.ui-title{font-size:13px}.ui-topbar{padding:0 10px;gap:8px}.ui-home{padding:6px 11px;font-size:13px}}
+/* Project design system v1.0 (2026-12-24)
+   Primary reference: Apple HIG (usability, accessibility, hierarchy).
+   Single spacing scale: 4px base. Single grid: 12 columns.
+   Breakpoints: 600 / 840 / 1200 / 1600 (Material window size classes).
+   Do not mix other systems' spacing scales into this file. */
+:root{
+  --space-0:0;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;
+  --space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;
+  --space-12:48px;--space-16:64px;--space-20:80px;--space-24:96px;
+  --font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --font-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --text-display:34px;--text-title-1:28px;--text-title-2:24px;--text-title-3:20px;
+  --text-headline:16px;--text-body:16px;--text-body-data:14px;--text-caption:12px;
+  --leading-display:40px;--leading-title-1:36px;--leading-title-2:32px;--leading-title-3:28px;
+  --leading-body:24px;--leading-body-data:20px;--leading-caption:16px;
+  --radius-control:8px;--radius-card:12px;--radius-popover:16px;
+  --touch-target:44px;--topbar-height:64px;
+  --ui-top-reserve:88px;--ui-bottom-reserve:0px;
+  --z-topbar:9999;--z-popover:10000;
+  --accent:#714cb6;--on-accent:#fff;
+  --text-primary:#292827;--text-secondary:#5f5a54;--text-tertiary:#6f6a63;
+  --surface:#fff;--surface-muted:#f5f4f2;--border:#e3e3e2;
+  --positive:#0a7d42;--negative:#c81e1e;
+  --ui-accent:var(--accent);--ui-bar:rgba(255,255,255,.88);--ui-text:var(--text-primary);
+  --ui-sub:var(--text-secondary);--ui-line:var(--border);--ui-card:var(--surface);
+}
+html[data-theme="dark"]{
+  --accent:#b79cff;--on-accent:#17102b;
+  --text-primary:#f4f4f6;--text-secondary:#c3c7d1;--text-tertiary:#a7abb6;
+  --surface:#171a21;--surface-muted:#1e222c;--border:#2a2e38;
+  --positive:#4ade80;--negative:#f87171;
+  --ui-bar:rgba(13,15,20,.88);
+}
+html{scroll-padding-top:var(--ui-top-reserve)}
+body{font-family:var(--font-sans);padding-top:var(--ui-top-reserve)!important}
+table,.num,[class*="price"],[class*="amount"],[class*="value"]{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+::selection{background:var(--accent);color:var(--on-accent)}
+input,select,textarea{font-family:inherit;font-size:var(--text-body)}
+@media(pointer:coarse){
+  button,input,select,textarea{min-height:var(--touch-target)}
+}
 
-/* Reserve space so fixed bars never cover page content (2026-12-22) */
-body.ui-full{box-sizing:border-box;padding-top:var(--ui-top-reserve);padding-bottom:var(--ui-bottom-reserve)}
-body.ui-full .ui-topbar{box-sizing:border-box}
-/* US heatmap absolute layers sit below/above the reserved bars */
-body.ui-full #ticker{top:var(--ui-top-reserve)}
-body.ui-full:has(#ticker) #map{inset:calc(var(--ui-top-reserve) + 40px) 0 calc(var(--ui-bottom-reserve) + 40px) 0}
-body.ui-full #news{bottom:var(--ui-bottom-reserve)}
-body.ui-full #bar{bottom:calc(var(--ui-bottom-reserve) + 40px)}
-body.ui-full #err{top:calc(var(--ui-top-reserve) + 56px)}
-/* Rail map toolbar below the common top bar */
-body.ui-full .top-bar{top:var(--ui-top-reserve)}
-/* Trends wrap keeps its own padding inside the reserved area */
-body.ui-full .wrap{padding-top:16px;padding-bottom:44px}
-/* Normal pages: page sticky headers stick below the common top bar, not under it */
-body:not(.ui-full)>header:not(.ui-topbar),body:not(.ui-full) .topbar{top:53px}
-@media(max-width:640px){body.ui-full .top-bar{top:var(--ui-top-reserve)}}
+/* Common top bar: identical position, height and buttons on every page. */
+.ui-topbar{
+  box-sizing:border-box;position:fixed!important;top:var(--space-3)!important;
+  left:var(--space-3)!important;right:var(--space-3)!important;
+  height:var(--topbar-height)!important;z-index:var(--z-topbar)!important;
+  display:flex;align-items:center;gap:var(--space-3);padding:0 var(--space-3)!important;
+  background:var(--ui-bar);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--ui-line)!important;border-radius:var(--radius-popover)!important;
+  box-shadow:0 var(--space-2) var(--space-8) rgba(0,0,0,.16);
+  color:var(--ui-text);font-family:var(--font-sans);
+}
+.ui-home{
+  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;
+  min-width:var(--touch-target);height:var(--touch-target);padding:0 var(--space-4)!important;
+  border-radius:var(--radius-control);background:var(--accent);color:var(--on-accent);
+  font-size:var(--text-body-data)!important;font-weight:600;line-height:var(--leading-body-data);
+  text-decoration:none;white-space:nowrap;
+}
+.ui-title{
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:var(--text-headline)!important;font-weight:600;line-height:var(--leading-body);
+  letter-spacing:-.01em;
+}
+.ui-right{margin-left:auto;display:flex;align-items:center;gap:var(--space-2);flex:none}
+.ui-topbar .theme-seg{
+  box-sizing:border-box;position:static!important;display:inline-flex!important;align-items:stretch;
+  height:var(--touch-target);margin:0!important;padding:0!important;overflow:hidden;
+  border:1px solid var(--ui-line)!important;border-radius:var(--radius-control)!important;
+  background:var(--surface)!important;box-shadow:none!important;
+}
+.ui-topbar .theme-seg button{
+  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:1;
+  min-height:var(--touch-target);padding:0 var(--space-3)!important;border:0!important;
+  border-radius:0!important;background:transparent;color:var(--text-secondary);
+  font-family:inherit;font-size:var(--text-caption)!important;font-weight:600;cursor:pointer;
+}
+.ui-topbar .theme-seg button[aria-pressed="true"]{background:var(--text-primary)!important;color:var(--surface)!important}
 
-/* Unified topbar on every page (2026-12-22): identical position, height, shape, buttons */
-.ui-topbar{position:fixed!important;top:10px!important;left:12px!important;right:12px!important;height:46px!important;padding:0 12px!important;gap:12px!important;border:1px solid var(--ui-line)!important;border-radius:16px!important;box-shadow:0 8px 28px rgba(0,0,0,.16);z-index:9999!important}
-body{padding-top:66px!important}
-.ui-home{height:32px;box-sizing:border-box;padding:0 14px!important;font-size:14px!important}
-.ui-title{font-size:15px!important}
-.ui-topbar .theme-seg{position:static!important;height:32px;box-sizing:border-box;align-items:center;margin:0!important;box-shadow:none!important}
-.ui-topbar .theme-seg button{height:26px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 12px!important;font-size:12px!important}
-body:not(.ui-full)>header:not(.ui-topbar),body:not(.ui-full) .topbar{top:66px}
-@media(max-width:640px){.ui-topbar{padding:0 10px!important;gap:8px!important}.ui-title{font-size:13px!important}.ui-home{padding:0 11px!important;font-size:13px!important}}
-
-/* Identical topbar buttons on every page */
-.ui-home{width:64px;justify-content:center}
-.ui-topbar .theme-seg{width:115px}
-.ui-topbar .theme-seg button{flex:1;justify-content:center}
-
-/* Random radio in the common topbar on every page (2026-12-22) */
+/* Random radio in the common top bar on every page. */
 body.ui-hub .content>#radioBox,body.ui-hub .content>.theme-seg{position:absolute;visibility:hidden;pointer-events:none}
-.ui-title{min-width:0}
-.ui-right{flex:none}
-.ui-topbar .radio{display:flex;align-items:center;gap:6px;margin:0!important}
-.ui-topbar .radio button{height:32px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 12px!important;font-family:inherit;font-size:12.5px;font-weight:700;color:#fff;background:#7f1d2d;border:0;border-radius:999px;white-space:nowrap;cursor:pointer}
+.ui-topbar .radio{display:flex;align-items:center;gap:var(--space-2);margin:0!important}
+.ui-topbar .radio button{
+  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
+  height:var(--touch-target);padding:0 var(--space-3)!important;border:0;
+  border-radius:var(--radius-control);background:#7f1d2d;color:#fff;
+  font-family:inherit;font-size:var(--text-caption);font-weight:600;white-space:nowrap;cursor:pointer;
+}
+html[data-theme="white"] .ui-topbar .radio button{background:#421d24}
 .ui-topbar .radio button:hover{filter:brightness(1.18)}
 .ui-topbar .radio button:active{transform:scale(.96)}
-.ui-topbar .radio .rstop{display:none;padding:0 10px!important;background:#134e4a}
-.ui-topbar .radio.playing .rstop{display:inline-flex}
-.ui-topbar .radio .rname{font-size:12.5px;font-weight:600;color:var(--ui-sub);max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html[data-theme="white"] .ui-topbar .radio button{background:#421d24}
+.ui-topbar .radio .rstop{display:none;min-width:var(--touch-target);padding:0 var(--space-2)!important;background:#134e4a}
 html[data-theme="white"] .ui-topbar .radio .rstop{background:#0c4243}
-@media(max-width:640px){.ui-title{display:none}.ui-topbar .radio .rname{display:none}.ui-topbar .radio button{padding:0 9px!important;font-size:12px}}
+.ui-topbar .radio.playing .rstop{display:inline-flex}
+.ui-topbar .radio .rname{
+  max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:var(--text-secondary);font-size:var(--text-caption);font-weight:600;
+}
+
+/* Full-screen pages: reserved space so the fixed bar never covers content. */
+body.ui-full{box-sizing:border-box;padding-bottom:var(--ui-bottom-reserve)}
+body.ui-full:has(#bar) #map{inset:var(--ui-top-reserve) 0 var(--ui-bottom-reserve) 0}
+body.ui-full #bar{bottom:var(--ui-bottom-reserve)}
+body.ui-full #err{top:calc(var(--ui-top-reserve) + var(--space-12))}
+body.ui-full .top-bar{top:var(--ui-top-reserve)}
+body.ui-full .wrap{padding-top:var(--space-4);padding-bottom:var(--space-10)}
+body.ui-full.ui-hub{padding-bottom:0}
+/* Normal pages: page sticky headers stick below the common top bar. */
+body:not(.ui-full)>header:not(.ui-topbar),body:not(.ui-full) .topbar{top:var(--ui-top-reserve)}
+
+/* Compact window size class (<600px). */
+@media(max-width:599px){
+  :root{--ui-top-reserve:80px}
+  .ui-topbar{top:var(--space-2)!important;left:var(--space-2)!important;right:var(--space-2)!important;gap:var(--space-2)}
+  .ui-title{display:none}
+  .ui-home{padding:0 var(--space-3)!important}
+  .ui-topbar .radio .rname{display:none}
+  .ui-topbar .radio button{padding:0 var(--space-2)!important}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+@media print{
+  .ui-topbar{display:none!important}
+  body{padding-top:0!important}
+}
