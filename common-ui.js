@@ -101,10 +101,6 @@ function init(){
  }
  var right=bar.querySelector('.ui-right');right.insertBefore(radio,right.firstChild);initRadio(radio);
  if(!isHub){document.querySelectorAll('a[href$="hub/"],a[href$="hub"]').forEach(function(a){if(!bar.contains(a))a.style.display='none';});}
- var foot=document.createElement('footer');foot.className='ui-bottombar';
- foot.innerHTML='<span class="ui-brand">허브 · '+(document.title||'')+'</span><a href="'+hub+'">← 허브로</a><button type="button">맨 위로 ↑</button>';
- foot.querySelector('button').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
- document.body.appendChild(foot);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
