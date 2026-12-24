@@ -113,9 +113,10 @@ body:not(.ui-full)>header:not(.ui-topbar),body:not(.ui-full) .topbar{top:var(--u
 /* Compact window size class (<600px). */
 @media(max-width:599px){
   :root{--ui-top-reserve:80px}
-  .ui-topbar{top:var(--space-2)!important;left:var(--space-2)!important;right:var(--space-2)!important;gap:var(--space-2)}
+  .ui-topbar{top:var(--space-2)!important;left:var(--space-2)!important;right:var(--space-2)!important;gap:var(--space-2);padding:0 var(--space-2)!important}
   .ui-title{display:none}
-  .ui-home{padding:0 var(--space-3)!important}
+  .ui-home{padding:0 var(--space-2)!important}
+  .ui-topbar .theme-seg button{padding:0 var(--space-2)!important}
   .ui-topbar .radio .rname{display:none}
   .ui-topbar .radio button{padding:0 var(--space-2)!important}
 }
