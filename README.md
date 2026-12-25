@@ -31,4 +31,4 @@ index.html   # 단일 파일 (CSS·JS 포함, 외부 리소스 없음)
 
 ## 배포
 
-비공개 저장소 — 맥미니 전용 서버에서만 제공됩니다.
+GitHub Pages에서 제공됩니다: https://flyeric2.github.io/psychology-transfer-2027/
