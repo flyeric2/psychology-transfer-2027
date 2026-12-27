@@ -1,3 +1,16 @@
+/* 링크는 새 창 없이 같은 창에서 이동 (2026-12-26). iOS 홈 화면 앱에서 Safari로 튀는 것 방지. */
+(function(){
+ if(window.__sameWindowLinks)return;window.__sameWindowLinks=1;
+ document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+  if(!a||a.hasAttribute('download'))return;
+  var href=a.getAttribute('href')||'';
+  if(!href||href.charAt(0)==='#'||/^(javascript:|mailto:|tel:|sms:)/i.test(href))return;
+  e.preventDefault();
+  window.location.href=a.href;
+ });
+})();
 (function(){
 var script=document.currentScript;var mode=script.getAttribute('data-mode')||'normal';var hub=script.getAttribute('data-hub')||'../hub/';
 function initRadio(box){
