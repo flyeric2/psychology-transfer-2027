@@ -597,15 +597,18 @@ h1 .h1-sub{color:#d8c6ca}
 .lnk.secondary{background:#ffffff;border-color:var(--line);color:var(--ink-2)}
 .no-results{background:#ffffff;border-color:var(--line);border-radius:16px}
 
-/* highlighted universities — Lilac Mist emphasis, kept distinct */
-.hl-uni{background:var(--lilac) !important;color:var(--wine) !important;border-radius:8px}
-.ap-card--focus,.card--focus{background:#efe8ff !important;border-color:var(--violet) !important;
-  box-shadow:0 0 0 2px rgba(113,76,182,.35),0 12px 30px rgba(66,29,36,.12) !important}
-.ap-card--focus::before,.card--focus::before{background:var(--wine) !important;height:6px !important}
-.ap-card--focus .ap-foot{background:rgba(255,255,255,.6) !important;border-top-color:#ddd0ff !important}
-.ap-card--focus .ap-rows li{border-top-color:#ddd0ff}
-.card--focus .fact{background:rgba(255,255,255,.65) !important}
-.card--focus .facts{background:#ddd0ff !important}
+/* highlighted universities (이화·경희·서강·중앙) — yellow emphasis */
+.hl-uni{background:#fde047 !important;color:#111 !important;padding:4px 8px;border-radius:8px}
+.ap-card--focus,.card--focus{background:linear-gradient(180deg,#fff8cf,#ffedb0) !important;border-color:#eab308 !important;
+  box-shadow:0 0 0 2px #facc15,0 12px 30px rgba(202,138,4,.24) !important}
+.ap-card--focus::before,.card--focus::before{background:linear-gradient(90deg,#eab308,#f97316) !important;height:6px !important}
+.ap-card--focus .ap-foot{background:rgba(255,255,255,.55) !important;border-top-color:#ecd06a !important}
+.ap-card--focus .ap-rows li{border-top-color:#ecd06a}
+.card--focus .fact{background:rgba(255,255,255,.58) !important}
+.card--focus .facts{background:#ecd06a !important}
+html[data-theme="dark"] .ap-card--focus,html[data-theme="dark"] .card--focus{background:linear-gradient(180deg,#3d3410,#332b0d) !important;border-color:#eab308 !important;color:var(--ink)}
+html[data-theme="dark"] .ap-card--focus .ap-foot{background:rgba(0,0,0,.25) !important;border-top-color:#6b5a1e !important}
+html[data-theme="dark"] .ap-card--focus .ap-rows li{border-top-color:#6b5a1e}
 
 /* table / timeline / checklist */
 .tablecard,.tl,.checkcard{background:#ffffff;border-color:var(--line);border-radius:16px;box-shadow:var(--shadow-sm)}
@@ -791,7 +794,7 @@ html[data-theme="dark"] .card--focus .facts{background:#4a3d16!important}
       <article class="ap-card">
         <div class="ap-head">
           <div>
-            <h3><span class="hl-uni">성균관대학교</span><span class="ap-dept">아동·청소년학과</span></h3>
+            <h3>성균관대학교<span class="ap-dept">아동·청소년학과</span></h3>
             <p class="ap-meta">일반편입 유형1 <b>2명</b> · 사회과학대 · 공인영어 서류참고</p>
           </div>
         </div>
@@ -820,7 +823,7 @@ html[data-theme="dark"] .card--focus .facts{background:#4a3d16!important}
         <div class="ap-foot">공인영어 미제출은 결격입니다</div>
       </article>
 
-      <article class="ap-card">
+      <article class="ap-card ap-card--focus">
         <div class="ap-head">
           <div>
             <h3><span class="hl-uni">서강대학교</span><span class="ap-dept">심리학과</span></h3>
@@ -841,7 +844,7 @@ html[data-theme="dark"] .card--focus .facts{background:#4a3d16!important}
       <article class="ap-card">
         <div class="ap-head">
           <div>
-            <h3><span class="hl-uni">한양대학교(서울)</span><span class="ap-dept">사회학과</span></h3>
+            <h3>한양대학교(서울)<span class="ap-dept">사회학과</span></h3>
             <p class="ap-meta">일반편입 <b>1명</b> · 인문계열</p>
           </div>
         </div>
