@@ -117,3 +117,16 @@ function init(){document.documentElement.dataset.designSystem="v1";
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
+/* 업데이트 주기 상단 표시 (2027-01-01 대표님 지시) */
+(function(){
+ if(window.__updateCycleBar)return;window.__updateCycleBar=1;
+ function init(){
+  if(document.getElementById('updateCycleBar'))return;
+  var bar=document.createElement('div');bar.id='updateCycleBar';
+  bar.textContent='🔄 업데이트 주기: 수시 (전형 일정 변경 시 갱신)';
+  bar.style.cssText='background:linear-gradient(90deg,#5b4bc4,#7a5fd0);color:#fff;font-weight:700;font-size:13.5px;text-align:center;padding:8px 14px;position:relative;z-index:50;';
+  document.body.insertBefore(bar,document.body.firstChild);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
